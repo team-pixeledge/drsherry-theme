@@ -1696,6 +1696,13 @@ html:has(.menu-drawer:popover-open) {
   grid-column: 1 / -1;
 }
 
+/* Phones: social icons get the full width, so they stay on one line. */
+@media (max-width: 749px) {
+  .footer__column:has(> .footer__block--social) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (min-width: 750px) {
   .footer__blocks {
     gap: 2.5rem 2rem;
