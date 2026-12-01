@@ -1,0 +1,325 @@
+{
+  "sections": {
+    "articles": {
+      "type": "article-links",
+      "blocks": {
+        "article_1": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/woman-applying-patch-hormone-replacement-therapy-1296x728-header.png",
+            "title": "FDA Black Box Warnings for Hormone Therapy",
+            "text": "What the latest safety warnings mean for menopause treatment decisions",
+            "link": "https://www.medicalnewstoday.com/articles/fda-black-box-warnings-hormone-replacement-therapy-menopause-explainer"
+          }
+        },
+        "article_2": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/shutterstock_2468678931-scaled.png",
+            "title": "Semaglutide and Menopause",
+            "text": "Exploring weight management solutions during hormonal changes",
+            "link": "https://www.healthcentral.com/condition/menopause/semaglutide-and-menopause"
+          }
+        },
+        "article_3": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/image_21.png",
+            "title": "Tylenol Use During Pregnancy",
+            "text": "Breaking down the latest research on safety concerns",
+            "link": "https://www.healthline.com/health-news/no-link-tylenol-during-pregnancy-autism-adhd-major-review"
+          }
+        },
+        "article_4": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/image_22.png",
+            "title": "Nutrients for Vaginal Health",
+            "text": "Essential vitamins that support intimate wellness",
+            "link": "https://www.prevention.com/food-nutrition/a69664868/best-vitamins-and-nutrients-for-vaginal-health/"
+          }
+        },
+        "article_5": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/pregnant-woman-making-healthy-smoothie.png",
+            "title": "Pregnancy Diet Guide",
+            "text": "What to eat for a healthy pregnancy journey",
+            "link": "https://www.healthcentral.com/womens-health/pregnancy-diet"
+          }
+        },
+        "article_6": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/d6fa87059c801674d5194764da1d116c.png",
+            "title": "Perimenopause in Your 30s",
+            "text": "Recognizing early hormonal shifts and symptoms",
+            "link": "https://www.medicalnewstoday.com/articles/fda-black-box-warnings-hormone-replacement-therapy-menopause-explainer"
+          }
+        },
+        "article_7": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/gynecologic-exam.png",
+            "title": "Gynecologist Exams After 50",
+            "text": "Key health screenings every woman should prioritize",
+            "link": "https://www.crunchytales.com/the-key-gyneacologist-exams-women-over-50-should-have-post-summer/"
+          }
+        },
+        "article_8": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/gettyimages-539460834-e8e95e7960644c44a3c7f783ef970f42.png",
+            "title": "Pregnancy Sex Questions Answered",
+            "text": "Understanding intimacy changes during pregnancy",
+            "link": "https://www.whattoexpect.com/pregnancy/your-health/pregnancy-sex-questions"
+          }
+        },
+        "article_9": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/7747-blood_20on_20tissue1006x755.png",
+            "title": "Bleeding After Sex",
+            "text": "Common causes and when to seek medical advice",
+            "link": "https://www.huffpost.com/entry/reasons-bleeding-after-sex-vaginal-dryness-menopause_l_64f91ef9e4b00241f854db25"
+          }
+        },
+        "article_10": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/image_23.png",
+            "title": "Gestational Diabetes Explained",
+            "text": "Causes, risks, and management during pregnancy",
+            "link": "https://www.webmd.com/diabetes/cm/what-causes-gestational-diabetes"
+          }
+        },
+        "article_11": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/bgh.png",
+            "title": "Menopause and Anger",
+            "text": "Understanding emotional changes and mood shifts",
+            "link": "https://www.healthcentral.com/condition/menopause/menopause-and-anger"
+          }
+        },
+        "article_12": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/First-Gyno-Appt.png",
+            "title": "First Gynecologist Visit",
+            "text": "What to expect and how to prepare confidently",
+            "link": "https://www.healthcentral.com/womens-health/what-to-expect-at-your-first-gynecologist-appointment"
+          }
+        },
+        "article_13": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/wEpxS6XVCMUFipGsr3CmCC.png",
+            "title": "TikTok Sex Tips — Fact vs Fiction",
+            "text": "Separating viral trends from medical truth",
+            "link": "https://www.usatoday.com/story/life/health-wellness/2023/06/21/tiktok-sex-tips-caffeine-orgasms-slippery-elm-bark/70337351007/"
+          }
+        },
+        "article_14": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/1715948741128_tdy_health_8a_azar_new_menopause_drug_240517_1920x1080-dui0dx.png",
+            "title": "New Menopause Drug for Hot Flashes",
+            "text": "A breakthrough treatment option explained",
+            "link": "https://www.medicalnewstoday.com/articles/fda-approves-new-drug-to-treat-hot-flashes-caused-by-menopause"
+          }
+        },
+        "article_15": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/Pregnant_woman_In_labour_contractionss-1296x728-header.png",
+            "title": "What Do Contractions Feel Like?",
+            "text": "Real insights into labor sensations",
+            "link": "https://www.thebump.com/a/what-do-contractions-feel-like"
+          }
+        },
+        "article_16": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/period-underwear-2048px-9489-2x1-1.png",
+            "title": "PFAS in Period Products",
+            "text": "What you need to know about hidden chemicals",
+            "link": "https://www.medicalnewstoday.com/articles/indicator-of-pfas-found-in-some-but-not-all-period-products"
+          }
+        },
+        "article_17": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/intimate-wash.png",
+            "title": "Vulva & Vagina Care Products",
+            "text": "Choosing safe and effective intimate care options",
+            "link": "https://www.healthline.com/health/womens-health/vulva-vagina-products"
+          }
+        },
+        "article_18": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/07fc8b62-c8fa-4e84-b91e-83d8649c28b7_476a3b28.png",
+            "title": "Celebrities & Pregnancy Stories",
+            "text": "Remarkable moments from high-profile moms",
+            "link": "https://www.yahoo.com/lifestyle/amazing-things-women-have-done-while-pregnant-rihanna-212855849.html"
+          }
+        },
+        "article_19": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/women-embracing-supporting-each-other-symbolizing-fight-diversity-vector-illustration_760443-405.png",
+            "title": "Postpartum Depression Awareness",
+            "text": "Understanding symptoms through real experiences",
+            "link": "https://www.healthline.com/health-news/kylie-jenner-discusses-her-postpartum-depression-what-to-know"
+          }
+        },
+        "article_20": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/why-power-peeing-is-bad-1440x810.png",
+            "title": "Passing Tissue While Urinating",
+            "text": "Unexpected signs women often overlook",
+            "link": "https://www.msn.com/en-us/health/medical/13-menopause-symptoms-you-may-not-have-heard-about/ar-AA1FDE1b"
+          }
+        },
+        "article_21": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/middle-age-black-woman-tired-1024x683-1.png",
+            "title": "Lesser-Known Menopause Symptoms",
+            "text": "Unexpected signs women often overlook",
+            "link": "https://www.medicalnewstoday.com/articles/fda-black-box-warnings-hormone-replacement-therapy-menopause-explainer"
+          }
+        },
+        "article_22": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/2281869.png",
+            "title": "Flying During Pregnancy",
+            "text": "Safety tips and travel considerations",
+            "link": "https://health.usnews.com/pregnancy/articles/can-you-fly-while-pregnant"
+          }
+        },
+        "article_23": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/iStock-990580722-e1588150363154.png",
+            "title": "Balance in Life & Vaginal Health",
+            "text": "Why overall wellness impacts intimate health",
+            "link": "https://www.crunchytales.com/dr-sherry-ross-balance-in-life-and-in-the-vagina-go-hand-in-hand/"
+          }
+        },
+        "article_24": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/image_24.png",
+            "title": "Menopause & Michelle Obama",
+            "text": "A real-world perspective on symptoms and management",
+            "link": "https://www.healthline.com/health-news/michelle-obama-and-menopause-symptoms-how-she-fought-weight-gain-and-hot-flashes"
+          }
+        },
+        "article_25": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/pregnant_20woman_20getting_20her_20blood_20preasure_20checked.png",
+            "title": "Preeclampsia & Blood Pressure Treatment",
+            "text": "New insights into managing pregnancy complications",
+            "link": "https://www.healthline.com/health-news/preeclampsia-and-pregnancy-blood-pressure-drug-may-help-in-severe-cases"
+          }
+        },
+        "article_26": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/Beyond_20Pregnancy_20How_20Ultrasound_20Technology_20is_20Used_20for_20Medical_20Diagnostics.png",
+            "title": "New Pregnancy Imaging Technology",
+            "text": "Early detection of complications explained",
+            "link": "https://www.medicalnewstoday.com/articles/new-imaging-method-can-detect-complications-early-in-pregnancy"
+          }
+        },
+        "article_27": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/menopausal-mature-woman-having-hot-flush-at-home-cooling-herself-with-letters-or-documents.png",
+            "title": "What Is Perimenopause?",
+            "text": "A complete guide to the transition before menopause",
+            "link": "https://www.forbes.com/health/womens-health/menopause/what-is-perimenopause/"
+          }
+        },
+        "article_28": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/hero-image.fill.size_1248x702.v1680277375.png",
+            "title": "Sex Tips for Endometriosis",
+            "text": "Managing pain while maintaining intimacy",
+            "link": "https://www.health.com/condition/endometriosis/sex-tips-if-you"
+          }
+        },
+        "article_29": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/men-pregnant-women-kiss-medical-masks-n-ffp-coronavirus-problems-excessive-protection-man-pregnant-woman-214677906.png",
+            "title": "Embarrassing Pregnancy Sex Issues",
+            "text": "How to handle awkward but common concerns",
+            "link": "https://www.thebump.com/a/embarrassing-pregnancy-sex-issues-how-to-deal"
+          }
+        },
+        "article_30": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/breast-cancer-2024-07-6867a9ff63a64cd169cf208f4d634e90-16x9.png",
+            "title": "Breast Health in Your 50s & 60s",
+            "text": "Screenings, care, and prevention essentials",
+            "link": "https://www.healthcentral.com/article/breast-health-in-your-50s-and-60s"
+          }
+        }
+      },
+      "block_order": [
+        "article_1",
+        "article_2",
+        "article_3",
+        "article_4",
+        "article_5",
+        "article_6",
+        "article_7",
+        "article_8",
+        "article_9",
+        "article_10",
+        "article_11",
+        "article_12",
+        "article_13",
+        "article_14",
+        "article_15",
+        "article_16",
+        "article_17",
+        "article_18",
+        "article_19",
+        "article_20",
+        "article_21",
+        "article_22",
+        "article_23",
+        "article_24",
+        "article_25",
+        "article_26",
+        "article_27",
+        "article_28",
+        "article_29",
+        "article_30"
+      ],
+      "settings": {
+        "subheading": "In the press",
+        "heading": "Articles featuring Dr. Sherry",
+        "text": "<p>Dr. Sherry is a trusted voice for journalists covering women's health, from menopause and pregnancy to sexual wellness.</p>",
+        "heading_size": "h1",
+        "columns": 3,
+        "link_label": "Read the article",
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "articles"
+  ]
+}

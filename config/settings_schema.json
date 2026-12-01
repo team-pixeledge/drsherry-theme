@@ -719,13 +719,13 @@
         "type": "color",
         "id": "badge_sale_background",
         "label": "t:settings_schema.badges.settings.background.label",
-        "default": "#FF4FA3"
+        "default": "#8E2F52"
       },
       {
         "type": "color",
         "id": "badge_sale_text",
         "label": "t:settings_schema.badges.settings.text.label",
-        "default": "#111111"
+        "default": "#FFFFFF"
       },
       {
         "type": "header",
@@ -752,13 +752,13 @@
         "type": "color",
         "id": "badge_new_background",
         "label": "t:settings_schema.badges.settings.background.label",
-        "default": "#D4FF3A"
+        "default": "#F7D2D0"
       },
       {
         "type": "color",
         "id": "badge_new_text",
         "label": "t:settings_schema.badges.settings.text.label",
-        "default": "#111111"
+        "default": "#0C3A6B"
       },
       {
         "type": "header",
@@ -780,7 +780,7 @@
         "type": "color",
         "id": "badge_bestseller_background",
         "label": "t:settings_schema.badges.settings.background.label",
-        "default": "#2F5BFF"
+        "default": "#0C3A6B"
       },
       {
         "type": "color",
@@ -812,13 +812,13 @@
         "type": "color",
         "id": "badge_low_stock_background",
         "label": "t:settings_schema.badges.settings.background.label",
-        "default": "#FF7A2F"
+        "default": "#FBE3A6"
       },
       {
         "type": "color",
         "id": "badge_low_stock_text",
         "label": "t:settings_schema.badges.settings.text.label",
-        "default": "#111111"
+        "default": "#1E2A3B"
       },
       {
         "type": "header",
@@ -835,13 +835,13 @@
         "type": "color",
         "id": "badge_custom_background",
         "label": "t:settings_schema.badges.settings.background.label",
-        "default": "#C9B6FF"
+        "default": "#E3EDE7"
       },
       {
         "type": "color",
         "id": "badge_custom_text",
         "label": "t:settings_schema.badges.settings.text.label",
-        "default": "#111111"
+        "default": "#1F4D3A"
       },
       {
         "type": "header",

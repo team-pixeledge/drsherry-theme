@@ -172,7 +172,19 @@
       "social_instagram": "https://www.instagram.com/drsherryr",
       "social_facebook": "https://www.facebook.com/DrSherryR",
       "social_youtube": "https://www.youtube.com/channel/UCEz1JO9ZhowmqBPD2cEuNVA",
-      "social_linkedin": "https://www.linkedin.com/in/drsherry"
+      "social_linkedin": "https://www.linkedin.com/in/drsherry",
+      "badge_sale_background": "#8E2F52",
+      "badge_sale_text": "#FFFFFF",
+      "badge_new_background": "#F7D2D0",
+      "badge_new_text": "#0C3A6B",
+      "badge_bestseller_background": "#0C3A6B",
+      "badge_bestseller_text": "#FFFFFF",
+      "badge_low_stock_background": "#FBE3A6",
+      "badge_low_stock_text": "#1E2A3B",
+      "badge_custom_background": "#E3EDE7",
+      "badge_custom_text": "#1F4D3A",
+      "badge_new_enable": false,
+      "favicon": "shopify://shop_images/drsherry-favicon.png"
     }
   }
 }

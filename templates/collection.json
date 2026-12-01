@@ -11,23 +11,8 @@
   "sections": {
     "main": {
       "type": "collection",
-      "blocks": {
-        "promo_AwYQxH": {
-          "type": "promo",
-          "settings": {
-            "position": 3,
-            "width": "1",
-            "heading": "Picked by Dr. Sherry",
-            "text": "Pieces picked to wear together.",
-            "button_label": "Shop now",
-            "link": "",
-            "color_scheme": "scheme-4"
-          }
-        }
-      },
-      "block_order": [
-        "promo_AwYQxH"
-      ],
+      "blocks": {},
+      "block_order": [],
       "settings": {
         "show_image": true,
         "show_description": true,

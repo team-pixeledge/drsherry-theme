@@ -1,0 +1,121 @@
+{% comment %}
+  Article links: a grid of cards that link out to articles published
+  elsewhere (press coverage, interviews, expert quotes). Each card shows
+  an image, a title, a short summary and the publication's domain, taken
+  from the link, so a visitor knows they are leaving the site.
+{% endcomment %}
+
+{% render 'section-stylesheet', file: 'section-article-links.css', index: section.index, location: section.location %}
+
+<div class="section color-{{ section.settings.color_scheme }} full-width" style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width article-links stack">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="article-links__intro stack">
+        {%- if section.settings.subheading != blank -%}
+          <p class="label text-muted">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h1 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h1>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="rte text-muted">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ul class="article-links__list" role="list" style="--article-columns: {{ section.settings.columns }};">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign link = block.settings.link
+          assign host = ''
+          if link contains '://'
+            assign host = link | split: '/' | slice: 2 | first | remove_first: 'www.'
+          endif
+        -%}
+        <li class="article-link-card" {{ block.shopify_attributes }}>
+          <div class="article-link-card__media media">
+            {%- if block.settings.image -%}
+              {{
+                block.settings.image
+                | image_url: width: 800
+                | image_tag:
+                  widths: '320, 480, 640, 800',
+                  sizes: '(min-width: 990px) 25vw, (min-width: 750px) 50vw, 100vw',
+                  loading: 'lazy',
+                  alt: ''
+              }}
+            {%- else -%}
+              {% render 'placeholder-svg', name: 'image', class: 'article-link-card__placeholder' %}
+            {%- endif -%}
+          </div>
+          <div class="article-link-card__body stack">
+            {%- if host != blank -%}
+              <p class="label text-muted article-link-card__source">{{ host }}</p>
+            {%- endif -%}
+            <h2 class="h5 article-link-card__title">
+              {%- if link != blank -%}
+                <a href="{{ link }}" class="article-link-card__link" target="_blank" rel="noopener">
+                  {{- block.settings.title | escape -}}
+                  <span class="visually-hidden"> {{ 'accessibility.opens_new_window' | t }}</span>
+                </a>
+              {%- else -%}
+                {{- block.settings.title | escape -}}
+              {%- endif -%}
+            </h2>
+            {%- if block.settings.text != blank -%}
+              <p class="article-link-card__text text-small">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+            {%- if link != blank -%}
+              <span class="article-link-card__more" aria-hidden="true">
+                {{- section.settings.link_label | escape }} {{ 'icon-arrow-right.svg' | inline_asset_content -}}
+              </span>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Article links",
+  "class": "section-article-links",
+  "max_blocks": 50,
+  "settings": [
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "In the press" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Articles featuring Dr. Sherry" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    {
+      "type": "select", "id": "heading_size", "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Medium" },
+        { "value": "h1", "label": "Large" }
+      ],
+      "default": "h1"
+    },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Read the article" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 72 }
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Article",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Article title" },
+        { "type": "textarea", "id": "text", "label": "Summary" },
+        { "type": "url", "id": "link", "label": "Link to the article" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Article links", "blocks": [{ "type": "article" }, { "type": "article" }, { "type": "article" }] }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

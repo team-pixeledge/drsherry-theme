@@ -772,6 +772,64 @@ input:checked + .variant-picker__value.is-sold-out {
   padding-block-end: 1.25rem;
 }
 
+/* Collapsible sections written into a product description
+   (<details><summary>…</summary>…</details>): styled like the accordion
+   blocks, with a CSS chevron since the text comes from the editor. */
+.rte details {
+  border-block-end: 1px solid var(--color-border);
+}
+
+.rte details:first-of-type {
+  border-block-start: 1px solid var(--color-border);
+  margin-block-start: 1.5rem;
+}
+
+.rte summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: 3.25rem;
+  padding-inline-end: 2rem;
+  font-weight: var(--font-body-weight-bold);
+  color: var(--color-heading);
+  list-style: none;
+  cursor: pointer;
+}
+
+.rte summary::-webkit-details-marker {
+  display: none;
+}
+
+.rte summary::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 0.375rem;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.rte details[open] > summary::after {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+.rte details > :not(summary) {
+  margin-block: 0 1rem;
+}
+
+.rte details img {
+  border-radius: var(--radius-media);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rte summary::after {
+    transition: none;
+  }
+}
+
 /* Share: icon buttons (44 px targets) in the social icon style; the
    device's share sheet first where the browser has one. */
 .product__share {

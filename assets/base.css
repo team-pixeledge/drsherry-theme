@@ -1857,6 +1857,10 @@ html:has(.menu-drawer:popover-open) {
   block-size: auto;
 }
 
+.footer__logo--white img {
+  filter: brightness(0) invert(1);
+}
+
 .footer__logo-text {
   margin-block-start: 1rem;
 }

@@ -52,20 +52,11 @@
           "type": "description",
           "settings": {}
         },
-        "care": {
-          "type": "collapsible",
-          "settings": {
-            "heading": "What's included and materials",
-            "content": "<p>List what's in the box and the materials here, or connect a product metafield.</p>",
-            "page": "",
-            "open": false
-          }
-        },
         "shipping": {
           "type": "collapsible",
           "settings": {
             "heading": "Discreet shipping and returns",
-            "content": "<p>Every order ships in plain packaging with nothing on the label that describes what's inside. Add delivery times and the return policy for hygiene products here.</p>",
+            "content": "<p>Every order ships in plain packaging, with nothing on the outside or the label that describes what's inside.</p><p>Unopened items can be returned within 30 days of delivery. Once the protective seal is cut, a product can't be returned or refunded. See the <a href=\"/policies/refund-policy\">refund policy</a> for details.</p>",
             "page": "",
             "open": false
           }
@@ -86,15 +77,6 @@
           "settings": {
             "text": "<p><strong>A note from Dr. Sherry:</strong> not sure where to start? Begin with the smallest size, go slowly and use plenty of water-based lubricant. If you have pain or bleeding, stop and talk to your doctor.</p>"
           }
-        },
-        "usage": {
-          "type": "collapsible",
-          "settings": {
-            "heading": "How to use",
-            "content": "<p>Add step-by-step usage and cleaning instructions here, or connect a product metafield.</p>",
-            "page": "",
-            "open": false
-          }
         }
       },
       "block_order": [
@@ -106,14 +88,12 @@
         "trust",
         "doctor_note",
         "description",
-        "care",
-        "usage",
         "shipping",
         "worn",
         "share"
       ],
       "settings": {
-        "gallery_layout": "magazine",
+        "gallery_layout": "thumbnails_side",
         "sticky_info": true,
         "filter_media_by_color": true,
         "update_url": true,

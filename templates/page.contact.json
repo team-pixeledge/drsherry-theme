@@ -9,16 +9,18 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "page",
-      "settings": {}
-    },
     "form": {
       "type": "contact-form",
       "settings": {
-        "heading": "Contact us"
+        "heading": "Contact Dr. Sherry",
+        "text": "<p>Questions about an order, a product or working with Dr. Sherry? Send a message, or email <a href=\"mailto:drsherry@drsherry.com\">drsherry@drsherry.com</a>.</p><p>This form isn't for medical emergencies or personal medical advice.</p>",
+        "show_phone": true,
+        "show_order_number": false,
+        "heading_size": "h1"
       }
     }
   },
-  "order": ["main", "form"]
+  "order": [
+    "form"
+  ]
 }

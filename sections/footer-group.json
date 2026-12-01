@@ -19,7 +19,8 @@
           "settings": {
             "logo": "shopify://shop_images/drsherry-logo_85bca029-d58c-4986-bd1b-d0092d6df89e.png",
             "logo_width": 150,
-            "text": "<p>Judgment-free education and doctor-designed products for women's intimate health, from puberty to menopause.</p>"
+            "text": "<p>Judgment-free education and doctor-designed products for women's intimate health, from puberty to menopause.</p>",
+            "logo_white": true
           }
         },
         "menu_2": {

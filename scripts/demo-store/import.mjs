@@ -2,9 +2,9 @@
 /**
  * Copies drsherry.com's public content (scripts/demo-store/content.json) into a
  * Shopify store so the Dr Sherry theme can be shown with real products:
- * homepage images (Files, same filenames the theme references), products with
- * images, collections, pages, the blog with its articles, and the main/footer
- * menus. Everything is matched by handle / filename, so it is safe to re-run:
+ * homepage and press-card images (Files, same filenames the theme references),
+ * products with images, collections, pages (with their templates), the blog
+ * with its articles, store policies, and the main/footer menus. Everything is matched by handle / filename, so it is safe to re-run:
  * existing items are updated, never duplicated (product images are only added
  * to a product that has none yet).
  *
@@ -206,6 +206,8 @@ async function importPages() {
     const found = await gql(`query($q: String!) { pages(first: 1, query: $q) { nodes { id handle } } }`, { q: `handle:${p.handle}` });
     const page = found.pages.nodes.find((n) => n.handle === p.handle);
     const input = { title: p.title, handle: p.handle, body: p.body_html || '', isPublished: true };
+    const suffix = content.page_templates?.[p.handle];
+    if (suffix) input.templateSuffix = suffix;
     if (page) {
       const d = await gql(`mutation($id: ID!, $page: PageUpdateInput!) { pageUpdate(id: $id, page: $page) { page { id } userErrors { field message } } }`, { id: page.id, page: input });
       if (userErrors(d.pageUpdate, p.handle)) console.log(`  ~ ${p.title}`);
@@ -242,6 +244,16 @@ async function importBlog() {
       const d = await gql(`mutation($article: ArticleCreateInput!) { articleCreate(article: $article) { article { id } userErrors { field message } } }`, { article: { ...input, blogId } });
       if (userErrors(d.articleCreate, a.handle)) console.log(`  + ${a.title}`);
     }
+  }
+}
+
+// --- policies -------------------------------------------------------------------
+async function importPolicies() {
+  const entries = Object.entries(content.policies || {});
+  console.log(`\nPolicies (${entries.length})`);
+  for (const [type, body] of entries) {
+    const d = await gql(`mutation($p: ShopPolicyInput!) { shopPolicyUpdate(shopPolicy: $p) { shopPolicy { id } userErrors { field message } } }`, { p: { type, body } });
+    if (userErrors(d.shopPolicyUpdate, type)) console.log(`  ~ ${type}`);
   }
 }
 
@@ -321,7 +333,7 @@ async function importMenus() {
 }
 
 // --- run -------------------------------------------------------------------------
-const steps = { files: importFiles, products: importProducts, collections: importCollections, pages: importPages, blog: importBlog, menus: importMenus };
+const steps = { files: importFiles, products: importProducts, collections: importCollections, pages: importPages, blog: importBlog, policies: importPolicies, menus: importMenus };
 const only = process.argv[2];
 if (only && !steps[only]) fail(`Unknown step "${only}". Steps: ${Object.keys(steps).join(', ')}`);
 token = await getToken();
