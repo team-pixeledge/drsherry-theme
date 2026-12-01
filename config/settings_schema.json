@@ -180,7 +180,7 @@
         "type": "checkbox",
         "id": "accent_uppercase",
         "label": "t:settings_schema.typography.settings.accent_uppercase.label",
-        "default": false
+        "default": true
       },
       {
         "type": "font_picker",

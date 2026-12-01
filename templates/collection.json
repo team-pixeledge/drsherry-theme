@@ -11,8 +11,6 @@
   "sections": {
     "main": {
       "type": "collection",
-      "blocks": {},
-      "block_order": [],
       "settings": {
         "show_image": false,
         "show_description": true,

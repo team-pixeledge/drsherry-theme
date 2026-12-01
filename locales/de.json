@@ -289,8 +289,7 @@
     "close_menu": "Menü schließen",
     "main_menu": "Hauptmenü",
     "search": "Suchen",
-    "shop_all": "Alle {{ title }} ansehen",
-    "account": "Konto"
+    "shop_all": "Alle {{ title }} ansehen"
   },
   "localization": {
     "country": "Land/Region",
