@@ -33,7 +33,7 @@
           assign product = block.settings.product
         -%}
         <li class="testimonials__item" data-reveal {{ block.shopify_attributes }}>
-          <figure class="testimonial">
+          <figure class="testimonial{% if section.settings.show_quote_mark %} testimonial--quote-mark{% endif %}">
             {%- if rating > 0 -%}
               <p class="testimonial__rating" role="img" aria-label="{{ 'sections.testimonials.rating' | t: rating: rating, max: 5 }}">
                 {%- for i in (1..5) -%}
@@ -55,6 +55,17 @@
                     | image_tag: widths: '80, 160', sizes: '48px', loading: 'lazy', alt: ''
                   }}
                 </span>
+              {%- elsif section.settings.show_initials and block.settings.author != blank -%}
+                {%- liquid
+                  assign name_words = block.settings.author | remove: '&' | split: ' '
+                  # First letter of the first and the last word: "Emily Carter" → EC.
+                  assign initials = name_words.first | slice: 0
+                  if name_words.size > 1
+                    assign last_initial = name_words.last | slice: 0
+                    assign initials = initials | append: last_initial
+                  endif
+                -%}
+                <span class="testimonial__initials" aria-hidden="true">{{ initials | upcase }}</span>
               {%- endif -%}
               <span class="testimonial__who">
                 <span class="testimonial__name">{{ block.settings.author | escape }}</span>
@@ -124,6 +135,8 @@
       ],
       "default": "h2"
     },
+    { "type": "checkbox", "id": "show_initials", "label": "Show initials when there's no photo", "info": "A round badge with the reviewer's initials, so cards look complete without photos of real people", "default": true },
+    { "type": "checkbox", "id": "show_quote_mark", "label": "Show a quote mark", "default": true },
     { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-2" },
     { "type": "header", "content": "t:sections.all.header__spacing.content" },
     { "type": "range", "id": "padding_top", "label": "t:sections.all.padding_top.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
