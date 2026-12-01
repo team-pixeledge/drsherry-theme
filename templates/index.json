@@ -552,9 +552,9 @@
     "about": {
       "type": "image-with-text",
       "settings": {
-        "image": "shopify://shop_images/1_Dr_Sherry_Primary_picture_2025.jpg",
+        "image": "shopify://shop_images/rwwwer.png",
         "image_position": "start",
-        "image_ratio": "0.8",
+        "image_ratio": "adapt",
         "subheading": "About Dr. Sherry",
         "heading": "Medicine doesn't have to be intimidating",
         "text": "<p>Dr. Sheryl A. Ross is a board-certified OB/GYN with over 30 years of experience, the best-selling author of the She-ology series and co-host of the Pair-a-Docs podcast. She is Chief Medical Officer for Menopause Hormone Therapy at QuickMD and co-founder of Oneself by Dr. Sherry.</p>",
