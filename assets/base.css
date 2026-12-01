@@ -421,7 +421,7 @@ a:hover {
   font-family: var(--font-accent-family);
   font-style: var(--font-accent-style);
   font-weight: var(--font-accent-weight);
-  font-size: 0.8125rem;
+  font-size: var(--button-font-size, 0.8125rem);
   text-transform: var(--font-accent-case);
   letter-spacing: var(--font-accent-letter-spacing);
   line-height: 1.2;

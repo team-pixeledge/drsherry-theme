@@ -46,6 +46,7 @@
     --font-accent-weight: {{ accent_font.weight }};
     --font-accent-case: {% if settings.accent_uppercase %}uppercase{% else %}none{% endif %};
     --font-accent-letter-spacing: {% if settings.accent_uppercase %}0.08em{% else %}0.01em{% endif %};
+    --button-font-size: {% if settings.accent_uppercase %}0.8125rem{% else %}0.9375rem{% endif %};
     --font-script-family: {% if script_font %}{{ script_font.family }}, {{ script_font.fallback_families }}{% else %}var(--font-heading-family){% endif %};
 
     --page-width: {{ settings.page_width }};

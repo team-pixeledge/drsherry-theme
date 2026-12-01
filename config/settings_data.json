@@ -185,7 +185,7 @@
       "badge_custom_text": "#0C3A6B",
       "badge_new_enable": false,
       "favicon": "shopify://shop_images/drsherry-favicon.png",
-      "accent_uppercase": true,
+      "accent_uppercase": false,
       "type_script_font": "nothing_you_could_do_n4",
       "heading_case": "none"
     }
