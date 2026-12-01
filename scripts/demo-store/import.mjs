@@ -320,6 +320,7 @@ async function importMenus() {
       await item('Podcasts', 'page', 'podcasts'),
     ])),
     await item('Contact Dr Sherry', 'page', 'contact-us'),
+    await item('Book an appointment', 'product', 'book-an-appointment'),
   ]);
   await upsertMenu('main-menu', 'Main menu', main);
   const footer = compact([

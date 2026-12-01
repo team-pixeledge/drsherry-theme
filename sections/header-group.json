@@ -130,7 +130,7 @@
         "desktop_layout": "logo_left",
         "menu": "main-menu",
         "menu_open_on": "hover",
-        "highlight_item": "",
+        "highlight_item": "Book an appointment",
         "highlight_style": "pill",
         "mark_current": true,
         "show_shop_all": true,
