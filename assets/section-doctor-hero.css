@@ -176,3 +176,9 @@
     flex: 1 1 100%;
   }
 }
+
+/* The text-link row under the buttons. */
+.doctor-hero__buttons--links {
+  gap: 0.25rem 1.5rem;
+  padding-block-start: 0;
+}

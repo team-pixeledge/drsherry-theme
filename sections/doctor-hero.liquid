@@ -105,32 +105,49 @@
       {%- endif -%}
 
       {%- if buttons.size > 0 -%}
-        <div class="doctor-hero__buttons">
-          {%- for block in buttons -%}
-            {%- if block.settings.label != blank -%}
+        {%- comment -%} Buttons on one row, text links together on the row below. {%- endcomment -%}
+        {%- for pass in (1..2) -%}
+          {%- capture row -%}
+            {%- for block in buttons -%}
               {%- liquid
-                assign button_class = 'button'
-                case block.settings.style
-                  when 'secondary'
-                    assign button_class = 'button button--secondary'
-                  when 'link'
-                    assign button_class = 'button-link doctor-hero__link'
-                endcase
+                assign is_link = false
+                if block.settings.style == 'link'
+                  assign is_link = true
+                endif
+                if pass == 1 and is_link
+                  continue
+                elsif pass == 2 and is_link == false
+                  continue
+                endif
               -%}
-              <a
-                class="{{ button_class }}"
-                href="{{ block.settings.link | default: routes.all_products_collection_url }}"
-                {% if block.settings.new_tab %}target="_blank" rel="noopener"{% endif %}
-                {{ block.shopify_attributes }}
-              >
-                {{- block.settings.label | escape -}}
-                {%- if block.settings.new_tab -%}
-                  <span class="visually-hidden"> {{ 'accessibility.opens_new_window' | t }}</span>
-                {%- endif -%}
-              </a>
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
+              {%- if block.settings.label != blank -%}
+                {%- liquid
+                  assign button_class = 'button'
+                  case block.settings.style
+                    when 'secondary'
+                      assign button_class = 'button button--secondary'
+                    when 'link'
+                      assign button_class = 'button-link doctor-hero__link'
+                  endcase
+                -%}
+                <a
+                  class="{{ button_class }}"
+                  href="{{ block.settings.link | default: routes.all_products_collection_url }}"
+                  {% if block.settings.new_tab %}target="_blank" rel="noopener"{% endif %}
+                  {{ block.shopify_attributes }}
+                >
+                  {{- block.settings.label | escape -}}
+                  {%- if block.settings.new_tab -%}
+                    <span class="visually-hidden"> {{ 'accessibility.opens_new_window' | t }}</span>
+                  {%- endif -%}
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if row != blank -%}
+            <div class="doctor-hero__buttons{% if pass == 2 %} doctor-hero__buttons--links{% endif %}">{{ row }}</div>
+          {%- endif -%}
+        {%- endfor -%}
       {%- endif -%}
     </div>
   </div>
