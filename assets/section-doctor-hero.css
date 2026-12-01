@@ -82,6 +82,18 @@
   max-inline-size: 36rem;
 }
 
+/* The heading is sized to its column, so the longest word of a wide
+   display face never breaks mid-word. */
+.doctor-hero__content {
+  container-type: inline-size;
+}
+
+.doctor-hero__heading {
+  font-size: min(calc(var(--font-heading-scale) * 6rem), 8.6cqi);
+  hyphens: manual;
+  overflow-wrap: normal;
+}
+
 .doctor-hero__eyebrow {
   color: var(--color-link);
 }

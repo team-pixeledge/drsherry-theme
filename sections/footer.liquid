@@ -74,7 +74,16 @@
                 assign logo_height = logo_width | divided_by: logo.aspect_ratio | round
                 assign logo_sizes = logo_width | append: 'px'
               -%}
-              <a href="{{ routes.root_url }}" class="footer__logo{% if block.settings.logo_white %} footer__logo--white{% endif %}">
+              {%- liquid
+                # A dark logo disappears on a dark footer: show it in white when
+                # asked, or automatically when the footer's background is dark.
+                assign footer_brightness = section.settings.color_scheme.settings.background | color_brightness
+                assign logo_white = block.settings.logo_white
+                if footer_brightness < 100
+                  assign logo_white = true
+                endif
+              -%}
+              <a href="{{ routes.root_url }}" class="footer__logo{% if logo_white %} footer__logo--white{% endif %}">
                 {%- if logo -%}
                   {{
                     logo
@@ -256,7 +265,7 @@
       "settings": [
         { "type": "image_picker", "id": "logo", "label": "t:sections.header.settings.logo.label", "info": "t:sections.footer.blocks.logo.settings.logo.info" },
         { "type": "range", "id": "logo_width", "label": "t:sections.header.settings.logo_width.label", "min": 60, "max": 300, "step": 10, "unit": "px", "default": 120 },
-        { "type": "checkbox", "id": "logo_white", "label": "Show logo in white", "info": "For a dark logo on a dark footer", "default": false },
+        { "type": "checkbox", "id": "logo_white", "label": "Show logo in white", "info": "Automatic when the footer color scheme is dark", "default": false },
         { "type": "richtext", "id": "text", "label": "t:sections.footer.blocks.text.settings.text.label" },
         { "type": "header", "content": "t:sections.footer.blocks.layout.header.content" },
         { "type": "checkbox", "id": "stack_with_previous", "label": "t:sections.footer.blocks.layout.stack_with_previous.label", "info": "t:sections.footer.blocks.layout.stack_with_previous.info", "default": false },
