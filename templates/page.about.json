@@ -1,0 +1,466 @@
+{
+  "sections": {
+    "intro": {
+      "type": "doctor-hero",
+      "settings": {
+        "image": "shopify://shop_images/1_Dr_Sherry_Primary_picture_2025.jpg",
+        "image_position": "end",
+        "show_shape": true,
+        "highlight_color": "#ECE6E7",
+        "badge_title": "30+ years",
+        "badge_text": "Board-certified OB/GYN",
+        "badge_color_scheme": "scheme-3",
+        "eyebrow": "About Dr. Sherry",
+        "heading": "Meet Dr. Sherry",
+        "heading_accent": "Sheryl A. Ross, MD",
+        "heading_size": "h1",
+        "text": "<p>Dr. Sheryl A. Ross — better known as \"Dr. Sherry\" — has spent over 30 years as a board-certified OB/GYN on a mission to make intimate health conversations less awkward and more empowering.</p><p>She believes everyone deserves honest, judgment-free answers about their bodies, whether you're 15 or 85.</p>",
+        "signature": "",
+        "color_scheme": "scheme-2",
+        "padding_top": 48,
+        "padding_bottom": 72
+      },
+      "blocks": {
+        "credential_1": {
+          "type": "credential",
+          "settings": {
+            "text": "Board-certified OB/GYN",
+            "icon": "stethoscope"
+          }
+        },
+        "credential_2": {
+          "type": "credential",
+          "settings": {
+            "text": "Certified Menopause Practitioner",
+            "icon": "heart"
+          }
+        },
+        "credential_3": {
+          "type": "credential",
+          "settings": {
+            "text": "Best-selling She-ology author",
+            "icon": "star"
+          }
+        },
+        "credential_4": {
+          "type": "credential",
+          "settings": {
+            "text": "\"Top Doctor\" and \"Patient's Choice\" awards",
+            "icon": "shield"
+          }
+        },
+        "button_5": {
+          "type": "button",
+          "settings": {
+            "label": "Book a consultation",
+            "link": "shopify://products/book-an-appointment",
+            "style": "primary",
+            "new_tab": false
+          }
+        },
+        "button_6": {
+          "type": "button",
+          "settings": {
+            "label": "Shop her products",
+            "link": "shopify://collections/sexual-wellness-products",
+            "style": "secondary",
+            "new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "credential_1",
+        "credential_2",
+        "credential_3",
+        "credential_4",
+        "button_5",
+        "button_6"
+      ]
+    },
+    "story": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Medicine doesn't have to be intimidating",
+        "text": "<p>Through her practice, writing and various ventures, Dr. Sherry has dedicated her career to breaking down the barriers that keep people from getting the care and information they need.</p><p>She's built her reputation on being the doctor who listens without judgment, explains things clearly, and never makes you feel embarrassed about asking questions — even the ones you've been too shy to ask anyone else.</p>",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "alignment": "center",
+        "heading_size": "h2",
+        "color_scheme": "scheme-1",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "work": {
+      "type": "feature-cards",
+      "settings": {
+        "subheading": "Her work",
+        "heading": "Books, TV, podcast and more",
+        "text": "",
+        "heading_alignment": "center",
+        "heading_size": "h2",
+        "columns": 3,
+        "feature_first": false,
+        "color_scheme": "scheme-2",
+        "padding_top": 72,
+        "padding_bottom": 72
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/mega-books.jpg",
+            "image_style": "cover",
+            "eyebrow": "Books",
+            "heading": "The She-ology books",
+            "text": "<p>Two best-selling go-to guides: <em>She-ology: The Definitive Guide to Women's Intimate Health. Period.</em> and <em>She-ology, the She-quel: Let's Continue the Conversation</em>.</p>",
+            "button_label": "Shop the books",
+            "link": "shopify://collections/books-by-dr-sherry",
+            "button_style": "secondary",
+            "new_tab": false,
+            "color_scheme": "scheme-2"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "",
+            "image_style": "cover",
+            "eyebrow": "Television",
+            "heading": "Lady Parts",
+            "text": "<p>Co-host, with actress Sarah Hyland, of <em>Lady Parts</em> on the Ellen Digital Network — nominated for a Critics' Choice Real TV Award.</p>",
+            "button_label": "See her media",
+            "link": "shopify://pages/media",
+            "button_style": "secondary",
+            "new_tab": false,
+            "color_scheme": "scheme-3"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/PairADocs_Pod.jpg",
+            "image_style": "cover",
+            "eyebrow": "Podcast",
+            "heading": "Pair-A-Docs",
+            "text": "<p>Two experts. Zero filters. Whole truth. With sex therapist Dr. Tammy Nelson — from relationships and hormones to mental health.</p>",
+            "button_label": "Listen to the podcast",
+            "link": "https://pairadocspod.com/",
+            "button_style": "secondary",
+            "new_tab": true,
+            "color_scheme": "scheme-2"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Banner_QuickMD_MHT_e6a50ecb-c3b9-4633-8b04-22c1b1bd347d.jpg",
+            "image_style": "cover",
+            "eyebrow": "Telehealth",
+            "heading": "QuickMD",
+            "text": "<p>Chief Medical Officer for Menopause Hormone Therapy at QuickMD, helping women through hormonal transitions.</p>",
+            "button_label": "Book menopause support",
+            "link": "https://www.quick.md/treatment/menopause-hormone-therapy/",
+            "button_style": "secondary",
+            "new_tab": true,
+            "color_scheme": "scheme-2"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/bg_1_c05a96bc-fa3c-42e2-8bb0-8ff37f3a5d39.png",
+            "image_style": "cover",
+            "eyebrow": "Skincare",
+            "heading": "Oneself by Dr. Sherry",
+            "text": "<p>Co-founder of an intimate skincare brand launching in 2026: care for your most delicate areas, the way you care for your face.</p>",
+            "button_label": "Explore Oneself",
+            "link": "https://oneselfbydrsherry.com/",
+            "button_style": "secondary",
+            "new_tab": true,
+            "color_scheme": "scheme-2"
+          }
+        },
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Dr_sherry_Banner_2.jpg",
+            "image_style": "cover",
+            "eyebrow": "App",
+            "heading": "Ask Dr. Sherry",
+            "text": "<p>For the questions you have at 2 AM: private, personalized health guidance whenever you need it most.</p>",
+            "button_label": "Open the app",
+            "link": "https://askdrsherryr.com/",
+            "button_style": "secondary",
+            "new_tab": true,
+            "color_scheme": "scheme-2"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5",
+        "card_6"
+      ]
+    },
+    "belief": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "\"When people have accurate information and feel comfortable talking about their bodies, they make better decisions about their health.\"",
+        "text": "<p>— Dr. Sherry Ross</p>",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "alignment": "center",
+        "heading_size": "h2",
+        "color_scheme": "scheme-3",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "press": {
+      "type": "press",
+      "settings": {
+        "heading": "As featured in",
+        "layout": "logos",
+        "logo_height": 40,
+        "color_scheme": "scheme-1",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "heading_size": "h3",
+        "logo_style": "mono",
+        "dividers": true
+      },
+      "blocks": {
+        "publication_1": {
+          "type": "publication",
+          "settings": {
+            "logo": "shopify://shop_images/Artboard_1_16.png",
+            "name": "Forbes",
+            "quote": "",
+            "link": ""
+          }
+        },
+        "publication_2": {
+          "type": "publication",
+          "settings": {
+            "logo": "shopify://shop_images/Artboard_3_12.png",
+            "name": "Teen Vogue",
+            "quote": "",
+            "link": ""
+          }
+        },
+        "publication_3": {
+          "type": "publication",
+          "settings": {
+            "logo": "shopify://shop_images/Artboard_4_6.png",
+            "name": "Livestrong",
+            "quote": "",
+            "link": ""
+          }
+        },
+        "publication_4": {
+          "type": "publication",
+          "settings": {
+            "logo": "shopify://shop_images/Artboard_5_6.png",
+            "name": "InStyle",
+            "quote": "",
+            "link": ""
+          }
+        },
+        "publication_5": {
+          "type": "publication",
+          "settings": {
+            "logo": "shopify://shop_images/Artboard_6_5.png",
+            "name": "HealthCentral",
+            "quote": "",
+            "link": ""
+          }
+        },
+        "publication_6": {
+          "type": "publication",
+          "settings": {
+            "logo": "shopify://shop_images/Artboard_7_8.png",
+            "name": "Los Angeles Times",
+            "quote": "",
+            "link": ""
+          }
+        },
+        "publication_7": {
+          "type": "publication",
+          "settings": {
+            "logo": "shopify://shop_images/mtv_music_tv_160x160_2x_c9ea6dc6-f9d5-4240-a7ac-aee9153f742a.png",
+            "name": "MTV",
+            "quote": "",
+            "link": ""
+          }
+        },
+        "publication_8": {
+          "type": "publication",
+          "settings": {
+            "logo": "shopify://shop_images/yahoo_160x160_2x_391a829e-2e17-436e-93f6-328eb5b0d9b2.png",
+            "name": "Yahoo",
+            "quote": "",
+            "link": ""
+          }
+        },
+        "publication_9": {
+          "type": "publication",
+          "settings": {
+            "logo": "shopify://shop_images/Artboard_8_3.png",
+            "name": "Women's Health",
+            "quote": "",
+            "link": ""
+          }
+        },
+        "publication_10": {
+          "type": "publication",
+          "settings": {
+            "logo": "shopify://shop_images/Artboard_9_3.png",
+            "name": "Prevention",
+            "quote": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "publication_1",
+        "publication_9",
+        "publication_10",
+        "publication_2",
+        "publication_3",
+        "publication_4",
+        "publication_5",
+        "publication_6",
+        "publication_7",
+        "publication_8"
+      ]
+    },
+    "voices": {
+      "type": "testimonials",
+      "settings": {
+        "subheading": "From public figures to industry leaders",
+        "heading": "Voices that shape the conversation",
+        "layout": "row",
+        "columns": 3,
+        "columns_mobile": "1",
+        "heading_size": "h1",
+        "color_scheme": "scheme-1",
+        "padding_top": 80,
+        "padding_bottom": 80
+      },
+      "blocks": {
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Dr Sherry breaks down all taboos about female anatomy in a way that makes you feel like you are talking to a trusted friend or a big sister. She gives you real, no nonsense answers to questions you might never have thought to ask. Even the embarrassing ones!</p>",
+            "author": "Reese Witherspoon",
+            "detail": "",
+            "rating": 0
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Dr Sherry is my own personal advocate for holistic wellness and I love her. I am proud to have Dr Sherry in my corner, not only as an expert and doctor but as a kind and compassionate champion for all women and children.</p>",
+            "author": "Jennifer Garner",
+            "detail": "",
+            "rating": 0
+          }
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Dr Sherry Ross is one of the brightest and smartest doctors we know. She has de-mystified so many taboo subjects, bringing them into the forefront rather than leaving unanswered questions.</p>",
+            "author": "Katharine McPhee & David Foster",
+            "detail": "",
+            "rating": 0
+          }
+        },
+        "testimonial_4": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>She has put me at ease in talking about any and all of my health concerns, especially those potentially embarrassing ones. And who doesn't need a doctor like that?</p>",
+            "author": "Kirsten Dunst",
+            "detail": "",
+            "rating": 0
+          }
+        },
+        "testimonial_5": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Dr. Sherry is the best. Few people have as much experience and expertise as she has. I have been so lucky to be her patient and to have had access to her seemingly endless knowledge.</p>",
+            "author": "Zooey Deschanel",
+            "detail": "",
+            "rating": 0
+          }
+        },
+        "testimonial_6": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Dr Sherry Ross is such a blessing for all of her patients and for those of us reading her books. I love her and am so thankful for her wisdom.</p>",
+            "author": "Catherine Bach",
+            "detail": "",
+            "rating": 0
+          }
+        },
+        "testimonial_7": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Dr. Sherry is a front-line warrior in the education of women of all types and ages. Read this book and learn from the best!</p>",
+            "author": "Jennifer Salke",
+            "detail": "",
+            "rating": 0
+          }
+        },
+        "testimonial_8": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Dr. Sherry has always encouraged me to embrace my own health care and not be afraid to ask the tough questions.</p>",
+            "author": "Kathy Hilton",
+            "detail": "",
+            "rating": 0
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_1",
+        "testimonial_2",
+        "testimonial_3",
+        "testimonial_4",
+        "testimonial_5",
+        "testimonial_6",
+        "testimonial_7",
+        "testimonial_8"
+      ]
+    },
+    "booking": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Talk to Dr. Sherry's team",
+        "text": "<p>Book a private, judgment-free consultation at a time that suits you.</p>",
+        "button_label": "Book a consultation",
+        "button_link": "shopify://products/book-an-appointment",
+        "button_style": "secondary",
+        "alignment": "center",
+        "heading_size": "h2",
+        "color_scheme": "scheme-3",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "story",
+    "work",
+    "belief",
+    "press",
+    "voices",
+    "booking"
+  ]
+}

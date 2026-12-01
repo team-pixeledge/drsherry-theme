@@ -856,19 +856,16 @@
       }
     },
     "booking": {
-      "type": "image-with-text",
+      "type": "rich-text",
       "settings": {
-        "image": "shopify://shop_images/rwwwer.png",
-        "image_position": "end",
-        "image_ratio": "adapt",
-        "subheading": "Private consultations",
         "heading": "Talk to Dr. Sherry's team",
         "text": "<p>Book a private, judgment-free consultation at a time that suits you. Pick a date and time online — you'll get a confirmation email with the details.</p>",
         "button_label": "Book a consultation",
         "button_link": "shopify://products/book-an-appointment",
-        "button_style": "primary",
-        "heading_size": "h1",
-        "color_scheme": "scheme-1",
+        "button_style": "secondary",
+        "alignment": "center",
+        "heading_size": "h2",
+        "color_scheme": "scheme-3",
         "padding_top": 72,
         "padding_bottom": 72
       }

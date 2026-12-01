@@ -408,6 +408,22 @@
         "default": "square"
       },
       {
+        "type": "select",
+        "id": "card_image_fit",
+        "label": "Image fit",
+        "options": [
+          {
+            "value": "contain",
+            "label": "Show the whole image"
+          },
+          {
+            "value": "cover",
+            "label": "Fill the card (crops)"
+          }
+        ],
+        "default": "contain"
+      },
+      {
         "type": "checkbox",
         "id": "card_hover_image",
         "label": "t:settings_schema.product_cards.settings.card_hover_image.label",

@@ -215,9 +215,21 @@
 
     {%- if thumbnails and shown_ids.size > 1 -%}
       {%- comment -%} Same order as the list: the lead video first, then the rest. {%- endcomment -%}
+      {%- comment -%}
+        Thumbnails below: a slider with previous / next arrows (<scroll-row>)
+        instead of a scrollbar; swipe still works.
+      {%- endcomment -%}
+      {%- assign thumbs_slider = false -%}
+      {%- if layout == 'thumbnails_below' -%}
+        {%- assign thumbs_slider = true -%}
+        <script src="{{ 'scroll-row.js' | asset_url }}" defer></script>
+        {{ 'component-scroll-row.css' | asset_url | stylesheet_tag }}
+        <scroll-row class="scroll-row product-media__thumbs-row">
+      {%- endif -%}
       <media-thumbnails
         class="product-media__thumbs"
         data-target="MediaList-{{ section_id }}"
+        {% if thumbs_slider %}data-scroll-row-list{% endif %}
         role="group"
         aria-label="{{ 'products.product.media_gallery' | t }}"
       >
@@ -262,6 +274,15 @@
           {%- endfor -%}
         {%- endfor -%}
       </media-thumbnails>
+      {%- if thumbs_slider -%}
+          <button type="button" class="scroll-row__button scroll-row__button--prev" data-scroll-row-prev hidden aria-label="{{ 'general.scroll_row.previous' | t }}">
+            {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+          </button>
+          <button type="button" class="scroll-row__button scroll-row__button--next" data-scroll-row-next hidden aria-label="{{ 'general.scroll_row.next' | t }}">
+            {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+          </button>
+        </scroll-row>
+      {%- endif -%}
     {%- endif -%}
   {%- endif -%}
 

@@ -24,7 +24,15 @@
 
 <div class="section color-{{ section.settings.color_scheme }} full-width doctor-hero-section" style="--highlight: {{ section.settings.highlight_color }}; --section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width doctor-hero doctor-hero--image-{{ section.settings.image_position }}">
-    <div class="doctor-hero__visual">
+    {%- comment -%} A small photo is never shown wider than it can stay sharp (width / 1.5). {%- endcomment -%}
+    {%- liquid
+      assign visual_cap = ''
+      if image and image.width < 1100
+        assign cap_px = image.width | divided_by: 1.5 | round
+        assign visual_cap = 'max-inline-size: ' | append: cap_px | append: 'px;'
+      endif
+    -%}
+    <div class="doctor-hero__visual" style="{{ visual_cap }}">
       {%- if section.settings.show_shape -%}
         <span class="doctor-hero__shape" aria-hidden="true"></span>
       {%- endif -%}
