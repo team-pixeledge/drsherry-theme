@@ -13,3 +13,6 @@ lighthouse-report/
 .claude/
 staging-review/
 staging-review-results.json
+
+# Store credentials for scripts/demo-store
+scripts/demo-store/.env

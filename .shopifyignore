@@ -11,3 +11,8 @@
 #
 # Ignore templates and sections with a regular expression:
 #   /(templates|sections)/.*\.json/
+
+# Tooling, not theme files
+scripts/
+README.md
+CLAUDE.md
