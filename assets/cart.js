@@ -525,7 +525,10 @@ class CartRecommendations extends HTMLElement {
       this.hidden = true;
       return;
     }
-    this.list.innerHTML = `<ul class="cart-recs__list" role="list">${kept}</ul>`;
+    // A slider (<scroll-row>, assets/scroll-row.js): one card in view,
+    // previous / next arrows, swipe still works.
+    const arrows = this.querySelector('template[data-cart-recs-arrows]')?.innerHTML || '';
+    this.list.innerHTML = `<scroll-row class="scroll-row cart-recs__scroller"><ul class="cart-recs__list" role="list" data-scroll-row-list tabindex="0" aria-labelledby="CartRecsHeading">${kept}</ul>${arrows}</scroll-row>`;
     this.hidden = false;
   }
 }

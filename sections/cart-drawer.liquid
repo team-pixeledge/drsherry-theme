@@ -15,6 +15,10 @@
   {{ 'component-free-shipping.css' | asset_url | stylesheet_tag }}
 </noscript>
 {% render 'delayed-script', file: 'cart.js' %}
+{%- if settings.cart_drawer_recommendations -%}
+  {% render 'delayed-script', file: 'scroll-row.js' %}
+  {{ 'component-scroll-row.css' | asset_url | stylesheet_tag: media: 'print', onload: "this.media='all'" }}
+{%- endif -%}
 
 <cart-drawer>
   <dialog
@@ -64,8 +68,17 @@
               data-limit="{{ settings.cart_drawer_recommendations_count }}"
               hidden
             >
-              <h3 class="cart-recs__heading">{{ recs_heading | escape }}</h3>
+              <h3 class="cart-recs__heading" id="CartRecsHeading">{{ recs_heading | escape }}</h3>
               <div data-cart-recs-slot></div>
+              {%- comment -%} Slider arrows, used by assets/cart.js when it shows the row. {%- endcomment -%}
+              <template data-cart-recs-arrows>
+                <button type="button" class="scroll-row__button scroll-row__button--prev" data-scroll-row-prev hidden aria-label="{{ 'general.scroll_row.previous' | t }}">
+                  {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+                </button>
+                <button type="button" class="scroll-row__button scroll-row__button--next" data-scroll-row-next hidden aria-label="{{ 'general.scroll_row.next' | t }}">
+                  {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+                </button>
+              </template>
             </cart-recommendations>
           {%- endif -%}
         </div>

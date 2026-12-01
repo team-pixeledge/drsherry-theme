@@ -135,8 +135,32 @@
   overscroll-behavior-inline: contain;
   scroll-padding-inline: 1.5rem;
   scroll-snap-type: inline mandatory;
-  scrollbar-width: thin;
+  scrollbar-width: none;
   list-style: none;
+}
+
+.cart-recs__list::-webkit-scrollbar {
+  display: none;
+}
+
+/* Slider: one whole card in view; the arrows sit over the card edges. */
+.cart-recs__scroller {
+  --scroll-row-button-top: 50%;
+  display: block;
+}
+
+.cart-recs__scroller .cart-recs__list {
+  grid-auto-columns: 100%;
+  padding-inline: 3.25rem;
+  scroll-padding-inline: 3.25rem;
+}
+
+.cart-recs__scroller .scroll-row__button--prev {
+  inset-inline-start: 0.375rem;
+}
+
+.cart-recs__scroller .scroll-row__button--next {
+  inset-inline-end: 0.375rem;
 }
 
 .cart-recs__list:has(> .cart-recs__item:only-child) {
