@@ -156,7 +156,7 @@
         "search_show_pages": true,
         "search_show_articles": true,
         "search_layout": "full",
-        "search_color_scheme": "",
+        "search_color_scheme": "scheme-2",
         "sticky": true,
         "hide_on_scroll": false,
         "transparent_home": false,
