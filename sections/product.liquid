@@ -187,7 +187,12 @@
 
           {%- when 'description' -%}
             {%- if product.description != blank -%}
-              <div class="product__description rte" {{ block.shopify_attributes }}>{{ product.description }}</div>
+              {%- comment -%}
+                Images written into a description load only when scrolled to
+                (or when their collapsible section opens), never with the page.
+              {%- endcomment -%}
+              {%- assign description = product.description | replace: '<img ', '<img loading="lazy" decoding="async" ' -%}
+              <div class="product__description rte" {{ block.shopify_attributes }}>{{ description }}</div>
             {%- endif -%}
 
           {%- when 'collapsible' -%}
