@@ -576,3 +576,9 @@
 .product-card--color-chosen .product-card__image--hover {
   display: none;
 }
+
+/* Image fit (Theme settings > Product cards): beats the generic
+   `.media > img { object-fit: cover }` so whole product photos show. */
+.product-card__media > .product-card__image {
+  object-fit: var(--card-image-fit, contain);
+}
