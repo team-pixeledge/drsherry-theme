@@ -12,7 +12,7 @@
     "intro": {
       "type": "doctor-hero",
       "settings": {
-        "image": "shopify://shop_images/1_Dr_Sherry_Primary_picture_2025.jpg",
+        "image": "shopify://shop_images/rwwwer.png",
         "image_position": "end",
         "show_shape": true,
         "badge_title": "30+ years",
@@ -552,7 +552,7 @@
     "about": {
       "type": "image-with-text",
       "settings": {
-        "image": "shopify://shop_images/rwwwer.png",
+        "image": "shopify://shop_images/1_Dr_Sherry_Primary_picture_2025.jpg",
         "image_position": "start",
         "image_ratio": "adapt",
         "subheading": "About Dr. Sherry",

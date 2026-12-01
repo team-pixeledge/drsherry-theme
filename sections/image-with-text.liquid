@@ -18,7 +18,19 @@
   {%- assign image_2 = section.settings.image_2 -%}
   <div class="page-width image-with-text image-with-text--image-{{ section.settings.image_position }}{% if image_2 %} image-with-text--collage{% endif %}">
     <div class="image-with-text__visual">
-    <div class="image-with-text__media media" style="--media-ratio: {% if section.settings.image_ratio == 'adapt' and image %}{{ image.aspect_ratio }}{% elsif section.settings.image_ratio == 'adapt' %}0.8{% else %}{{ section.settings.image_ratio }}{% endif %}" data-reveal>
+    {%- comment -%}
+      Never shown larger than the photo can stay sharp: a small upload is
+      capped at its width / 1.5 (sharp on most phone and laptop screens)
+      and centred in its column.
+    {%- endcomment -%}
+    {%- liquid
+      assign media_cap = ''
+      if image and image.width < 1400
+        assign cap_px = image.width | divided_by: 1.5 | round
+        assign media_cap = 'max-inline-size: ' | append: cap_px | append: 'px; margin-inline: auto;'
+      endif
+    -%}
+    <div class="image-with-text__media media" style="--media-ratio: {% if section.settings.image_ratio == 'adapt' and image %}{{ image.aspect_ratio }}{% elsif section.settings.image_ratio == 'adapt' %}0.8{% else %}{{ section.settings.image_ratio }}{% endif %}; {{ media_cap }}" data-reveal>
       {%- if image -%}
         {{
           image
