@@ -1,0 +1,110 @@
+{% comment %}
+  Quick add drawer content for one product, requested by
+  assets/product-card.js as {product.url}?section_id=quick-add. Reuses the
+  product page's variant picker and buy box; variant changes go through
+  product-info, which re-requests this section.
+{% endcomment %}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign form_id = 'QuickAddForm-' | append: product.id
+-%}
+
+<div data-quick-add-body>
+  <product-info
+    class="quick-add-product"
+    data-section-id="quick-add"
+    data-product-url="{{ product.url }}"
+    data-update-url="false"
+  >
+    <p class="visually-hidden" role="status" data-product-status></p>
+    {%- comment -%}
+      Swipeable gallery: the selected variant's media first, then the rest.
+      With several images, theme setting quick_view_gallery_nav shows dots
+      (scroll bar hidden, one image per view) or the plain scroll bar.
+    {%- endcomment -%}
+    {%- liquid
+      assign first_media = variant.featured_media | default: product.featured_media
+      assign media_count = 0
+      if first_media
+        assign media_count = 1
+        for media in product.media limit: 10
+          unless media.id == first_media.id
+            assign media_count = media_count | plus: 1
+          endunless
+        endfor
+      endif
+      assign show_dots = false
+      if media_count > 1 and settings.quick_view_gallery_nav != 'scrollbar'
+        assign show_dots = true
+      endif
+    -%}
+    <div class="quick-add-product__gallery{% if show_dots %} quick-add-product__gallery--dots{% endif %}" data-product-region="quick-media">
+      {%- if first_media -%}
+        <ul
+          class="quick-add-product__media-list"
+          id="QuickAddMedia-{{ product.id }}"
+          role="list"
+          tabindex="0"
+          aria-label="{{ 'products.product.media_gallery' | t }}"
+        >
+          <li class="quick-add-product__media media">
+            {% render 'product-media-item', media: first_media, sizes: '(min-width: 750px) 420px, 90vw' %}
+          </li>
+          {%- for media in product.media limit: 10 -%}
+            {%- unless media.id == first_media.id -%}
+              <li class="quick-add-product__media media">
+                {% render 'product-media-item', media: media, sizes: '(min-width: 750px) 420px, 90vw' %}
+              </li>
+            {%- endunless -%}
+          {%- endfor -%}
+        </ul>
+        {%- if show_dots -%}
+          <media-dots class="media-dots" data-target="QuickAddMedia-{{ product.id }}">
+            {%- for i in (1..media_count) -%}
+              <button
+                type="button"
+                class="media-dots__dot"
+                data-index="{{ forloop.index0 }}"
+                aria-controls="QuickAddMedia-{{ product.id }}"
+                aria-label="{{ 'products.product.media_go_to' | t: number: i, count: media_count }}"
+                {% if forloop.first %}
+                  aria-current="true"
+                {% endif %}
+              ></button>
+            {%- endfor -%}
+          </media-dots>
+        {%- endif -%}
+      {%- else -%}
+        <div class="quick-add-product__media media">{% render 'placeholder-svg', name: 'product-apparel-1', class: 'product-media__placeholder' %}</div>
+      {%- endif -%}
+    </div>
+    <div class="quick-add-product__info product__info">
+      {% render 'product-badges', product: product %}
+      <h2 class="h3">{{ product.title | escape }}</h2>
+      <div class="product__price" data-product-region="price">
+        {% render 'price', product: product, variant: variant %}
+      </div>
+      {%- if product.description != blank -%}
+        <p class="quick-add-product__description text-small text-muted">{{ product.description | strip_html | truncatewords: 30 }}</p>
+      {%- endif -%}
+      {% render 'product-variant-picker', product: product, section_id: 'quick-add' %}
+      {% render 'product-buy-form',
+        product: product,
+        variant: variant,
+        form_id: form_id,
+        section_id: 'quick-add',
+        show_quantity: true,
+        show_dynamic_checkout: false
+      %}
+      <a class="button-link text-small" href="{{ product.url }}">{{ 'products.product.view_details' | t }}</a>
+    </div>
+  </product-info>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.quick_add.name",
+  "settings": []
+}
+{% endschema %}

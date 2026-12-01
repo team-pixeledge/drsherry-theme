@@ -1,0 +1,84 @@
+{% comment %}
+  404 page: message, an optional search form and an optional link back to the shop.
+  Every text setting left blank falls back to the store language's translation,
+  so a multi-language store keeps translated copy unless the merchant writes their own.
+{% endcomment %}
+
+{%- liquid
+  # Typed text is escaped here; translations (the fallback) already are.
+  assign eyebrow = section.settings.subheading | escape
+  if section.settings.subheading == blank
+    assign eyebrow = '404.title' | t
+  endif
+  assign heading = section.settings.heading | escape
+  if heading == blank
+    assign heading = '404.heading' | t
+  endif
+  assign search_placeholder = section.settings.search_placeholder | escape
+  if search_placeholder == blank
+    assign search_placeholder = 'search.placeholder' | t
+  endif
+  assign button_label = section.settings.button_label | escape
+  if button_label == blank
+    assign button_label = '404.back_to_shopping' | t
+  endif
+  assign button_link = section.settings.button_link | default: routes.all_products_collection_url
+-%}
+
+<div class="section color-{{ section.settings.color_scheme }} full-width">
+  <div class="page-width stack not-found" style="--stack-gap: 1.25rem; max-inline-size: 36rem; align-items: center; text-align: center;">
+    {%- if section.settings.show_subheading -%}
+      <p class="h6 text-muted">{{ eyebrow }}</p>
+    {%- endif -%}
+    <h1 class="{{ section.settings.heading_size }}">{{ heading }}</h1>
+    {%- if section.settings.text != blank -%}
+      <div class="text-muted rte">{{ section.settings.text }}</div>
+    {%- else -%}
+      <p class="text-muted">{{ '404.not_found' | t }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.show_search -%}
+      <form action="{{ routes.search_url }}" method="get" role="search" class="not-found__search" style="display: flex; gap: 0.5rem; inline-size: 100%;">
+        <label class="visually-hidden" for="NotFoundSearch-{{ section.id }}">{{ 'search.title' | t }}</label>
+        <input class="input" style="flex: 1; min-inline-size: 0;" type="search" id="NotFoundSearch-{{ section.id }}" name="q" placeholder="{{ search_placeholder }}">
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="submit" class="button">{{ 'search.submit' | t }}</button>
+      </form>
+    {%- endif -%}
+
+    {%- if section.settings.show_button -%}
+      <a class="button button--secondary" href="{{ button_link }}">{{ button_label }}</a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.404",
+  "class": "section-404",
+  "settings": [
+    { "type": "paragraph", "content": "t:sections.not_found.settings.blank_note.content" },
+    { "type": "checkbox", "id": "show_subheading", "label": "t:sections.not_found.settings.show_subheading.label", "default": true },
+    { "type": "text", "id": "subheading", "label": "t:sections.not_found.settings.subheading.label", "placeholder": "404" },
+    { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "placeholder": "t:sections.not_found.settings.heading.placeholder" },
+    {
+      "type": "select", "id": "heading_size", "label": "t:sections.all.heading_size.label",
+      "options": [
+        { "value": "h3", "label": "t:sections.all.heading_size.options__small.label" },
+        { "value": "h2", "label": "t:sections.all.heading_size.options__medium.label" },
+        { "value": "h1", "label": "t:sections.all.heading_size.options__large.label" }
+      ],
+      "default": "h1"
+    },
+    { "type": "richtext", "id": "text", "label": "t:sections.not_found.settings.text.label" },
+    { "type": "header", "content": "t:sections.not_found.settings.header__search.content" },
+    { "type": "checkbox", "id": "show_search", "label": "t:sections.not_found.settings.show_search.label", "default": true },
+    { "type": "text", "id": "search_placeholder", "label": "t:sections.not_found.settings.search_placeholder.label", "placeholder": "t:sections.not_found.settings.search_placeholder.placeholder" },
+    { "type": "header", "content": "t:sections.not_found.settings.header__button.content" },
+    { "type": "checkbox", "id": "show_button", "label": "t:sections.not_found.settings.show_button.label", "default": true },
+    { "type": "text", "id": "button_label", "label": "t:sections.not_found.settings.button_label.label", "placeholder": "t:sections.not_found.settings.button_label.placeholder" },
+    { "type": "url", "id": "button_link", "label": "t:sections.not_found.settings.button_link.label", "info": "t:sections.not_found.settings.button_link.info" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

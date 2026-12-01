@@ -1,0 +1,95 @@
+/* Gift card page (templates/gift_card.liquid). */
+.gift-card-page {
+  min-block-size: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.gift-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2.5rem var(--page-margin) 4rem;
+  text-align: center;
+}
+
+.gift-card__logo {
+  inline-size: 160px;
+  block-size: auto;
+}
+
+.gift-card__shop-name {
+  margin: 0;
+}
+
+.gift-card__card {
+  --stack-gap: 1rem;
+  align-items: center;
+  inline-size: min(32rem, 100%);
+  padding: 2rem 1.5rem;
+  border: var(--border-width, 1px) solid var(--color-border);
+  border-radius: var(--radius-media);
+}
+
+.gift-card__card > * {
+  margin: 0;
+}
+
+.gift-card__balance {
+  line-height: 1;
+}
+
+.gift-card__status {
+  font-weight: var(--font-body-weight-bold);
+}
+
+.gift-card__code-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  inline-size: 100%;
+  text-align: start;
+}
+
+.gift-card__code {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.gift-card__code .input {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+}
+
+.gift-card__qr {
+  display: grid;
+  place-items: center;
+  min-inline-size: 160px;
+  min-block-size: 160px;
+  padding: 0.75rem;
+  border-radius: var(--radius-media);
+  background-color: #fff;
+}
+
+.gift-card__actions {
+  justify-content: center;
+}
+
+.gift-card__wallet {
+  display: inline-block;
+}
+
+@media print {
+  .gift-card__actions,
+  .gift-card__code .button,
+  .gift-card__wallet {
+    display: none;
+  }
+
+  .gift-card__card {
+    border-color: #000;
+  }
+}

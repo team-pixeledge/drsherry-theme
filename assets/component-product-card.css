@@ -1,0 +1,577 @@
+/* Product card and price. Loaded by every section that renders cards. */
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.product-card__media {
+  display: block;
+}
+
+.product-card__image {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition:
+    opacity 0.35s ease,
+    transform 0.6s ease;
+}
+
+.product-card__image--hover {
+  opacity: 0;
+}
+
+/* Product video (Theme settings > Product video): over the first image,
+   fades in once playing (assets/autoplay-video.js). */
+.product-card__video {
+  position: absolute;
+  inset: 0;
+}
+
+.product-card__video video {
+  opacity: 0;
+}
+
+.product-card__video.is-playing video {
+  opacity: 1;
+}
+
+.product-card__video-toggle {
+  position: absolute;
+  inset-block-end: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 2;
+  border-radius: 50%;
+  background-color: rgb(var(--color-background-rgb) / 0.85);
+  color: var(--color-foreground);
+}
+
+.product-card__video-toggle[hidden] {
+  display: none;
+}
+
+.product-card__video-toggle svg {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+.product-card__video-toggle[aria-pressed='false'] .product-card__video-play,
+.product-card__video-toggle[aria-pressed='true'] .product-card__video-pause {
+  display: none;
+}
+
+.product-card__placeholder {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: rgb(var(--color-foreground-rgb) / 0.35);
+}
+
+@media (hover: hover) {
+  .product-card--hover:hover .product-card__image--hover {
+    opacity: 1;
+  }
+
+  .product-card:hover .product-card__image {
+    transform: scale(1.03);
+  }
+}
+
+.product-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.product-card__title {
+  font-family: var(--font-body-family);
+  font-style: var(--font-body-style);
+  font-weight: var(--font-body-weight);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-foreground);
+}
+
+.product-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole card is clickable through the title link. */
+.product-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.product-card__link:hover {
+  text-decoration: underline;
+}
+
+.product-card__link:focus-visible {
+  outline: none;
+}
+
+.product-card:has(.product-card__link:focus-visible) {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 4px;
+}
+
+/* Card styles (Theme settings > Style). */
+[data-card-style='bordered'] .product-card__media,
+[data-card-style='raised'] .product-card__media {
+  border: var(--border-width, 1px) solid var(--color-foreground);
+}
+
+[data-card-style='raised'] .product-card__media {
+  box-shadow: 4px 4px 0 0 var(--color-foreground);
+}
+
+/* The lift is a position offset, not a transform: a transform would put
+   the image in its own stacking context under the card's full-size link,
+   and hovering would make quick add and quick view unclickable. */
+[data-card-style='raised'] .product-card:hover .product-card__media {
+  inset-block-start: -2px;
+  left: -2px;
+  box-shadow: 6px 6px 0 0 var(--color-foreground);
+}
+
+[data-card-style='raised'] .product-card__media {
+  transition: box-shadow 0.15s ease;
+}
+
+/* Badge: sticker (tilted pill), pill or square. */
+.badge {
+  /* A badge never wraps inside its pill ("BEST / SELLER"); badges that
+     don't fit move to the next row as a whole. */
+  white-space: nowrap;
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1;
+  padding: 0.3125rem 0.625rem;
+  border: var(--border-width, 1px) solid var(--color-foreground);
+  border-radius: 2rem;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-accent-family);
+  font-weight: var(--font-accent-weight);
+  font-size: 0.6875rem;
+  text-transform: var(--font-accent-case);
+  letter-spacing: var(--font-accent-letter-spacing);
+  line-height: 1.2;
+}
+
+.badge--sale {
+  background-color: var(--badge-sale-background);
+  color: var(--badge-sale-text);
+}
+
+.badge--new {
+  background-color: var(--badge-new-background);
+  color: var(--badge-new-text);
+}
+
+.badge--sold-out {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+[data-badge-style='sticker'] .badge {
+  transform: rotate(-6deg);
+  box-shadow: 2px 2px 0 0 var(--color-foreground);
+}
+
+[data-badge-style='square'] .badge {
+  border-radius: 0;
+}
+
+.product-card__badges {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  pointer-events: none;
+}
+
+.product-card__badges .badge {
+  position: static;
+  max-inline-size: 100%;
+  /* A badge too long for the whole row (narrow phone cards beside the quick
+     view button: "LIMITED DROP") wraps its words inside the pill instead of
+     running past it and being cut off by the image. One that fits keeps
+     moving to the next row whole, as above. */
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* With a quick view button in the top corner, badges wrap before reaching
+   it instead of sliding underneath. */
+.product-card__media:has(.product-card__quick-view) .product-card__badges {
+  inset-inline-end: calc(0.5rem + 2.75rem + 0.375rem);
+}
+
+/* Price */
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.price__compare {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.price__unit {
+  inline-size: 100%;
+}
+
+.badge--bestseller {
+  background-color: var(--badge-bestseller-background);
+  color: var(--badge-bestseller-text);
+}
+
+.badge--low-stock {
+  background-color: var(--badge-low-stock-background);
+  color: var(--badge-low-stock-text);
+}
+
+.badge--custom {
+  background-color: var(--badge-custom-background);
+  color: var(--badge-custom-text);
+}
+
+.product-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.product-badges .badge {
+  position: static;
+}
+
+/* Quick add: overlay at the bottom of the image. Above the card's full-size
+   link (z-index 1). Desktop with a mouse: the size panel shows on hover.
+   Touch and keyboard: the Quick add button toggles it. No JS: always shown. */
+.quick-add {
+  position: absolute;
+  inset-inline: 0.5rem;
+  inset-block-end: 0.5rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.quick-add__single,
+.quick-add__toggle {
+  min-block-size: 2.5rem;
+}
+
+.quick-add__single[hidden] {
+  display: none;
+}
+
+.quick-add__panel {
+  display: none;
+  flex-direction: column;
+  gap: 0.5rem;
+  inline-size: 100%;
+  padding: 0.75rem;
+  border: var(--border-width, 1px) solid var(--color-foreground);
+  border-radius: var(--radius-media);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.quick-add.is-open .quick-add__panel,
+.no-js .quick-add__panel {
+  display: flex;
+}
+
+.no-js .quick-add__toggle {
+  display: none;
+}
+
+.quick-add__label {
+  margin: 0;
+}
+
+.quick-add__sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.quick-add__sizes[hidden] {
+  display: none;
+}
+
+.quick-add__size {
+  min-inline-size: 2.75rem;
+  min-block-size: 2.5rem;
+  padding: 0.25rem 0.625rem;
+  border: var(--border-width, 1px) solid var(--color-foreground);
+  border-radius: var(--radius-button);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-size: 0.8125rem;
+  font-weight: var(--font-body-weight-bold);
+  cursor: pointer;
+}
+
+.quick-add__size:hover:not(:disabled) {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.quick-add__more {
+  display: inline-grid;
+  place-items: center;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.quick-add__size:disabled {
+  opacity: 0.4;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.quick-add__size[aria-busy='true'] {
+  opacity: 0.6;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Parked below the image edge (the media box clips it), fully opaque, so
+     it keeps full contrast and stays reachable by keyboard: focusing it
+     slides it into view. */
+  .quick-add {
+    transform: translateY(calc(100% + 1rem));
+    transition: transform 0.2s ease;
+  }
+
+  .product-card:is(:hover, :focus-within) .quick-add {
+    transform: none;
+  }
+
+  .quick-add--sizes .quick-add__toggle:not(:focus-visible) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .product-card:hover .quick-add__panel {
+    display: flex;
+  }
+}
+
+/* The bag icon stands in for the label on touch screens (below). */
+.quick-add__icon {
+  display: none;
+}
+
+/* Touch screens: the button is always visible, so a full-width label would
+   cover the photo and be clipped by rounded corners. It becomes a compact
+   round bag button in the bottom corner (a close mark while the size panel
+   is open); the label stays its accessible name ("Quick add: product").
+   Tapping it still opens the size panel. */
+@media (hover: none), (pointer: coarse), (pointer: none) {
+  .quick-add {
+    pointer-events: none;
+  }
+
+  .quick-add > * {
+    pointer-events: auto;
+  }
+
+  .quick-add__single,
+  .quick-add__toggle {
+    flex-shrink: 0;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 0.18);
+  }
+
+  .quick-add__icon {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .quick-add__icon > span {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .quick-add__icon-close,
+  .quick-add__toggle[aria-expanded='true'] .quick-add__icon-bag {
+    display: none !important;
+  }
+
+  .quick-add__toggle[aria-expanded='true'] .quick-add__icon-close {
+    display: inline-grid !important;
+  }
+
+  /* The size panel opens above the button, which stays in its corner and
+     turns into a close mark. */
+  .quick-add__panel {
+    order: -1;
+    padding: 0.5rem;
+  }
+
+  /* Room for the sizes on a small card; the size group keeps its name. */
+  .quick-add__label {
+    display: none;
+  }
+
+  .quick-add__icon svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    stroke-width: 2;
+  }
+
+  .quick-add__text {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* Color swatches on the card */
+.card-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-swatches > li {
+  position: relative;
+  z-index: 2;
+}
+
+.card-swatches__swatch {
+  display: block;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  padding: 0;
+  cursor: pointer;
+}
+
+.card-swatches__swatch[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--color-background),
+    0 0 0 3px var(--color-foreground);
+}
+
+.card-swatches__more {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+  color: inherit;
+}
+
+/* Compare toggle */
+.compare-toggle {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  align-self: flex-start;
+  min-block-size: 2rem;
+  cursor: pointer;
+}
+
+.compare-toggle input {
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0;
+  accent-color: var(--color-foreground);
+}
+
+/* Quick view button on the card image (opens the quick add drawer). */
+.product-card__quick-view {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  z-index: 2;
+  border-radius: 50%;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+}
+
+/* With a mouse it appears on hover or focus; touch screens always show it. */
+@media (hover: hover) {
+  .product-card__quick-view {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .product-card:hover .product-card__quick-view,
+  .product-card__quick-view:focus-visible {
+    opacity: 1;
+  }
+}
+
+/* Sold-out products (Theme settings > Product cards > Dim sold-out
+   products): the image fades and loses most of its colour; the title and
+   price keep full contrast, and the Sold out badge stays as it is. Hover or
+   focus brings the image back, so the product can still be looked at. */
+.product-card--sold-out .product-card__media :is(img, svg, video) {
+  opacity: 0.55;
+  filter: grayscale(0.7);
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.product-card--sold-out:is(:hover, :focus-within) .product-card__media :is(img, svg, video) {
+  opacity: 1;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card--sold-out .product-card__media :is(img, svg, video) {
+    transition: none;
+  }
+}
+
+/* A colour picked with a swatch: the hover image (the product's second
+   photo, often another colour) no longer covers the chosen colour's image
+   (assets/product-card.js). */
+.product-card--color-chosen .product-card__image--hover {
+  display: none;
+}

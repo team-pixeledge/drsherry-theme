@@ -1,0 +1,1967 @@
+/*
+ * base styles: reset, tokens in use, typography, layout utilities,
+ * buttons, forms and accessibility helpers. Loaded on every page.
+ *
+ * Use logical properties (inline/block) rather than left/right/top/bottom so
+ * right-to-left languages mirror automatically.
+ */
+
+/* ---------- Reset (based on Skeleton's, after Josh Comeau's) ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+:root {
+  --icon-stroke-width: 1.25;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-size: calc(var(--font-body-scale) * 100%);
+  scroll-padding-block-start: var(--header-height, 0px);
+  /* Keeps the scrollbar's space when a dialog locks scrolling below, so the
+     page doesn't widen and shift (desktop CLS 0.2 with the promo popup). */
+  scrollbar-gutter: stable;
+}
+
+html:has(dialog[data-scroll-lock][open], details[data-scroll-lock][open]) {
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  font-family: var(--font-body-family);
+  font-style: var(--font-body-style);
+  font-weight: var(--font-body-weight);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+p:empty {
+  display: none;
+}
+
+/* ---------- Color schemes ---------- */
+body,
+[class*='color-scheme-'] {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+dialog {
+  /* The reset's margin: 0 removed the browser's centering of modal dialogs
+     (popup, age verifier, size chart, compare, gallery opened top-left).
+     Drawers and full-screen overlays set their own margin. */
+  margin: auto;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* ---------- Typography ---------- */
+h1,
+h2,
+h3,
+h4,
+.h0,
+.h1,
+.h2,
+.h3,
+.h4 {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  text-transform: var(--font-heading-case);
+  letter-spacing: var(--font-heading-letter-spacing);
+  color: var(--color-heading);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* Each heading level is visually distinct (Theme Store requirement). */
+.h0 {
+  font-size: calc(var(--font-heading-scale) * clamp(3rem, 2rem + 5vw, 6rem));
+  line-height: 1;
+}
+
+h1,
+.h1 {
+  font-size: calc(var(--font-heading-scale) * clamp(2.25rem, 1.6rem + 3vw, 4rem));
+}
+
+h2,
+.h2 {
+  font-size: calc(var(--font-heading-scale) * clamp(1.75rem, 1.4rem + 1.8vw, 2.75rem));
+}
+
+h3,
+.h3 {
+  font-size: calc(var(--font-heading-scale) * clamp(1.375rem, 1.2rem + 0.9vw, 1.875rem));
+}
+
+h4,
+.h4 {
+  font-size: calc(var(--font-heading-scale) * 1.25rem);
+  line-height: 1.25;
+}
+
+h5,
+h6,
+.h5,
+.h6,
+.label {
+  font-family: var(--font-accent-family);
+  font-style: var(--font-accent-style);
+  font-weight: var(--font-accent-weight);
+  text-transform: var(--font-accent-case);
+  letter-spacing: var(--font-accent-letter-spacing);
+  line-height: 1.4;
+}
+
+h5,
+.h5 {
+  font-size: 0.9375rem;
+}
+
+h6,
+.h6 {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.label {
+  font-size: 0.75rem;
+}
+
+small,
+.text-small {
+  font-size: 0.875rem;
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+a {
+  color: var(--color-link);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Rich text from the editor: consistent on every template. */
+.rte > * + * {
+  margin-block-start: 1em;
+}
+
+.rte :is(h1, h2, h3, h4, h5, h6) {
+  margin-block-start: 1.5em;
+}
+
+.rte :is(h1, h2, h3, h4, h5, h6):first-child {
+  margin-block-start: 0;
+}
+
+.rte :is(ul, ol) {
+  padding-inline-start: 1.25em;
+}
+
+.rte li + li {
+  margin-block-start: 0.35em;
+}
+
+.rte blockquote {
+  padding-inline-start: 1.25em;
+  border-inline-start: 2px solid var(--color-border);
+  font-family: var(--font-heading-family);
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+
+.rte table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.rte :is(th, td) {
+  padding: 0.5em 0.75em;
+  border: 1px solid var(--color-border);
+  text-align: start;
+}
+
+.rte img {
+  border-radius: var(--radius-media);
+}
+
+/* ---------- Layout ---------- */
+
+/*
+ * Skeleton's section grid: content is held to the page width with a minimum
+ * margin; a child with .full-width spans the whole viewport.
+ */
+.shopify-section {
+  --content-width: min(
+    calc(var(--page-width) - var(--page-margin) * 2),
+    calc(100% - var(--page-margin) * 2)
+  );
+  --content-margin: minmax(var(--page-margin), 1fr);
+  --content-grid: var(--content-margin) var(--content-width) var(--content-margin);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--content-grid);
+  inline-size: 100%;
+}
+
+.shopify-section > * {
+  grid-column: 2;
+}
+
+.shopify-section > .full-width {
+  grid-column: 1 / -1;
+}
+
+/* Sections with their own spacing settings set --section-padding-top/-bottom. */
+.section {
+  padding-block: var(--section-padding-top, var(--section-spacing)) var(--section-padding-bottom, var(--section-spacing));
+}
+
+.section--flush {
+  padding-block: 0;
+}
+
+.page-width {
+  inline-size: min(calc(var(--page-width) - var(--page-margin) * 2), calc(100% - var(--page-margin) * 2));
+  margin-inline: auto;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, 1rem);
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, 0.75rem);
+}
+
+/* Footer and mobile menu social links: no list bullets. */
+.social-icons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Brand colors (Theme settings > Social media > Icon style): each icon on
+   its network's color, logo at 3:1 or better against it. Vimeo uses its dark
+   ink on blue (white on that blue is under 3:1). Black badges get a faint
+   ring so they still read on dark color schemes. */
+.social-icons--brand .social-icons__link {
+  border-radius: 50%;
+  background: var(--social-bg, var(--color-foreground));
+  color: var(--social-fg, #fff);
+  box-shadow: 0 0 0 1px rgb(var(--color-foreground-rgb) / 0.15);
+  transition: transform 0.2s ease;
+}
+
+.social-icons--brand .social-icons__link svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+.social-icons--brand .social-icons__link:hover {
+  transform: translateY(-2px);
+}
+
+.social-icons__link--instagram {
+  --social-bg: linear-gradient(45deg, #f09433 0%, #e6683c 18%, #dc2743 45%, #cc2366 70%, #bc1888 100%);
+}
+
+.social-icons__link--facebook {
+  --social-bg: #0866ff;
+}
+
+.social-icons__link--tiktok,
+.social-icons__link--x,
+.social-icons__link--threads {
+  --social-bg: #000;
+}
+
+.social-icons__link--pinterest {
+  --social-bg: #e60023;
+}
+
+.social-icons__link--youtube {
+  --social-bg: #ff0000;
+}
+
+.social-icons__link--linkedin {
+  --social-bg: #0a66c2;
+}
+
+.social-icons__link--snapchat {
+  --social-bg: #fffc00;
+  --social-fg: #000;
+}
+
+.social-icons__link--tumblr {
+  --social-bg: #001935;
+}
+
+.social-icons__link--vimeo {
+  --social-bg: #1ab7ea;
+  --social-fg: #162221;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-icons--brand .social-icons__link:hover {
+    transform: none;
+  }
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  background-color: rgb(var(--color-foreground-rgb) / 0.04);
+}
+
+.media > :is(img, video, svg, iframe) {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Icons ---------- */
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.icon-button svg {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  --button-background: var(--color-button);
+  --button-label: var(--color-button-label);
+  --button-border: var(--color-button);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-block-size: 3rem;
+  padding: 0.75rem 1.75rem;
+  border: var(--border-width, 1px) solid var(--button-border);
+  border-radius: var(--radius-button);
+  background-color: var(--button-background);
+  color: var(--button-label);
+  font-family: var(--font-accent-family);
+  font-style: var(--font-accent-style);
+  font-weight: var(--font-accent-weight);
+  font-size: 0.8125rem;
+  text-transform: var(--font-accent-case);
+  letter-spacing: var(--font-accent-letter-spacing);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.button:hover {
+  opacity: 0.85;
+  text-decoration: none;
+}
+
+/* Button styles (Theme settings > Style). */
+/* Hard shadow: the border and the offset shadow use the text color, so the
+   shadow stays visible whatever the button's fill. */
+[data-button-style='shadow'] .button {
+  --button-border: var(--color-foreground);
+  box-shadow: 3px 3px 0 0 var(--color-foreground);
+}
+
+[data-button-style='shadow'] .button--secondary {
+  --button-border: var(--color-foreground);
+}
+
+[data-button-style='shadow'] .button:hover {
+  opacity: 1;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 var(--color-foreground);
+}
+
+[data-button-style='shadow'] .button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 var(--color-foreground);
+}
+
+[data-button-style='outline'] .button:not(.button--secondary) {
+  --button-background: transparent;
+  --button-label: var(--color-foreground);
+  --button-border: var(--color-foreground);
+}
+
+[data-button-style='outline'] .button:not(.button--secondary):hover {
+  --button-background: var(--color-foreground);
+  --button-label: var(--color-background);
+  opacity: 1;
+}
+
+.button--secondary {
+  --button-background: var(--color-secondary-button);
+  --button-label: var(--color-secondary-button-label);
+  --button-border: var(--color-secondary-button-label);
+}
+
+.button--small {
+  min-block-size: 2.5rem;
+  padding: 0.5rem 1.125rem;
+}
+
+.button--full {
+  inline-size: 100%;
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* ---------- Colour swatch ----------
+   One look everywhere (product page, cards, filters, siblings); the shape is
+   Theme settings > Product cards > Swatch shape (--swatch-radius, with
+   --swatch-ring-radius for the selected ring around it). */
+.swatch {
+  display: block;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 1px solid rgb(var(--color-foreground-rgb) / 0.2);
+  border-radius: var(--swatch-radius, 50%);
+  background-color: rgb(var(--color-foreground-rgb) / 0.06);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Swatch name tip: the colour's name above a swatch on hover (mouse) and
+   on keyboard focus. Cards and the product page set data-swatch-tip. The
+   name is already the control's accessible name, so the tip has empty alt
+   text ('/ ""') and isn't read twice. ::before, because ::after draws the
+   sold-out strike on the product page. */
+[data-swatch-tip] {
+  position: relative;
+}
+
+[data-swatch-tip]::before {
+  content: attr(data-swatch-tip);
+  content: attr(data-swatch-tip) / '';
+  position: absolute;
+  inset-block-end: calc(100% + 0.5rem);
+  inset-inline-start: 50%;
+  z-index: 5;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 0.25rem);
+  transition: opacity 0.12s ease, transform 0.12s ease, visibility 0.12s;
+}
+
+[dir='rtl'] [data-swatch-tip]::before {
+  transform: translate(50%, 0.25rem);
+}
+
+@media (hover: hover) {
+  [data-swatch-tip]:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+
+  [dir='rtl'] [data-swatch-tip]:hover::before {
+    transform: translate(50%, 0);
+  }
+}
+
+[data-swatch-tip]:focus-visible::before,
+input:focus-visible + [data-swatch-tip]::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+[dir='rtl'] [data-swatch-tip]:focus-visible::before,
+[dir='rtl'] input:focus-visible + [data-swatch-tip]::before {
+  transform: translate(50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-swatch-tip]::before {
+    transition: none;
+  }
+}
+
+/* ---------- Forms ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.input,
+.select,
+.textarea {
+  inline-size: 100%;
+  min-block-size: 3rem;
+  padding: 0.75rem 1rem;
+  border: var(--border-width, 1px) solid var(--color-border);
+  border-radius: var(--radius-input);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: var(--color-foreground);
+}
+
+.textarea {
+  min-block-size: 8rem;
+  resize: vertical;
+}
+
+/* ---------- Accessibility ---------- */
+:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Motion ---------- */
+
+/*
+ * Reveal on scroll uses CSS scroll-driven animations only: no JavaScript.
+ * It moves content, never fades it: content must stay fully visible to
+ * crawlers, full-page screenshots and contrast checks that never scroll.
+ * Browsers without support simply show the content in place.
+ */
+@supports (animation-timeline: view()) {
+  .reveal-on-scroll [data-reveal] {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 50%;
+  }
+}
+
+@keyframes reveal {
+  from {
+    transform: translateY(2rem);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-on-scroll [data-reveal] {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Header and announcement bar: on every page and above the fold, so they
+   ship with the base styles (one render-blocking request instead of three).
+   ========================================================================== */
+
+/* Header, Index style: logo, menu with full-width panels, icons, and the
+   mobile menu drawer. */
+
+.header-wrapper {
+  position: relative;
+  z-index: 20;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.header-wrapper--sticky {
+  position: sticky;
+  inset-block-start: 0;
+}
+
+/* The section element itself must be sticky for the header to stick. */
+.section-header:has(.header-wrapper--sticky) {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+}
+
+/* Hide on scroll (assets/header.js): slides up while the shopper scrolls
+   down, back on any scroll up, focus or open menu. */
+.section-header:has(.header-wrapper--hide-on-scroll) {
+  transition: transform 0.25s ease;
+}
+
+.section-header:has(.header-wrapper--hide-on-scroll.is-hidden) {
+  transform: translateY(-100%);
+}
+
+/* Transparent header on the home page: the header section keeps its place
+   (under the announcement bar) but takes no height, so the bar hangs over
+   the first section; sticky still works on a zero-height box. White text
+   on a dark gradient until a sticky header is scrolled past it (then
+   solid) or a menu opens. Nothing is measured, so nothing shifts. */
+.section-header:has(.header-wrapper--transparent) {
+  block-size: 0;
+}
+
+.section-header:has(.header-wrapper--transparent):not(:has(.header-wrapper--sticky)) {
+  position: relative;
+  z-index: 20;
+}
+
+/* Hidden while scrolling down: the zero-height section can't slide, so the
+   bar itself does. */
+.section-header:has(.header-wrapper--transparent.is-hidden) {
+  transform: none;
+}
+
+.header-wrapper--transparent {
+  transition: transform 0.25s ease;
+}
+
+.header-wrapper--transparent.is-hidden {
+  transform: translateY(-100%);
+}
+
+.header-wrapper--transparent:not(.is-solid):not(:has(details[open])) {
+  border-block-end-color: transparent;
+  background: linear-gradient(rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.4) 75%, rgb(0 0 0 / 0)) border-box;
+}
+
+.header-wrapper--transparent:not(.is-solid):not(:has(details[open])) > .header {
+  --color-foreground: #fff;
+  --color-foreground-rgb: 255 255 255;
+  color: #fff;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+}
+
+.header-wrapper--transparent:not(.is-solid):not(:has(details[open])) .header__cart-count {
+  color: #141414;
+}
+
+.header__logo-image--light,
+.header-wrapper--transparent:not(.is-solid):not(:has(details[open])) .header__logo-image:has(+ .header__logo-image--light) {
+  display: none;
+}
+
+.header-wrapper--transparent:not(.is-solid):not(:has(details[open])) .header__logo-image--light {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-header:has(.header-wrapper--hide-on-scroll),
+  .header-wrapper--transparent {
+    transition: none;
+  }
+}
+
+.header {
+  display: grid;
+  /* The logo column can shrink: a long text logo (no logo image) used to
+     push the icons past the screen edge on phones, so every page scrolled
+     sideways. */
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'menu logo icons';
+  align-items: center;
+  gap: 1rem;
+  min-block-size: 4rem;
+}
+
+.header__menu-toggle {
+  grid-area: menu;
+  justify-self: start;
+  margin-inline-start: -0.5rem;
+}
+
+.header__logo {
+  grid-area: logo;
+  justify-self: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  font-size: inherit;
+  line-height: 1;
+}
+
+/* Rail ("Desktop layout" setting): on wide screens the header is a fixed
+   sidebar (logo, vertical menu, icons) and the page moves over beside it.
+   Menu panels open beside the rail. Below 1200 px it's the logo-left
+   header. assets/header.js keeps --header-height at 0 for it there. */
+@media (min-width: 1200px) {
+  body:has(.header--rail) {
+    padding-inline-start: var(--rail-width, 16rem);
+  }
+
+  .section-header:has(.header--rail) {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 20;
+    inline-size: var(--rail-width, 16rem);
+  }
+
+  .header-wrapper:has(.header--rail) {
+    block-size: 100%;
+    overflow-y: auto;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--color-border);
+    overscroll-behavior: contain;
+  }
+
+  /* .page-width would keep the rail's page margins (inset and narrower). */
+  .header.header--rail {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    min-block-size: 100%;
+    inline-size: auto;
+    max-inline-size: none;
+    margin-inline: 0;
+    padding: 2rem 1.75rem;
+  }
+
+  .header--rail .header__menu {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .header--rail .header__link {
+    min-block-size: 2.75rem;
+  }
+
+  .header--rail .header__icons {
+    margin-block-start: auto;
+    margin-inline-end: 0;
+    flex-wrap: wrap;
+  }
+
+  .header--rail .mega__panel {
+    position: fixed;
+    inset-block: 0;
+    inset-inline: var(--rail-width, 16rem) auto;
+    inline-size: min(48rem, calc(100vw - var(--rail-width, 16rem)));
+    overflow-y: auto;
+    border-block: 0;
+    border-inline-end: 1px solid var(--color-border);
+  }
+
+  .header--rail .mega__inner {
+    grid-template-columns: 1fr;
+    padding-inline: 2rem;
+  }
+}
+
+/* Highlighted menu item (header setting): a pill in the sale badge colors,
+   or bold underlined text in the menu's own color. */
+.menu-highlight--pill {
+  padding: 0.125rem 0.625rem;
+  border-radius: 2rem;
+  background-color: var(--badge-sale-background);
+  color: var(--badge-sale-text);
+  text-shadow: none;
+}
+
+.menu-highlight--bold {
+  font-weight: var(--font-body-weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.header__logo-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.header__logo-link img {
+  inline-size: min(var(--logo-width), 40vw);
+  block-size: auto;
+}
+
+.header__logo-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Phones and tablets: a text logo is sized to fit the space between the
+   menu button and the icons (from its character count, at about 0.75em a
+   character for wide display fonts), down to 12 px, before it's cut short. */
+@media (max-width: 989px) {
+  .header__logo:has(.header__logo-text) {
+    justify-self: stretch;
+    container-type: inline-size;
+    text-align: center;
+  }
+
+  .header .header__logo-text {
+    font-size: clamp(0.75rem, calc(100cqi / (var(--logo-chars, 12) * 0.75)), 1.75rem);
+  }
+}
+
+.header__nav {
+  display: none;
+}
+
+.header__icons {
+  grid-area: icons;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  margin-inline-end: -0.5rem;
+}
+
+.header__cart {
+  position: relative;
+  /* Above the account icon: <shopify-account> renders its own button that
+     can spill over its 44 px box, and on phones it took the cart's taps. */
+  z-index: 1;
+  color: inherit;
+}
+
+.header__account [slot='signed-out-avatar'] {
+  display: grid;
+  place-items: center;
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+}
+
+.header__cart-count {
+  position: absolute;
+  inset-block-start: 0.375rem;
+  inset-inline-end: 0.25rem;
+  min-inline-size: 1.125rem;
+  padding: 0 0.25rem;
+  border-radius: 1rem;
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  font-size: 0.6875rem;
+  line-height: 1.125rem;
+  text-align: center;
+}
+
+@media (min-width: 990px) {
+  .header {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'logo nav icons';
+    gap: 2.5rem;
+    min-block-size: 4.5rem;
+  }
+
+  .header__menu-toggle {
+    display: none;
+  }
+
+  .header__nav {
+    display: block;
+    grid-area: nav;
+  }
+
+  /* Centred logo layouts ("Desktop layout" setting). Equal side columns
+     keep the logo in the middle whatever the menu and icons measure. */
+  .header--center_menu_left,
+  .header--center_split {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .header--center_menu_left {
+    grid-template-areas: 'nav logo icons';
+  }
+
+  .header--center_split {
+    grid-template-areas: 'nav logo end';
+  }
+
+  .header--center_below {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas:
+      '. logo icons'
+      'nav nav nav';
+    row-gap: 0;
+    padding-block-start: 0.75rem;
+  }
+
+  /* Split: the menu's second list shares the end column with the icons,
+     kept clear of them by their measured width (header.js). */
+  .header--center_split .header__nav {
+    display: contents;
+  }
+
+  .header--center_split .header__menu--1 {
+    grid-area: nav;
+    justify-content: flex-end;
+  }
+
+  .header--center_split .header__menu--2 {
+    grid-area: end;
+    padding-inline-end: calc(var(--header-icons-width, 10rem) + 1.5rem);
+  }
+
+  .header--center_split .header__icons {
+    grid-area: end;
+    justify-self: end;
+  }
+
+  .header--center_below .header__menu {
+    justify-content: center;
+  }
+
+  /* Shorter link rows, so a long menu that wraps in the side columns or
+     the row below stays compact. */
+  .header--center_menu_left .header__link,
+  .header--center_split .header__link,
+  .header--center_below .header__link {
+    min-block-size: 3rem;
+  }
+}
+
+/* Desktop menu */
+.header__menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 4.5rem;
+  color: inherit;
+  font-family: var(--font-accent-family);
+  font-weight: var(--font-accent-weight);
+  font-size: 0.8125rem;
+  text-transform: var(--font-accent-case);
+  letter-spacing: var(--font-accent-letter-spacing);
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+}
+
+.header__link::-webkit-details-marker {
+  display: none;
+}
+
+/* Header links are as tall as the header, so the default outline drew two
+   full-height lines beside the word: draw a snug ring around the label. */
+.header__link {
+  position: relative;
+}
+
+.header__link:focus-visible {
+  outline: none;
+}
+
+.header__link:focus-visible::before {
+  content: '';
+  position: absolute;
+  inset: 1.25rem -0.5rem;
+  border: 2px solid currentColor;
+  border-radius: var(--radius-input);
+  pointer-events: none;
+}
+
+/* The current page's item is underlined only when the header's "Mark the
+   current page" setting asks for it. */
+.header__link:hover,
+.header--mark-current .header__link.is-active,
+.mega[open] > .header__link {
+  text-decoration: underline;
+  text-underline-offset: 0.5em;
+}
+
+.mega > summary svg {
+  transition: transform 0.2s ease;
+}
+
+.mega[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.mega__panel {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  border-block: 1px solid var(--color-border);
+  background-color: var(--color-background);
+}
+
+.mega__inner {
+  display: grid;
+  /* The promo / preview column stays a card, not half the screen. */
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem);
+  gap: 3rem;
+  padding-block: 2.5rem;
+}
+
+.mega__links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  align-content: start;
+  gap: 1.5rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mega__heading {
+  display: inline-block;
+  padding-block: 0.25rem;
+  color: inherit;
+  font-family: var(--font-heading-family);
+  font-size: 1.375rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.mega__heading:hover,
+.mega__heading:focus-visible {
+  text-decoration: underline;
+}
+
+.mega__sublinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mega__sublinks a,
+.mega__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 1.75rem;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.mega__sublinks a:hover,
+.mega__all:hover {
+  color: var(--color-foreground);
+  text-decoration: underline;
+}
+
+/* "View all" closes the link columns on its own row. */
+.mega__column--all {
+  grid-column: 1 / -1;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+/* Preview: the first image shows by default; hovering or focusing the Nth
+   column shows the Nth image instead. */
+.mega__previews {
+  display: grid;
+}
+
+.mega__preview {
+  grid-area: 1 / 1;
+  aspect-ratio: 4 / 5;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.mega__preview:first-child {
+  opacity: 1;
+}
+
+.mega__preview-label {
+  position: absolute;
+  inset-block-end: 1rem;
+  inset-inline-start: 1rem;
+  padding: 0.375rem 0.625rem;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.mega__inner:has(.mega__column:nth-child(-n + 8):is(:hover, :focus-within)) .mega__preview:first-child {
+  opacity: 0;
+}
+
+.mega__inner:has(.mega__column:nth-child(1):is(:hover, :focus-within)) .mega__preview:nth-child(1),
+.mega__inner:has(.mega__column:nth-child(2):is(:hover, :focus-within)) .mega__preview:nth-child(2),
+.mega__inner:has(.mega__column:nth-child(3):is(:hover, :focus-within)) .mega__preview:nth-child(3),
+.mega__inner:has(.mega__column:nth-child(4):is(:hover, :focus-within)) .mega__preview:nth-child(4),
+.mega__inner:has(.mega__column:nth-child(5):is(:hover, :focus-within)) .mega__preview:nth-child(5),
+.mega__inner:has(.mega__column:nth-child(6):is(:hover, :focus-within)) .mega__preview:nth-child(6),
+.mega__inner:has(.mega__column:nth-child(7):is(:hover, :focus-within)) .mega__preview:nth-child(7),
+.mega__inner:has(.mega__column:nth-child(8):is(:hover, :focus-within)) .mega__preview:nth-child(8) {
+  opacity: 1;
+}
+
+/* Breadcrumbs (snippets/breadcrumbs.liquid) */
+.breadcrumbs {
+  padding-block-start: 1rem;
+  font-size: 0.8125rem;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumbs li + li::before {
+  content: '/';
+  margin-inline-end: 0.5rem;
+  color: var(--color-muted);
+}
+
+.breadcrumbs a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  color: var(--color-muted);
+}
+
+.breadcrumbs [aria-current] {
+  color: var(--color-foreground);
+}
+
+/* Promo card in a menu panel (header "Menu promo" block). Several cards,
+   the label bar style and the mobile menu row: section-header-cards.css. */
+.mega__cards {
+  display: grid;
+  align-self: start;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mega__promo {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  text-decoration: none;
+}
+
+/* Image shape: menu promo block setting (portrait / square / landscape). */
+.mega__promo-media {
+  aspect-ratio: var(--promo-ratio, 1);
+  border-radius: 0;
+}
+
+.mega__promo-placeholder {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.mega__promo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.mega__promo-text:empty {
+  display: none;
+}
+
+.mega__promo .h4 {
+  margin: 0;
+}
+
+.mega__promo:hover .mega__promo-link {
+  text-decoration: underline;
+}
+
+/* The card's own color scheme would recolor its focus ring: keep the
+   panel's text color, read before the scheme changes it. */
+.mega__card {
+  --card-ring: var(--color-foreground);
+}
+
+.mega__promo:focus-visible {
+  outline-color: var(--card-ring);
+}
+
+/* Mobile menu drawer (popover: Escape and outside click close it natively). */
+.menu-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  inline-size: min(24rem, 90vw);
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding: 0 1.5rem 1.5rem;
+  border: 0;
+  border-inline-end: 1px solid var(--color-border);
+  overflow-y: auto;
+}
+
+[dir='rtl'] .menu-drawer {
+  inset: 0 0 0 auto;
+}
+
+.menu-drawer::backdrop {
+  background-color: rgb(0 0 0 / 0.4);
+}
+
+html:has(.menu-drawer:popover-open) {
+  overflow: hidden;
+}
+
+.menu-drawer__header {
+  display: flex;
+  justify-content: flex-start;
+  min-block-size: 4rem;
+  align-items: center;
+  margin-inline-start: -0.5rem;
+}
+
+.menu-drawer__menu,
+.menu-drawer__submenu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-drawer__submenu {
+  padding-inline-start: 1rem;
+  padding-block-end: 0.5rem;
+}
+
+.menu-drawer__link,
+.menu-drawer__sublink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 3rem;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu-drawer__link {
+  font-family: var(--font-heading-family);
+  font-size: 1.5rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.menu-drawer__sublink {
+  min-block-size: 2.75rem;
+}
+
+.menu-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-drawer__group[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.menu-drawer__footer {
+  margin-block-start: 2rem;
+}
+
+.menu-drawer__localization {
+  margin-block-end: 1.5rem;
+}
+
+/* Header country and language pickers: desktop only (the drawer has them on mobile). */
+.header__localization {
+  display: none;
+}
+
+@media (min-width: 990px) {
+  .header__localization {
+    display: flex;
+    gap: 0.25rem;
+    margin-inline-end: 0.5rem;
+  }
+
+  .header__localization .localization-picker__button {
+    border-color: transparent;
+    font-size: 0.8125rem;
+  }
+
+  .header__localization .localization-picker__button:hover {
+    border-color: var(--color-border);
+  }
+
+  /* The header pickers sit at the end of the bar: open toward the page. */
+  .header__localization .localization-picker__panel {
+    inset-inline: auto 0;
+  }
+}
+
+/* Country/region and language pickers (snippets/localization-form.liquid). */
+.localization-picker {
+  position: relative;
+}
+
+.localization-picker__label {
+  margin: 0 0 0.375rem;
+}
+
+.localization-picker__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: var(--border-width, 1px) solid var(--color-border);
+  border-radius: var(--radius-input);
+  font-size: 0.875rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.localization-picker__button::-webkit-details-marker {
+  display: none;
+}
+
+.localization-picker__button > svg {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  transition: transform 0.2s ease;
+}
+
+.localization-picker[open] > .localization-picker__button > svg {
+  transform: rotate(180deg);
+}
+
+.localization-picker__icon svg {
+  display: block;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+.localization-picker__flag {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 0.9375rem;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(var(--color-foreground-rgb) / 0.12);
+}
+
+.localization-picker__panel {
+  position: absolute;
+  inset-block-start: calc(100% + 0.25rem);
+  inset-inline-start: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  inline-size: max(100%, 18rem);
+  max-inline-size: calc(100vw - 2rem);
+  max-block-size: min(24rem, 60vh);
+  padding: 0.5rem;
+  border: var(--border-width, 1px) solid var(--color-border);
+  border-radius: var(--radius-media);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+
+.localization-picker--up .localization-picker__panel {
+  inset-block: auto calc(100% + 0.25rem);
+}
+
+/* A closed <details> still lays out its content (content-visibility), and
+   an absolutely placed panel near a screen edge then widens the page — the
+   right-to-left footer scrolled sideways. Out of layout until opened. */
+.localization-picker:not([open]) .localization-picker__panel {
+  display: none;
+}
+
+/* Footer pickers: the panel anchors to the whole picker row, not to the
+   small button, so it opens within the screen in either direction. */
+.footer__localization {
+  position: relative;
+}
+
+.footer__localization .localization-picker {
+  position: static;
+}
+
+.localization-picker--inline .localization-picker__panel {
+  position: static;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin-block-start: 0.5rem;
+  box-shadow: none;
+}
+
+.localization-picker__empty:empty {
+  display: none;
+}
+
+.localization-picker__list {
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  overscroll-behavior: contain;
+}
+
+.localization-picker__option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.localization-picker__option:hover,
+.localization-picker__option:focus-visible {
+  background-color: rgb(var(--color-foreground-rgb) / 0.06);
+}
+
+.localization-picker__option[aria-current='true'] {
+  font-weight: var(--font-body-weight-bold);
+}
+
+.localization-picker__currency {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+/* Header note shown only in the theme editor (account icon on, customer
+   accounts off). */
+.header__editor-note {
+  margin-block: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px dashed currentColor;
+  border-radius: var(--radius-input);
+  font-weight: var(--font-body-weight-bold);
+}
+
+/* Announcement bar */
+.announcement-bar__list {
+  display: flex;
+  gap: 2rem;
+  margin-block: 0;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.announcement-bar__list::-webkit-scrollbar {
+  display: none;
+}
+
+.announcement-bar__item {
+  flex: 0 0 100%;
+  padding-block: 0.625rem;
+  text-align: center;
+  scroll-snap-align: center;
+}
+
+.announcement-bar__item a {
+  color: inherit;
+}
+
+/* Countdown message (snippets/announcement-countdown.liquid). Figures keep
+   one width, so the message doesn't jiggle every second. An ended or
+   not-yet-valid countdown takes its list item with it. */
+.announcement-countdown {
+  display: inline;
+}
+
+.announcement-countdown__clock {
+  display: inline-flex;
+  gap: 0.375rem;
+  margin-inline-start: 0.5rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A linked countdown underlines the words only, not the gap or the clock. */
+.announcement-countdown a {
+  text-decoration: none;
+}
+
+.announcement-countdown a .announcement-countdown__text {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+:is(.announcement-bar__item, .scrolling-text__item):has(> countdown-timer[hidden]) {
+  display: none;
+}
+
+/* Side by side only where several messages fit on one line (at iPad
+   portrait four of them wrapped to two lines); below, they swipe one at a
+   time. A message never wraps; a row too long for the screen scrolls. */
+@media (min-width: 990px) {
+  .announcement-bar__list {
+    justify-content: safe center;
+  }
+
+  .announcement-bar__item {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
+   Footer and newsletter form: on every page, and on short pages (empty
+   cart, collection list) on screen at first paint on desktop. In their own
+   deferred files they painted unstyled and reflowed (CLS 0.25), and a
+   stylesheet link in the body doesn't stop Chrome laying the footer out
+   first. About 2.4 KB, so they ship with the base styles.
+   ========================================================================== */
+
+.footer {
+  padding-block: calc(var(--section-spacing) * 0.75) 1.5rem;
+}
+
+/* Columns (sections/footer.liquid): the first column is the brand column.
+   Phones: it takes the full width, the rest sit two up (three up on
+   tablets with 4 desktop columns).
+   Desktop: 3 or 4 columns (.footer__blocks--cols-N, never more than the
+   footer has), the first a little wider; further columns wrap to a new row
+   on the same tracks. */
+.footer__blocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 1.5rem;
+  padding-block-end: 2.5rem;
+}
+
+.footer__column {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-inline-size: 0;
+}
+
+.footer__column:first-child,
+.footer__column--span-2,
+.footer__blocks--cols-1 > .footer__column {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 750px) {
+  .footer__blocks {
+    gap: 2.5rem 2rem;
+  }
+
+  .footer__blocks--cols-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 990px) {
+  .footer__blocks--cols-1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer__blocks--cols-2 {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .footer__blocks--cols-3 {
+    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+  }
+
+  .footer__blocks--cols-4 {
+    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  }
+
+  .footer__column:first-child {
+    grid-column: auto;
+    padding-inline-end: 1rem;
+  }
+
+  .footer__blocks:not(.footer__blocks--cols-1) > .footer__column--span-2 {
+    grid-column: span 2;
+  }
+
+  /* Beside a wide column, menu columns run down two rows, so short columns
+     that follow fill the space under the wide one instead of starting below
+     the longest menu. The first row is only as tall as the wide column; the
+     second takes the rest. */
+  .footer__blocks:has(> .footer__column--span-2) {
+    grid-auto-flow: row dense;
+    grid-template-rows: auto 1fr;
+  }
+
+  .footer__blocks:has(> .footer__column--span-2) > .footer__column:has(> .footer__block--menu):not(.footer__column--span-2) {
+    grid-row: span 2;
+  }
+}
+
+.footer__heading {
+  margin-block-end: 1rem;
+}
+
+.footer__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__menu a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer__menu a:hover {
+  text-decoration: underline;
+}
+
+/* Menu link style "Uppercase": small letter-spaced capitals on a roomy
+   2.4rem rhythm (2.75rem on touch screens, for 44px targets). Headings
+   follow. */
+.footer--menu-uppercase .footer__heading,
+.footer__heading--label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.footer--menu-uppercase .footer__heading {
+  margin-block-end: 0.75rem;
+}
+
+.footer--menu-uppercase .footer__menu {
+  gap: 0;
+}
+
+.footer--menu-uppercase .footer__menu a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.4rem;
+  padding-block: 0.25rem;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+}
+
+@media (pointer: coarse) {
+  .footer--menu-uppercase .footer__menu a {
+    min-block-size: 2.75rem;
+  }
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+
+.footer__payment {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  --cluster-gap: 0.5rem;
+}
+
+.footer__payment-icon {
+  inline-size: 2.375rem;
+  block-size: auto;
+}
+
+.footer__copyright a {
+  color: inherit;
+}
+
+.footer__policies {
+  --cluster-gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__policies a {
+  display: inline-block;
+  padding-block: 0.375rem;
+  color: inherit;
+}
+
+/* Logo block */
+.footer__logo {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer__logo img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.footer__logo-text {
+  margin-block-start: 1rem;
+}
+
+/* Social media block: start, center or end of its column */
+.footer__social--center .social-icons {
+  justify-content: center;
+}
+
+.footer__social--end .social-icons {
+  justify-content: flex-end;
+}
+
+/* Vertical position of the social block in its footer row. */
+.footer__column:has(> .footer__block:only-child > .footer__social--middle) {
+  align-self: center;
+}
+
+.footer__column:has(> .footer__block:only-child > .footer__social--bottom) {
+  align-self: end;
+}
+
+/* Stacked under other blocks, "Bottom" pushes the icons to the foot of the
+   column, level with the end of the row (the brand column's country picker). */
+.footer__block:not(:only-child):has(> .footer__social--bottom) {
+  margin-block-start: auto;
+}
+
+/* Monochrome icons have no badge, so their 44px targets can sit closer and
+   still read as separate; five fit one row of a desktop column. */
+.footer__social .social-icons--mono {
+  --cluster-gap: 0.25rem;
+}
+
+/* Phones: a column ending in bottom-placed icons takes the full width, so
+   the icons sit in one row at the chosen side instead of wrapping in half
+   the screen. */
+@media (max-width: 749px) {
+  .footer__column:has(> .footer__block:not(:only-child) > .footer__social--bottom) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Email signup in the footer: the field border at 3:1 on any scheme, and the
+   country picker under it when "Show country and language pickers" is on. */
+.footer .newsletter-form .input {
+  border-color: rgb(var(--color-foreground-rgb) / 0.6);
+}
+
+.footer__heading--label {
+  margin-block-end: 0.75rem;
+}
+
+/* The pickers sit at the foot of the brand column, level with social icons
+   set to "Bottom" in another column. */
+.footer__block--newsletter:has(> .footer__localization--block) {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.footer__localization--block {
+  margin-block-start: auto;
+  padding-block-start: 1.5rem;
+}
+
+.button.button--outline {
+  --button-background: transparent;
+  --button-label: var(--color-foreground);
+  --button-border: var(--color-foreground);
+}
+
+.button.button--outline:hover {
+  --button-background: var(--color-foreground);
+  --button-label: var(--color-background);
+  opacity: 1;
+}
+
+/* Newsletter form (footer, newsletter section, password page) */
+.newsletter-form__row {
+  display: flex;
+  gap: 0.5rem;
+  max-inline-size: 32rem;
+}
+
+.newsletter-form__row .input {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.newsletter-form__status {
+  margin-block-start: 0.75rem;
+}
+
+.newsletter {
+  --stack-gap: 1rem;
+  align-items: center;
+  max-inline-size: 40rem;
+  text-align: center;
+}
+
+.newsletter .newsletter-form {
+  inline-size: 100%;
+}
+
+.newsletter .newsletter-form__row {
+  margin-inline: auto;
+}

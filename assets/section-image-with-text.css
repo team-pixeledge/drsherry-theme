@@ -1,0 +1,74 @@
+.image-with-text {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 990px) {
+  .image-with-text {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .image-with-text--image-end .image-with-text__visual {
+    order: 2;
+  }
+}
+
+.image-with-text__media {
+  aspect-ratio: var(--media-ratio, 0.8);
+}
+
+.image-with-text__placeholder {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: rgb(var(--color-foreground-rgb) / 0.3);
+}
+
+.image-with-text__content {
+  --stack-gap: 1.25rem;
+  max-inline-size: 34rem;
+}
+
+/* Collage (second image): the main image takes four fifths of the column,
+   the second one overlaps its lower corner on the text side, framed in
+   the section's background so the two read apart. */
+.image-with-text--collage .image-with-text__visual {
+  position: relative;
+  padding-block-end: 12%;
+}
+
+.image-with-text--collage .image-with-text__media:not(.image-with-text__media--second) {
+  inline-size: 80%;
+}
+
+.image-with-text__media--second {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  inline-size: 46%;
+  border: 0.375rem solid var(--color-background);
+  box-sizing: content-box;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.12);
+}
+
+/* Image on the end side: the main image moves over, the second one sits on
+   the text side (start). */
+.image-with-text--collage.image-with-text--image-end .image-with-text__media:not(.image-with-text__media--second) {
+  margin-inline-start: auto;
+}
+
+.image-with-text--collage.image-with-text--image-end .image-with-text__media--second {
+  inset-inline: 0 auto;
+}
+
+@media (max-width: 989px) {
+  /* Stacked: the text comes after, so the second image keeps the end side. */
+  .image-with-text--collage.image-with-text--image-end .image-with-text__media:not(.image-with-text__media--second) {
+    margin-inline-start: 0;
+  }
+
+  .image-with-text--collage.image-with-text--image-end .image-with-text__media--second {
+    inset-inline: auto 0;
+  }
+}

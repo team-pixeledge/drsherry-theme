@@ -1,0 +1,47 @@
+{% doc %}
+  One product media item of any type: image, Shopify-hosted video,
+  YouTube/Vimeo video or 3D model (poster first; product-info loads the
+  viewer on demand). Used by the featured product section and quick add.
+
+  @param {object} media - The product media
+  @param {string} sizes - Image sizes attribute
+  @param {string} [loading] - 'eager' or 'lazy' (default lazy)
+  @param {boolean} [priority] - Fetch the image with high priority
+
+  @example
+  {% render 'product-media-item', media: product.featured_media, sizes: '50vw' %}
+{% enddoc %}
+
+{%- liquid
+  assign loading = loading | default: 'lazy'
+  if priority
+    assign fetch_priority = 'high'
+  else
+    assign fetch_priority = 'auto'
+  endif
+-%}
+
+{%- case media.media_type -%}
+  {%- when 'video' -%}
+    {{ media | video_tag: controls: true, playsinline: true, preload: 'none', image_size: '1100x' }}
+  {%- when 'external_video' -%}
+    {{ media | external_video_tag: loading: 'lazy', title: media.alt }}
+  {%- when 'model' -%}
+    <div class="product-media__model" data-model>
+      {{
+        media.preview_image
+        | image_url: width: 1400
+        | image_tag: widths: '540, 900, 1400', sizes: sizes, loading: loading, alt: media.alt
+      }}
+      <button type="button" class="button button--secondary button--small product-media__model-button" data-model-load>
+        {{ 'products.product.view_3d' | t }}
+      </button>
+      <template data-model-template>{{ media | model_viewer_tag: image_size: '1400x', reveal: 'interaction', toggleable: true }}</template>
+    </div>
+  {%- else -%}
+    {{
+      media.preview_image
+      | image_url: width: 1600
+      | image_tag: widths: '400, 540, 720, 990, 1200, 1600', sizes: sizes, loading: loading, fetchpriority: fetch_priority, alt: media.alt
+    }}
+{%- endcase -%}

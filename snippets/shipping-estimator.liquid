@@ -1,0 +1,54 @@
+{% doc %}
+  Shipping estimator for the cart page: country, province (when the country
+  has them) and postcode, then the store's own shipping rates for this
+  cart. assets/shipping-estimator.js does the lookup and reveals it, so
+  without JavaScript it isn't shown. It sits inside the cart form, so it
+  isn't a form itself: Enter in its fields runs the estimate, not checkout.
+
+  @example
+  {% render 'shipping-estimator' %}
+{% enddoc %}
+
+{%- liquid
+  assign default_country = customer.default_address.country | default: localization.country.name
+  assign default_province = customer.default_address.province | default: ''
+  assign default_zip = customer.default_address.zip | default: ''
+-%}
+<script src="{{ 'shipping-estimator.js' | asset_url }}" defer></script>
+<details class="shipping-estimator" hidden>
+  <summary class="shipping-estimator__summary">
+    <span id="ShippingEstimatorTitle">{{- 'cart.shipping_estimator.title' | t -}}</span>
+    {{- 'icon-chevron-down.svg' | inline_asset_content -}}
+  </summary>
+  <shipping-estimator
+    class="shipping-estimator__body stack"
+    data-country="{{ default_country | escape }}"
+    data-province="{{ default_province | escape }}"
+    data-currency="{{ cart.currency.iso_code }}"
+    data-loading="{{ 'cart.shipping_estimator.loading' | t | escape }}"
+    data-none="{{ 'cart.shipping_estimator.none' | t | escape }}"
+    data-error="{{ 'cart.shipping_estimator.error' | t | escape }}"
+    data-free="{{ 'cart.shipping_estimator.free' | t | escape }}"
+    data-one-rate="{{ 'cart.shipping_estimator.one_rate' | t | escape }}"
+    data-many-rates="{{ 'cart.shipping_estimator.many_rates' | t | escape }}"
+  >
+    <div class="shipping-estimator__form stack" role="group" aria-labelledby="ShippingEstimatorTitle">
+      <div class="field">
+        <label for="ShippingCountry">{{ 'cart.shipping_estimator.country' | t }}</label>
+        <select class="select" id="ShippingCountry" data-shipping-country autocomplete="country-name">
+          {{ all_country_option_tags }}
+        </select>
+      </div>
+      <div class="field" data-province-field hidden>
+        <label for="ShippingProvince">{{ 'cart.shipping_estimator.province' | t }}</label>
+        <select class="select" id="ShippingProvince" data-shipping-province autocomplete="address-level1"></select>
+      </div>
+      <div class="field">
+        <label for="ShippingZip">{{ 'cart.shipping_estimator.zip' | t }}</label>
+        <input class="input" type="text" id="ShippingZip" data-shipping-zip value="{{ default_zip | escape }}" autocomplete="postal-code">
+      </div>
+      <button type="button" class="button button--secondary" data-estimate>{{ 'cart.shipping_estimator.submit' | t }}</button>
+    </div>
+    <div class="shipping-estimator__results text-small" role="status" data-shipping-results></div>
+  </shipping-estimator>
+</details>

@@ -1,0 +1,143 @@
+{% doc %}
+  Country/region and language pickers. Each is a disclosure (<details>)
+  listing its options as submit buttons of the localization form, so it
+  works without JavaScript. Countries show their flag (from Shopify) and
+  currency; languages never get a flag (a language isn't a country): the
+  button shows a translate icon and the code, the list each language by its
+  own name. assets/localization-picker.js closes a picker
+  on Escape or an outside click, keeps one open at a time and filters a long
+  country list as you type. Renders nothing when there's only one of each.
+
+  @param {string} id - Unique prefix for the form and field ids
+  @param {string} [class] - Extra class for the form
+  @param {boolean} [show_country] - Show the country picker (default true)
+  @param {boolean} [show_language] - Show the language picker (default true)
+  @param {boolean} [hide_labels] - Visually hide the labels and show a compact button (currency / language code)
+  @param {string} [panel] - Where the list opens: down (default), up (footer) or inline (menu drawer)
+
+  @example
+  {% render 'localization-form', id: 'Header', class: 'header__localization', hide_labels: true %}
+{% enddoc %}
+
+{%- liquid
+  assign countries = false
+  assign languages = false
+  if show_country != false and localization.available_countries.size > 1
+    assign countries = true
+  endif
+  if show_language != false and localization.available_languages.size > 1
+    assign languages = true
+  endif
+  assign panel = panel | default: 'down'
+  assign form_id = id | append: 'Localization'
+  assign current_country = localization.country
+  assign current_language = localization.language
+-%}
+
+{%- if countries or languages -%}
+  {%- form 'localization', id: form_id, class: class, data-localization-form: '' -%}
+    {%- if countries -%}
+      <div class="localization-picker-field">
+        {%- unless hide_labels -%}
+          <p class="localization-picker__label text-small" aria-hidden="true">{{ 'localization.country' | t }}</p>
+        {%- endunless -%}
+        <details class="localization-picker localization-picker--{{ panel }}" data-localization-picker>
+          <summary class="localization-picker__button">
+            <span class="visually-hidden">{{ 'localization.country' | t }}:</span>
+            {{
+              current_country
+              | image_url: width: 48
+              | image_tag: class: 'localization-picker__flag', alt: '', width: 20, height: 15, sizes: '20px'
+            }}
+            <span class="localization-picker__value">
+              {%- unless hide_labels -%}{{ current_country.name }} · {% endunless -%}
+              {{- current_country.currency.iso_code }} {{ current_country.currency.symbol -}}
+            </span>
+            {{- 'icon-chevron-down.svg' | inline_asset_content -}}
+          </summary>
+          <div class="localization-picker__panel">
+            {%- if localization.available_countries.size > 8 -%}
+              <input
+                type="search"
+                class="input localization-picker__search"
+                placeholder="{{ 'localization.search_countries' | t }}"
+                aria-label="{{ 'localization.search_countries' | t }}"
+                autocomplete="off"
+                data-picker-search
+              >
+              <p class="localization-picker__empty text-small text-muted" role="status" data-picker-empty="{{ 'localization.no_countries' | t | escape }}"></p>
+            {%- endif -%}
+            <ul class="localization-picker__list" role="list">
+              {%- for country in localization.available_countries -%}
+                <li data-picker-item="{{ country.name | downcase | escape }} {{ country.iso_code | downcase }} {{ country.currency.iso_code | downcase }}">
+                  <button
+                    type="submit"
+                    class="localization-picker__option"
+                    name="country_code"
+                    value="{{ country.iso_code }}"
+                    {% if country.iso_code == current_country.iso_code %}
+                      aria-current="true"
+                    {% endif %}
+                  >
+                    {{
+                      country
+                      | image_url: width: 48
+                      | image_tag: class: 'localization-picker__flag', alt: '', width: 20, height: 15, sizes: '20px', loading: 'lazy'
+                    }}
+                    <span class="localization-picker__name">{{ country.name }}</span>
+                    <span class="localization-picker__currency text-muted">
+                      {{- country.currency.iso_code }} {{ country.currency.symbol -}}
+                    </span>
+                  </button>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        </details>
+      </div>
+    {%- endif -%}
+    {%- if languages -%}
+      <div class="localization-picker-field">
+        {%- unless hide_labels -%}
+          <p class="localization-picker__label text-small" aria-hidden="true">{{ 'localization.language' | t }}</p>
+        {%- endunless -%}
+        <details class="localization-picker localization-picker--{{ panel }}" data-localization-picker>
+          <summary class="localization-picker__button">
+            <span class="visually-hidden">{{ 'localization.language' | t }}:</span>
+            <span class="localization-picker__icon" aria-hidden="true">{{- 'icon-language.svg' | inline_asset_content -}}</span>
+            <span class="localization-picker__value" lang="{{ current_language.iso_code }}">
+              {%- if hide_labels -%}
+                {{- current_language.iso_code | upcase -}}
+              {%- else -%}
+                {{- current_language.endonym_name | capitalize -}}
+              {%- endif -%}
+            </span>
+            {{- 'icon-chevron-down.svg' | inline_asset_content -}}
+          </summary>
+          <div class="localization-picker__panel">
+            <ul class="localization-picker__list" role="list">
+              {%- for language in localization.available_languages -%}
+                <li>
+                  <button
+                    type="submit"
+                    class="localization-picker__option"
+                    name="language_code"
+                    value="{{ language.iso_code }}"
+                    lang="{{ language.iso_code }}"
+                    {% if language.iso_code == current_language.iso_code %}
+                      aria-current="true"
+                    {% endif %}
+                  >
+                    <span class="localization-picker__name">{{ language.endonym_name | capitalize }}</span>
+                    <span class="localization-picker__currency text-muted">{{ language.iso_code | upcase }}</span>
+                  </button>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        </details>
+      </div>
+    {%- endif -%}
+  {%- endform -%}
+  <script src="{{ 'localization-picker.js' | asset_url }}" type="module"></script>
+{%- endif -%}

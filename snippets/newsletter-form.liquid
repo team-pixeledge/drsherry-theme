@@ -1,0 +1,49 @@
+{% doc %}
+  Email signup using Shopify's customer form (tags the customer
+  "newsletter"). Shows a success message or the error after submit.
+
+  @param {string} id - Unique id for the form fields
+  @param {string} [button_label] - Text for the submit button
+  @param {string} [button_class] - Extra class for the submit button (e.g. button--outline)
+
+  @example
+  {% render 'newsletter-form', id: section.id %}
+{% enddoc %}
+
+{%- liquid
+  assign form_id = 'Newsletter-' | append: id
+-%}
+
+{%- form 'customer', id: form_id, class: 'newsletter-form' -%}
+  <input type="hidden" name="contact[tags]" value="newsletter">
+  <div class="newsletter-form__row">
+    <label class="visually-hidden" for="{{ form_id }}-email">{{ 'newsletter.email' | t }}</label>
+    <input
+      class="input"
+      id="{{ form_id }}-email"
+      type="email"
+      name="contact[email]"
+      value="{{ form.email }}"
+      autocomplete="email"
+      autocapitalize="off"
+      spellcheck="false"
+      placeholder="{{ 'newsletter.email' | t }}"
+      required
+      {% if form.errors %}
+        aria-invalid="true"
+        aria-describedby="{{ form_id }}-status"
+      {% endif %}
+    >
+    <button type="submit" class="button{% if button_class != blank %} {{ button_class }}{% endif %}">
+      {%- if button_label -%}{{ button_label | escape }}{%- else -%}{{ 'newsletter.subscribe' | t }}{%- endif -%}
+    </button>
+  </div>
+  {%- if form.posted_successfully? -%}
+    <p class="newsletter-form__status text-small" id="{{ form_id }}-status" tabindex="-1" role="status">{{ 'newsletter.success' | t }}</p>
+  {%- elsif form.errors -%}
+    <p class="newsletter-form__status text-small" id="{{ form_id }}-status" tabindex="-1" role="alert">
+      {{ form.errors.translated_fields.email | capitalize }}
+      {{ form.errors.messages.email }}
+    </p>
+  {%- endif -%}
+{%- endform -%}

@@ -1,0 +1,73 @@
+/* Product page countdown (snippets/product-countdown.liquid). */
+.product-countdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-input);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.product-countdown[hidden] {
+  display: none;
+}
+
+.product-countdown__heading {
+  margin: 0;
+}
+
+.product-countdown__clock {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.product-countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-inline-size: 2.25rem;
+}
+
+.product-countdown__value {
+  font-family: var(--font-heading-family);
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.product-countdown__label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Over the main image: pinned to the top of the gallery column. */
+.product__media {
+  position: relative;
+}
+
+.product-countdown--media {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0.75rem;
+  inset-inline: 0.75rem;
+  justify-content: center;
+  pointer-events: none;
+}
+
+@media (min-width: 750px) {
+  .product-countdown--media {
+    inset-inline-end: auto;
+  }
+}
+
+/* Editor-only explanation when the date can't work. */
+.product-countdown__notice {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 2px dashed currentColor;
+  border-radius: var(--radius-input);
+}

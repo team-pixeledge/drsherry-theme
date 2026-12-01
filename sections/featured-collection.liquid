@@ -1,0 +1,189 @@
+{% comment %}
+  Featured collection: products from one collection as a grid or a swipeable
+  row (CSS scroll snap, no slider library). The row shows a sliver of the
+  next card and previous / next buttons (<scroll-row>, assets/scroll-row.js)
+  while there are more products than fit.
+{% endcomment %}
+
+{% render 'section-stylesheet', file: 'component-product-card.css', index: section.index, location: section.location %}
+{% render 'product-card-assets', quick_add: section.settings.card_quick_add, quick_view: section.settings.card_quick_view %}
+{% render 'section-stylesheet', file: 'section-featured-collection.css', index: section.index, location: section.location %}
+{% render 'product-card-script' %}
+
+{%- liquid
+  assign collection = section.settings.collection
+  if collection == blank or collection.products_count == 0
+    assign collection = collections.all
+  endif
+  assign limit = section.settings.products_to_show
+  # "Show sold-out products last" (theme settings): the collection's first
+  # products (up to 50, what collection.products holds here) with the
+  # in-stock ones first, so a sold-out product only shows when there aren't
+  # enough in stock. No pagination here, so this is the whole effect.
+  assign products = collection.products
+  if settings.sold_out_last and collection != blank
+    assign in_stock = collection.products | where: 'available'
+    assign sold_out = collection.products | where: 'available', false
+    assign products = in_stock | concat: sold_out
+  endif
+  if section.settings.hide_sold_out and collection != blank
+    assign products = collection.products | where: 'available'
+  endif
+  # Every product sold out and hidden: show nothing rather than a heading
+  # over an empty row.
+  assign nothing_to_show = false
+  if section.settings.hide_sold_out and collection != blank and products.size == 0
+    assign nothing_to_show = true
+  endif
+  assign columns = section.settings.columns
+  assign card_vw = 100 | divided_by: columns
+  capture sizes
+    echo '(min-width: 990px) ' | append: card_vw | append: 'vw, (min-width: 750px) 33vw, 50vw'
+  endcapture
+-%}
+
+{%- unless nothing_to_show -%}
+<div class="section color-{{ section.settings.color_scheme }} full-width" style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width stack featured-collection" style="--columns: {{ columns }}; --columns-mobile: {{ section.settings.columns_mobile }}">
+    <div class="section-heading" data-reveal>
+      {%- if section.settings.heading != blank -%}
+        <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <div class="section-heading__text rte text-muted">{{ section.settings.description }}</div>
+      {%- endif -%}
+      {%- if section.settings.show_view_all and collection.products_count > 0 -%}
+        <a class="section-heading__link" href="{%- assign view_all_url = collection.url | default: routes.all_products_collection_url -%}{% render 'collection-url', url: view_all_url, type: 'collection_link' %}">
+          {{- 'sections.featured_collection.view_all' | t -}}
+          <span class="visually-hidden">{{ collection.title }}</span>
+          {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.layout == 'row' -%}
+      {% render 'section-stylesheet', file: 'component-scroll-row.css', index: section.index, location: section.location %}
+      <script src="{{ 'scroll-row.js' | asset_url }}" defer></script>
+      <scroll-row class="scroll-row featured-collection__scroll">
+    {%- endif -%}
+    <ul
+      class="featured-collection__list featured-collection__list--{{ section.settings.layout }}"
+      role="list"
+      {% if section.settings.layout == 'row' %}
+        tabindex="0"
+        aria-label="{{ section.settings.heading | default: collection.title | escape }}"
+        data-scroll-row-list
+      {% endif %}
+    >
+      {%- if collection != blank and collection.products_count > 0 -%}
+        {%- for product in products limit: limit -%}
+          <li class="featured-collection__item" data-reveal>
+            {% render 'product-card', product: product, sizes: sizes, image_ratio: section.settings.card_image_ratio, quick_add: section.settings.card_quick_add, quick_view: section.settings.card_quick_view, hover_image: section.settings.card_hover_image %}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          <li class="featured-collection__item">{% render 'product-card', image_ratio: section.settings.card_image_ratio, quick_add: section.settings.card_quick_add, quick_view: section.settings.card_quick_view, hover_image: section.settings.card_hover_image %}</li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+    {%- if section.settings.layout == 'row' -%}
+        <button type="button" class="scroll-row__button scroll-row__button--prev" data-scroll-row-prev hidden aria-label="{{ 'general.scroll_row.previous' | t }}">
+          {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+        </button>
+        <button type="button" class="scroll-row__button scroll-row__button--next" data-scroll-row-next hidden aria-label="{{ 'general.scroll_row.next' | t }}">
+          {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+        </button>
+      </scroll-row>
+    {%- endif -%}
+  </div>
+</div>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "t:sections.featured_collection.name",
+  "class": "section-featured-collection",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "New arrivals" },
+    { "type": "richtext", "id": "description", "label": "t:sections.all.description.label" },
+    { "type": "collection", "id": "collection", "label": "t:sections.featured_collection.settings.collection.label", "info": "t:sections.featured_collection.settings.collection.info" },
+    { "type": "range", "id": "products_to_show", "label": "t:sections.featured_collection.settings.products_to_show.label", "min": 2, "max": 16, "step": 1, "default": 8 },
+    { "type": "checkbox", "id": "hide_sold_out", "label": "t:sections.all.hide_sold_out.label", "info": "t:sections.all.hide_sold_out.info", "default": false },
+    { "type": "range", "id": "columns", "label": "t:sections.featured_collection.settings.columns.label", "min": 2, "max": 5, "step": 1, "default": 4 },
+    {
+      "type": "select", "id": "columns_mobile", "label": "t:sections.featured_collection.settings.columns_mobile.label",
+      "options": [
+        { "value": "1", "label": "t:sections.featured_collection.settings.columns_mobile.options__1.label" },
+        { "value": "2", "label": "t:sections.featured_collection.settings.columns_mobile.options__2.label" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.featured_collection.settings.layout.label",
+      "options": [
+        { "value": "grid", "label": "t:sections.featured_collection.settings.layout.options__grid.label" },
+        { "value": "row", "label": "t:sections.featured_collection.settings.layout.options__row.label" }
+      ],
+      "default": "grid"
+    },
+    { "type": "checkbox", "id": "show_view_all", "label": "t:sections.featured_collection.settings.show_view_all.label", "default": true },
+    {
+      "type": "select", "id": "heading_size", "label": "t:sections.all.heading_size.label",
+      "options": [
+        { "value": "h3", "label": "t:sections.all.heading_size.options__small.label" },
+        { "value": "h2", "label": "t:sections.all.heading_size.options__medium.label" },
+        { "value": "h1", "label": "t:sections.all.heading_size.options__large.label" }
+      ],
+      "default": "h2"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" },
+    { "type": "header", "content": "t:sections.all.header__product_cards.content", "info": "t:sections.all.header__product_cards.info" },
+    {
+      "type": "select", "id": "card_image_ratio", "label": "t:settings_schema.product_cards.settings.card_image_ratio.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "portrait", "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__portrait.label" },
+        { "value": "square", "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__square.label" },
+        { "value": "natural", "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__natural.label" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select", "id": "card_quick_add", "label": "t:settings_schema.product_cards.settings.quick_add.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "sizes", "label": "t:settings_schema.product_cards.settings.quick_add.options__sizes.label" },
+        { "value": "button", "label": "t:settings_schema.product_cards.settings.quick_add.options__button.label" },
+        { "value": "none", "label": "t:settings_schema.product_cards.settings.quick_add.options__none.label" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select", "id": "card_quick_view", "label": "t:sections.all.card_quick_view.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "show", "label": "t:sections.all.card_override.options__show.label" },
+        { "value": "hide", "label": "t:sections.all.card_override.options__hide.label" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select", "id": "card_hover_image", "label": "t:sections.all.card_hover_image.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "show", "label": "t:sections.all.card_override.options__show.label" },
+        { "value": "hide", "label": "t:sections.all.card_override.options__hide.label" }
+      ],
+      "default": "theme"
+    },
+    { "type": "header", "content": "t:sections.all.header__spacing.content" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.all.padding_top.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.all.padding_bottom.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 }
+  ],
+  "presets": [{ "name": "t:sections.featured_collection.name" }],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

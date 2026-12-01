@@ -1,0 +1,153 @@
+{% doc %}
+  Full-screen search: a big input, trending searches as chips, popular
+  products before typing, and live predictive results while typing. All of
+  it is set in Header > Search: headings, whether popular products show at
+  all, which collection, how many, sold-out and price display, and what the
+  typed results include (product count, suggestions, collections/pages). A
+  native <dialog>: Escape closes it and focus returns to the search button.
+  Without JavaScript the search icon goes to the search page.
+
+  @param {object} section - The header section (for its settings)
+
+  @example
+  {% render 'search-overlay', section: section %}
+{% enddoc %}
+
+<script src="{{ 'search.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign result_one = 'search.result_count.one' | t: count: '[count]'
+  assign result_other = 'search.result_count.other' | t: count: '[count]'
+  # Loaded by search.js when the shopper points at, focuses or opens search,
+  # not on every page. Without JavaScript the icon goes to the search page.
+  assign search_css = 'component-search.css' | asset_url
+  assign card_css = 'component-product-card.css' | asset_url
+  assign search_styles = search_css | append: ' ' | append: card_css
+  assign card_script = ''
+  if settings.quick_add != 'none' or settings.card_swatches or settings.card_quick_view
+    assign card_script = 'product-card.js' | asset_url
+  endif
+
+  # What the typed (predictive) results ask for; read by search.js.
+  assign search_types = 'product'
+  if section.settings.search_show_suggestions
+    assign search_types = search_types | append: ',query'
+  endif
+  if section.settings.search_show_collections
+    assign search_types = search_types | append: ',collection'
+  endif
+  if section.settings.search_show_pages
+    assign search_types = search_types | append: ',page'
+  endif
+  if section.settings.search_show_articles
+    assign search_types = search_types | append: ',article'
+  endif
+  assign search_limit = section.settings.search_results_count | default: 8
+
+  assign trending_heading = section.settings.search_trending_heading | strip
+  if trending_heading == blank
+    assign trending_heading = 'search.trending' | t
+  endif
+  assign popular_heading = section.settings.search_popular_heading | strip
+  if popular_heading == blank
+    assign popular_heading = 'search.popular' | t
+  endif
+  assign popular_limit = section.settings.search_popular_count | default: 4
+-%}
+<search-overlay
+  data-result-one="{{ result_one | escape }}"
+  data-result-other="{{ result_other | escape }}"
+  data-styles="{{ search_styles }}"
+  data-types="{{ search_types }}"
+  data-limit="{{ search_limit }}"
+  {% if card_script != '' %}data-card-script="{{ card_script }}"{% endif %}
+>
+  <dialog class="search-overlay search-overlay--{{ section.settings.search_layout | default: 'full' }} color-{{ section.settings.search_color_scheme }}" aria-label="{{ 'search.title' | t }}" data-scroll-lock>
+    <div class="search-overlay__inner page-width">
+      <div class="search-overlay__top">
+        <form action="{{ routes.search_url }}" method="get" role="search" class="search-overlay__form">
+          <label class="visually-hidden" for="SearchOverlay-Input">{{ 'search.placeholder' | t }}</label>
+          {{- 'icon-search.svg' | inline_asset_content -}}
+          <input
+            class="search-overlay__input"
+            id="SearchOverlay-Input"
+            type="search"
+            name="q"
+            placeholder="{{ 'search.overlay_placeholder' | t }}"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-controls="SearchOverlay-Results"
+            data-search-input
+          >
+          <input type="hidden" name="options[prefix]" value="last">
+        </form>
+        <button type="button" class="icon-button search-overlay__close" data-search-close aria-label="{{ 'search.close' | t }}">
+          {{- 'icon-close.svg' | inline_asset_content -}}
+        </button>
+      </div>
+
+      <p class="visually-hidden" role="status" data-search-status></p>
+
+      <div id="SearchOverlay-Results" class="search-overlay__results" data-search-target>
+        <div class="search-overlay__idle" data-search-idle>
+          {%- if section.settings.search_menu.links.size > 0 -%}
+            <div class="search-results__group">
+              <h2 class="search-results__heading label">{{ trending_heading | escape }}</h2>
+              <ul class="search-chips" role="list">
+                {%- for link in section.settings.search_menu.links -%}
+                  <li><a class="search-chip" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          {%- liquid
+            assign popular_products = empty
+            if section.settings.search_popular_show
+              assign popular = section.settings.search_collection | default: collections.all
+              assign in_stock = popular.products | where: 'available'
+              if section.settings.search_popular_hide_sold_out
+                assign popular_products = in_stock
+              elsif settings.sold_out_last
+                assign sold_out = popular.products | where: 'available', false
+                assign popular_products = in_stock | concat: sold_out
+              else
+                assign popular_products = popular.products
+              endif
+            endif
+          -%}
+          {%- if popular_products.size > 0 -%}
+            <div class="search-results__group">
+              <h2 class="search-results__heading label">{{ popular_heading | escape }}</h2>
+              <ul class="search-results__products" role="list">
+                {%- for item in popular_products limit: popular_limit -%}
+                  <li>
+                    <a class="search-product" href="{{ item.url }}">
+                      <span class="search-product__media media">
+                        {%- if item.featured_media -%}
+                          {{
+                            item.featured_media.preview_image
+                            | image_url: width: 400
+                            | image_tag: widths: '200, 300, 400', sizes: '(min-width: 990px) 15vw, 40vw', loading: 'lazy', alt: ''
+                          }}
+                        {%- else -%}
+                          {% render 'placeholder-svg', name: 'product-apparel-1' %}
+                        {%- endif -%}
+                      </span>
+                      <span class="search-product__title">{{ item.title | escape }}</span>
+                      {%- if section.settings.search_popular_show_price -%}
+                        {% render 'price', product: item, show_range: true %}
+                      {%- endif -%}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </dialog>
+</search-overlay>

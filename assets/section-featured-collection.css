@@ -1,0 +1,88 @@
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.section-heading__text {
+  flex-basis: 100%;
+  order: 3;
+}
+
+.section-heading__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2.75rem;
+  color: inherit;
+  font-family: var(--font-accent-family);
+  font-weight: var(--font-accent-weight);
+  font-size: 0.8125rem;
+  text-transform: var(--font-accent-case);
+  letter-spacing: var(--font-accent-letter-spacing);
+}
+
+.featured-collection {
+  --stack-gap: 1.5rem;
+}
+
+.featured-collection__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featured-collection__list--grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns-mobile, 2), minmax(0, 1fr));
+  gap: 2rem var(--grid-gap);
+}
+
+@media (min-width: 750px) {
+  .featured-collection__list--grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 990px) {
+  .featured-collection__list--grid {
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  }
+}
+
+.featured-collection__list--row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--grid-gap)) / 1.6);
+  gap: var(--grid-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+  padding-block-end: 0.75rem;
+}
+
+/* A sliver (a quarter card) of the next product stays visible, so the row
+   reads as one that scrolls. */
+@media (min-width: 750px) {
+  .featured-collection__list--row {
+    grid-auto-columns: calc((100% - var(--grid-gap) * 3) / 3.25);
+  }
+}
+
+@media (min-width: 990px) {
+  .featured-collection__list--row {
+    grid-auto-columns: calc((100% - var(--grid-gap) * var(--columns)) / (var(--columns) + 0.25));
+  }
+}
+
+.featured-collection__scroll {
+  --scroll-row-button-top: 36%;
+}
+
+.featured-collection__list--row > li {
+  scroll-snap-align: start;
+}

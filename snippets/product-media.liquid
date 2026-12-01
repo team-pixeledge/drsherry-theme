@@ -1,0 +1,318 @@
+{% doc %}
+  Product gallery. Shows only the media for the selected color (an image
+  belongs to a color when it's that variant's image or its alt text names
+  the color); media that names no color shows for every color. Images whose
+  alt text mentions "on model", "detail" or "flat lay" get a matching label.
+  Desktop: magazine layout, all items stacked full width, or one item at a
+  time with thumbnails or slider arrows (layout param). Mobile: swipeable
+  row. Each image opens the zoom dialog.
+
+  Theme settings > Product video: the first video shown (Shopify-hosted or
+  YouTube/Vimeo) moves to the front; a Shopify-hosted one plays muted and
+  looped while on screen (assets/autoplay-video.js), with its controls.
+
+  @param {product} product - The product
+  @param {string} section_id - The section id
+  @param {boolean} filter_by_color - Show only the selected color's media
+  @param {string} [layout] - magazine (default); stacked (one column, every item full width); thumbnails_below / thumbnails_side (one item at a time with a thumbnail strip below or beside it, below on phones); slider (one item at a time with previous / next and a counter). The one-at-a-time layouts use assets/media-thumbnails.js
+
+  @example
+  {% render 'product-media', product: product, section_id: section.id, filter_by_color: true %}
+{% enddoc %}
+
+{%- liquid
+  assign color_value = blank
+  assign color_values = ''
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name == 'color' or option_name == 'colour' or option.values.first.swatch
+      assign color_value = option.selected_value | downcase
+      for value in option.values
+        assign color_values = color_values | append: '|' | append: value.name | downcase
+      endfor
+      break
+    endif
+  endfor
+  assign color_list = color_values | remove_first: '|' | split: '|'
+
+  assign shown_ids = ''
+  for media in product.media
+    assign show = true
+    if filter_by_color and color_value != blank
+      assign alt = media.alt | downcase
+      assign media_colors = ''
+      for v in product.variants
+        if v.featured_media.id == media.id
+          for option in product.options_with_values
+            assign option_name = option.name | downcase
+            if option_name == 'color' or option_name == 'colour' or option.values.first.swatch
+              assign position_key = 'option' | append: option.position
+              assign media_colors = media_colors | append: '|' | append: v[position_key] | downcase
+            endif
+          endfor
+        endif
+      endfor
+      for c in color_list
+        if alt contains c
+          assign media_colors = media_colors | append: '|' | append: c
+        endif
+      endfor
+      if media_colors != blank
+        assign tagged = '|' | append: color_value
+        unless media_colors contains tagged
+          assign show = false
+        endunless
+      endif
+    endif
+    if show
+      assign shown_ids = shown_ids | append: ',' | append: media.id
+    endif
+  endfor
+  if shown_ids == blank
+    for media in product.media
+      assign shown_ids = shown_ids | append: ',' | append: media.id
+    endfor
+  endif
+  assign shown_ids = shown_ids | remove_first: ',' | split: ','
+
+  assign lead_id = ''
+  if settings.product_video_first
+    for media in product.media
+      assign media_id = media.id | append: ''
+      if shown_ids contains media_id
+        if media.media_type == 'video' or media.media_type == 'external_video'
+          assign lead_id = media_id
+          break
+        endif
+      endif
+    endfor
+  endif
+
+  assign layout = layout | default: 'magazine'
+  assign thumbnails = false
+  assign one_at_a_time = false
+  if layout == 'thumbnails_below' or layout == 'thumbnails_side'
+    assign thumbnails = true
+    assign one_at_a_time = true
+  elsif layout == 'slider'
+    assign one_at_a_time = true
+  endif
+-%}
+
+<div class="product-media product-media--{{ layout }}{% if one_at_a_time %} product-media--thumbnails{% endif %}" data-product-region="media">
+  {%- if product.media.size == 0 -%}
+    <div class="product-media__item media">
+      {% render 'placeholder-svg', name: 'product-apparel-1', class: 'product-media__placeholder' %}
+    </div>
+  {%- else -%}
+    <ul id="MediaList-{{ section_id }}" class="product-media__list" role="list" aria-label="{{ 'products.product.media_label' | t: title: product.title }}">
+      {%- assign position = 0 -%}
+      {%- comment -%} Pass 1: the lead video only (when there is one). Pass 2: the rest. {%- endcomment -%}
+      {%- for pass in (1..2) -%}
+      {%- for media in product.media -%}
+        {%- assign media_id = media.id | append: '' -%}
+        {%- unless shown_ids contains media_id -%}
+          {%- continue -%}
+        {%- endunless -%}
+        {%- if pass == 1 -%}
+          {%- if media_id != lead_id -%}
+            {%- continue -%}
+          {%- endif -%}
+        {%- elsif media_id == lead_id -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- assign position = position | plus: 1 -%}
+        {%- liquid
+          assign alt = media.alt | downcase
+          assign label = blank
+          if alt contains 'on model'
+            assign label = 'products.product.media_on_model' | t
+          elsif alt contains 'flat lay'
+            assign label = 'products.product.media_flat_lay' | t
+          elsif alt contains 'detail'
+            assign label = 'products.product.media_detail' | t
+          endif
+          if position == 1
+            assign loading = 'eager'
+            assign priority = 'high'
+          else
+            assign loading = 'lazy'
+            assign priority = 'auto'
+          endif
+          if position == 1 or one_at_a_time or layout == 'stacked'
+            assign sizes = '(min-width: 990px) 55vw, 90vw'
+          else
+            assign sizes = '(min-width: 990px) 28vw, 90vw'
+          endif
+        -%}
+        <li class="product-media__item media product-media__item--{{ media.media_type }}" style="aspect-ratio: {{ media.aspect_ratio | default: 0.75 }}">
+          {%- case media.media_type -%}
+            {%- when 'image' -%}
+              <button
+                type="button"
+                class="product-media__zoom"
+                data-lightbox-open="{{ media.id }}"
+                aria-label="{{ 'products.product.zoom' | t: number: position }}"
+              >
+                {{
+                  media
+                  | image_url: width: 2000
+                  | image_tag:
+                    widths: '360, 540, 720, 900, 1100, 1400, 1700, 2000',
+                    sizes: sizes,
+                    loading: loading,
+                    fetchpriority: priority,
+                    alt: media.alt
+                }}
+              </button>
+            {%- when 'video' -%}
+              {%- if media_id == lead_id -%}
+                <autoplay-video class="product-media__autoplay">
+                  {{ media | video_tag: controls: true, muted: true, loop: true, playsinline: true, preload: 'none', image_size: '1100x' }}
+                </autoplay-video>
+              {%- else -%}
+                {{ media | video_tag: controls: true, playsinline: true, preload: 'none', image_size: '1100x' }}
+              {%- endif -%}
+            {%- when 'external_video' -%}
+              {{ media | external_video_tag: loading: 'lazy', title: media.alt }}
+            {%- when 'model' -%}
+              <div class="product-media__model" data-model>
+                {{
+                  media.preview_image
+                  | image_url: width: 1400
+                  | image_tag: widths: '540, 900, 1400', sizes: sizes, loading: loading, alt: media.alt
+                }}
+                <button type="button" class="button button--secondary button--small product-media__model-button" data-model-load>
+                  {{ 'products.product.view_3d' | t }}
+                </button>
+                <template data-model-template>{{ media | model_viewer_tag: image_size: '1400x', reveal: 'interaction', toggleable: true }}</template>
+              </div>
+          {%- endcase -%}
+          {%- if label != blank -%}
+            <span class="product-media__label label">{{ label }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+      {%- endfor -%}
+    </ul>
+
+    {%- if layout == 'slider' and shown_ids.size > 1 -%}
+      <media-thumbnails
+        class="product-media__slider-controls"
+        data-target="MediaList-{{ section_id }}"
+        role="group"
+        aria-label="{{ 'products.product.media_gallery' | t }}"
+      >
+        <button type="button" class="icon-button product-media__arrow product-media__arrow--prev" data-media-prev aria-controls="MediaList-{{ section_id }}" aria-label="{{ 'sections.slideshow.previous' | t }}">
+          {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+        </button>
+        <span class="product-media__counter text-small" data-media-counter>1 / {{ shown_ids.size }}</span>
+        <button type="button" class="icon-button product-media__arrow" data-media-next aria-controls="MediaList-{{ section_id }}" aria-label="{{ 'sections.slideshow.next' | t }}">
+          {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+        </button>
+      </media-thumbnails>
+    {%- endif -%}
+
+    {%- if thumbnails and shown_ids.size > 1 -%}
+      {%- comment -%} Same order as the list: the lead video first, then the rest. {%- endcomment -%}
+      <media-thumbnails
+        class="product-media__thumbs"
+        data-target="MediaList-{{ section_id }}"
+        role="group"
+        aria-label="{{ 'products.product.media_gallery' | t }}"
+      >
+        {%- assign index = 0 -%}
+        {%- for pass in (1..2) -%}
+          {%- for media in product.media -%}
+            {%- assign media_id = media.id | append: '' -%}
+            {%- unless shown_ids contains media_id -%}
+              {%- continue -%}
+            {%- endunless -%}
+            {%- if pass == 1 -%}
+              {%- if media_id != lead_id -%}
+                {%- continue -%}
+              {%- endif -%}
+            {%- elsif media_id == lead_id -%}
+              {%- continue -%}
+            {%- endif -%}
+            {%- assign number = index | plus: 1 -%}
+            <button
+              type="button"
+              class="product-media__thumb"
+              data-index="{{ index }}"
+              aria-controls="MediaList-{{ section_id }}"
+              aria-label="{{ 'products.product.media_go_to' | t: number: number, count: shown_ids.size }}"
+              aria-current="{% if index == 0 %}true{% else %}false{% endif %}"
+            >
+              {%- if media.preview_image -%}
+                {{
+                  media.preview_image
+                  | image_url: width: 240
+                  | image_tag: widths: '120, 240', sizes: '5rem', loading: 'lazy', alt: ''
+                }}
+              {%- endif -%}
+              {%- case media.media_type -%}
+                {%- when 'video', 'external_video' -%}
+                  <span class="product-media__thumb-icon" aria-hidden="true">{{- 'icon-play.svg' | inline_asset_content -}}</span>
+                {%- when 'model' -%}
+                  <span class="product-media__thumb-icon" aria-hidden="true">3D</span>
+              {%- endcase -%}
+            </button>
+            {%- assign index = index | plus: 1 -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      </media-thumbnails>
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if product.media.size > 0 -%}
+    <dialog class="product-lightbox" aria-label="{{ 'products.product.zoom_dialog' | t }}" data-lightbox data-scroll-lock>
+      <button type="button" class="icon-button product-lightbox__close" data-lightbox-close aria-label="{{ 'products.product.close_zoom' | t }}">
+        {{- 'icon-close.svg' | inline_asset_content -}}
+      </button>
+      {%- comment -%}
+        One image per slide, fitted to the screen; swipe, the arrow buttons or
+        the arrow keys move between them (assets/product-info.js). Each slide
+        shows the small gallery image at once, the full image fades in over it.
+      {%- endcomment -%}
+      <ul class="product-lightbox__list" role="list" data-lightbox-list>
+        {%- for media in product.media -%}
+          {%- if media.media_type == 'image' -%}
+            {%- assign media_id = media.id | append: '' -%}
+            {%- if shown_ids contains media_id -%}
+              <li
+                class="product-lightbox__slide"
+                id="Lightbox-{{ section_id }}-{{ media.id }}"
+                style="background-image: url('{{ media | image_url: width: 600 }}')"
+              >
+                {{
+                  media
+                  | image_url: width: 2400
+                  | image_tag: widths: '900, 1400, 2000, 2400', sizes: '100vw', loading: 'lazy', alt: media.alt
+                }}
+              </li>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      <button type="button" class="icon-button product-lightbox__nav product-lightbox__nav--prev" data-lightbox-step="-1" aria-label="{{ 'products.product.lightbox_previous' | t }}">
+        {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+      </button>
+      <button type="button" class="icon-button product-lightbox__nav product-lightbox__nav--next" data-lightbox-step="1" aria-label="{{ 'products.product.lightbox_next' | t }}">
+        {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+      </button>
+      <p class="product-lightbox__count text-small" aria-live="polite" data-lightbox-count data-template="{{ 'products.product.lightbox_count' | t: current: '[current]', total: '[total]' | escape }}"></p>
+    </dialog>
+  {%- endif -%}
+</div>
+
+{%- comment -%}
+  Outside the media region: a color change swaps that region in, and a
+  script inside it wouldn't run, while another color may lead with a video.
+{%- endcomment -%}
+{%- if settings.product_video_first -%}
+  {%- assign hosted_video = product.media | where: 'media_type', 'video' | first -%}
+  {%- if hosted_video -%}
+    <script src="{{ 'autoplay-video.js' | asset_url }}" type="module"></script>
+  {%- endif -%}
+{%- endif -%}

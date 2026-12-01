@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+.shopify/
+config/settings_data.json.bak
+*.zip
+.env
+playwright-report/
+test-results/
+lighthouse-report/
+.lighthouseci/
+
+# Local Claude Code state and agent worktrees
+.claude/
+staging-review/
+staging-review-results.json

@@ -1,0 +1,41 @@
+/* Numbered pagination: collection, search, blog and collection list pages. */
+.pagination {
+  margin-block-start: 3rem;
+}
+
+.pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagination__item {
+  display: grid;
+  place-items: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: 0 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.pagination__item:hover {
+  text-decoration: underline;
+}
+
+.pagination__item--current {
+  border-block-end: 2px solid var(--color-foreground);
+}
+
+.pagination__arrow--prev svg,
+[dir='rtl'] .pagination__arrow:not(.pagination__arrow--prev) svg {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .pagination__arrow--prev svg {
+  transform: none;
+}

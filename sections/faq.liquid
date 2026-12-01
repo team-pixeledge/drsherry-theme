@@ -1,0 +1,128 @@
+{% comment %}
+  FAQ: questions that expand on click (native <details>, no JavaScript),
+  with an optional intro and contact link. "Open one question at a time"
+  gives every FAQ on the page the same <details name>, so the browser
+  closes the open answer when another opens (older browsers just allow
+  several). Outputs FAQPage structured data
+  so search engines can show the answers.
+{% endcomment %}
+
+{% render 'section-stylesheet', file: 'section-faq.css', index: section.index, location: section.location %}
+
+<div
+  class="section color-{{ section.settings.color_scheme }} full-width"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width faq faq--{{ section.settings.layout }}">
+    <div class="faq__intro stack">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="rte text-muted">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="button button--secondary" href="{{ section.settings.button_link | default: routes.root_url }}">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="faq__list">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.question != blank -%}
+          <details
+            class="faq__item"
+            {% if section.settings.single_open %}
+              name="faq-{{ section.id }}"
+            {% endif %}
+            {% if block.settings.open %}
+              open
+            {% endif %}
+            {{ block.shopify_attributes }}
+          >
+            <summary class="faq__question">
+              {{ block.settings.question | escape }}
+              {{- 'icon-plus.svg' | inline_asset_content -}}
+            </summary>
+            <div class="faq__answer rte">{{ block.settings.answer }}</div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{%- if section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | json }},
+            "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | json }} }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.faq.name",
+  "class": "section-faq",
+  "max_blocks": 30,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "Frequently asked questions" },
+    { "type": "richtext", "id": "text", "label": "t:sections.faq.settings.text.label" },
+    { "type": "text", "id": "button_label", "label": "t:sections.faq.settings.button_label.label" },
+    { "type": "url", "id": "button_link", "label": "t:sections.faq.settings.button_link.label" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.faq.settings.layout.label",
+      "options": [
+        { "value": "stacked", "label": "t:sections.faq.settings.layout.options__stacked.label" },
+        { "value": "side", "label": "t:sections.faq.settings.layout.options__side.label" }
+      ],
+      "default": "stacked"
+    },
+    {
+      "type": "select", "id": "heading_size", "label": "t:sections.all.heading_size.label",
+      "options": [
+        { "value": "h3", "label": "t:sections.all.heading_size.options__small.label" },
+        { "value": "h2", "label": "t:sections.all.heading_size.options__medium.label" },
+        { "value": "h1", "label": "t:sections.all.heading_size.options__large.label" }
+      ],
+      "default": "h2"
+    },
+    { "type": "checkbox", "id": "single_open", "label": "t:sections.faq.settings.single_open.label", "info": "t:sections.faq.settings.single_open.info", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" },
+    { "type": "header", "content": "t:sections.all.header__spacing.content" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.all.padding_top.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.all.padding_bottom.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "t:sections.faq.blocks.question.name",
+      "settings": [
+        { "type": "text", "id": "question", "label": "t:sections.faq.blocks.question.settings.question.label", "default": "Add a question shoppers often ask" },
+        { "type": "richtext", "id": "answer", "label": "t:sections.faq.blocks.question.settings.answer.label", "default": "<p>Answer it here, in a few sentences.</p>" },
+        { "type": "checkbox", "id": "open", "label": "t:sections.faq.blocks.question.settings.open.label", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.faq.name",
+      "blocks": [{ "type": "question" }, { "type": "question" }, { "type": "question" }]
+    }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

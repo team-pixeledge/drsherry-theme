@@ -1,0 +1,61 @@
+/* Store locations section. */
+.store-locations {
+  --stack-gap: 2rem;
+}
+
+.store-locations__heading {
+  margin: 0;
+}
+
+.store-locations__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 750px) {
+  .store-locations__list {
+    grid-template-columns: repeat(min(2, var(--columns, 3)), minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 990px) {
+  .store-locations__list {
+    grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  }
+}
+
+.store-location {
+  --stack-gap: 0.625rem;
+}
+
+.store-location > :is(h3, address, .rte, p) {
+  margin: 0;
+}
+
+.store-location__address {
+  font-style: normal;
+}
+
+.store-location__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.store-location__contact a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: inherit;
+}
+
+.store-location__directions {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}

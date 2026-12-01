@@ -1,0 +1,43 @@
+{% doc %}
+  Promo tile inside the collection grid: image or color background with a
+  heading, text and link, one or two columns wide. Styles live in
+  section-collection.css.
+
+  @param {object} block - The collection section's promo block
+  @param {string} sizes - The grid's image sizes attribute
+
+  @example
+  {% render 'promo-tile', block: block, sizes: sizes %}
+{% enddoc %}
+
+{%- liquid
+  assign image = block.settings.image
+  assign focal_style = ''
+  if image.presentation.focal_point
+    assign focal_style = 'object-position: ' | append: image.presentation.focal_point
+  endif
+  assign url = block.settings.link | default: routes.all_products_collection_url
+-%}
+
+<li class="product-grid__promo promo-tile promo-tile--span-{{ block.settings.width }} color-{{ block.settings.color_scheme }}{% if image %} promo-tile--image{% endif %}" {{ block.shopify_attributes }}>
+  {%- if image -%}
+    <div class="promo-tile__media" aria-hidden="true">
+      {{
+        image
+        | image_url: width: 1400
+        | image_tag: widths: '360, 540, 720, 1000, 1400', sizes: sizes, loading: 'lazy', alt: '', style: focal_style
+      }}
+    </div>
+  {%- endif -%}
+  <div class="promo-tile__content stack">
+    {%- if block.settings.heading != blank -%}
+      <p class="h3 promo-tile__heading">{{ block.settings.heading | escape }}</p>
+    {%- endif -%}
+    {%- if block.settings.text != blank -%}
+      <p class="promo-tile__text">{{ block.settings.text | escape }}</p>
+    {%- endif -%}
+    {%- if block.settings.button_label != blank -%}
+      <a class="button promo-tile__link" href="{{ url }}">{{ block.settings.button_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</li>

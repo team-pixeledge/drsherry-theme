@@ -1,0 +1,252 @@
+{% comment %}
+  Hero: full-width image (separate mobile image optional) with heading,
+  text and up to two buttons. The image is the page's largest element, so it
+  loads eagerly with high priority when this is the first section.
+{% endcomment %}
+
+{% render 'section-stylesheet', file: 'section-hero.css', index: section.index, location: section.location %}
+
+{%- liquid
+  assign image = section.settings.image
+  assign video = section.settings.video
+  if image == blank and video != blank
+    assign image = video.preview_image
+  endif
+  assign mobile_image = section.settings.mobile_image | default: image
+  if section.index == 1
+    assign loading = 'eager'
+    assign priority = 'high'
+  else
+    assign loading = 'lazy'
+    assign priority = 'auto'
+  endif
+  assign overlay = section.settings.overlay | divided_by: 100.0
+  assign focal_style = ''
+  if image.presentation.focal_point
+    assign focal_style = 'object-position: ' | append: image.presentation.focal_point
+  endif
+-%}
+
+<div
+  class="hero hero--{{ section.settings.height }} hero--{{ section.settings.position }} full-width color-{{ section.settings.color_scheme }}"
+  style="--hero-overlay: {{ overlay }}"
+>
+  <div class="hero__media">
+    {%- if image -%}
+      <picture>
+        {%- if section.settings.mobile_image -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ mobile_image | image_url: width: 750 }} 750w, {{ mobile_image | image_url: width: 1100 }} 1100w, {{ mobile_image | image_url: width: 1500 }} 1500w"
+            sizes="100vw"
+          >
+        {%- endif -%}
+        {{
+          image
+          | image_url: width: 3000
+          | image_tag:
+            widths: '750, 1100, 1500, 1800, 2200, 3000',
+            sizes: '100vw',
+            loading: loading,
+            fetchpriority: priority,
+            style: focal_style
+        }}
+      </picture>
+    {%- else -%}
+      {% render 'placeholder-svg', name: 'hero-apparel-1', class: 'hero__placeholder' %}
+    {%- endif -%}
+
+    {%- if video != blank -%}
+      {%- comment -%}
+        The poster image above paints first (it's the page's largest
+        element). The video only starts once loaded, and never for visitors
+        who prefer reduced motion.
+      {%- endcomment -%}
+      {%- liquid
+        # Our own MP4 choice instead of video_tag's list (which let a phone
+        # take the 1080p file): about 720p from 750px, about 480p below.
+        # Heights are compared as numbers (source.height can be text).
+        assign desktop_src = blank
+        assign mobile_src = blank
+        assign desktop_best = 100000
+        assign mobile_best = 100000
+        assign largest_src = blank
+        assign largest = 0
+        for source in video.sources
+          if source.format != 'mp4'
+            continue
+          endif
+          assign h = source.height | plus: 0
+          if h >= 720 and h < desktop_best
+            assign desktop_src = source.url
+            assign desktop_best = h
+          endif
+          if h >= 480 and h < mobile_best
+            assign mobile_src = source.url
+            assign mobile_best = h
+          endif
+          if h > largest
+            assign largest_src = source.url
+            assign largest = h
+          endif
+        endfor
+        if desktop_src == blank
+          assign desktop_src = largest_src
+        endif
+        if mobile_src == blank
+          assign mobile_src = desktop_src
+        endif
+        # Liquid lists only the 1080p MP4 (and HLS), though Shopify also
+        # encodes 720p and 480p files named alike: offer those first; the
+        # browser moves to the next <source> if one is missing.
+        assign fallback_src = blank
+        if desktop_src contains 'HD-1080p-2.5Mbps'
+          assign fallback_src = desktop_src
+          assign mobile_src = desktop_src | replace: 'HD-1080p-2.5Mbps', 'SD-480p-0.9Mbps'
+          assign desktop_src = desktop_src | replace: 'HD-1080p-2.5Mbps', 'HD-720p-1.6Mbps'
+        endif
+      -%}
+      <hero-video class="hero__video">
+        <video
+          loop
+          muted
+          playsinline
+          preload="none"
+          poster="{{ video.preview_image | image_url: width: 1100 }}"
+          aria-hidden="true"
+          tabindex="-1"
+        >
+          {%- if mobile_src != desktop_src -%}
+            <source src="{{ mobile_src }}" type="video/mp4" media="(max-width: 749px)">
+          {%- endif -%}
+          <source src="{{ desktop_src }}" type="video/mp4">
+          {%- if fallback_src != blank -%}
+            <source src="{{ fallback_src }}" type="video/mp4">
+          {%- endif -%}
+        </video>
+      </hero-video>
+    {%- endif -%}
+  </div>
+
+  {%- if video != blank -%}
+    <button type="button" class="hero__video-toggle icon-button" data-hero-video-toggle aria-pressed="false" hidden>
+      <span class="hero__video-pause">{{- 'icon-pause.svg' | inline_asset_content -}}</span>
+      <span class="hero__video-play">{{- 'icon-play.svg' | inline_asset_content -}}</span>
+      <span class="visually-hidden" data-hero-video-label data-label-pause="{{ 'sections.hero.pause_video' | t | escape }}" data-label-play="{{ 'sections.hero.play_video' | t | escape }}">{{ 'sections.hero.pause_video' | t }}</span>
+    </button>
+    <script src="{{ 'hero-video.js' | asset_url }}" defer></script>
+  {%- endif -%}
+
+  <div class="hero__content page-width">
+    <div class="hero__box stack">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'heading' -%}
+            {%- if block.settings.heading != blank -%}
+              {%- if section.index == 1 and request.page_type != 'index' -%}
+                <h1 class="{{ block.settings.size }}" {{ block.shopify_attributes }}>{{ block.settings.heading | escape }}</h1>
+              {%- else -%}
+                <h2 class="{{ block.settings.size }}" {{ block.shopify_attributes }}>{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+            {%- endif -%}
+          {%- when 'text' -%}
+            <div class="hero__text rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+          {%- when 'buttons' -%}
+            <div class="hero__buttons cluster" {{ block.shopify_attributes }}>
+              {%- if block.settings.label_1 != blank -%}
+                <a class="button" href="{{ block.settings.link_1 | default: routes.all_products_collection_url }}">{{ block.settings.label_1 | escape }}</a>
+              {%- endif -%}
+              {%- if block.settings.label_2 != blank -%}
+                <a class="button button--secondary" href="{{ block.settings.link_2 | default: routes.collections_url }}">{{ block.settings.label_2 | escape }}</a>
+              {%- endif -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.hero.name",
+  "class": "section-hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:sections.hero.settings.image.label", "info": "t:sections.hero.settings.image.info" },
+    { "type": "image_picker", "id": "mobile_image", "label": "t:sections.hero.settings.mobile_image.label" },
+    { "type": "header", "content": "t:sections.hero.settings.header__video.content" },
+    { "type": "video", "id": "video", "label": "t:sections.hero.settings.video.label", "info": "t:sections.hero.settings.video.info" },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:sections.hero.settings.height.label",
+      "options": [
+        { "value": "small", "label": "t:sections.hero.settings.height.options__small.label" },
+        { "value": "medium", "label": "t:sections.hero.settings.height.options__medium.label" },
+        { "value": "large", "label": "t:sections.hero.settings.height.options__large.label" },
+        { "value": "full", "label": "t:sections.hero.settings.height.options__full.label" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "t:sections.hero.settings.position.label",
+      "options": [
+        { "value": "bottom-start", "label": "t:sections.hero.settings.position.options__bottom_start.label" },
+        { "value": "center", "label": "t:sections.hero.settings.position.options__center.label" },
+        { "value": "bottom-center", "label": "t:sections.hero.settings.position.options__bottom_center.label" }
+      ],
+      "default": "bottom-start"
+    },
+    { "type": "range", "id": "overlay", "label": "t:sections.hero.settings.overlay.label", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 25 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "info": "t:sections.hero.settings.color_scheme.info", "default": "scheme-4" }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "t:sections.hero.blocks.heading.name",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "Wellness for every age" },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "t:sections.hero.blocks.heading.settings.size.label",
+          "options": [
+            { "value": "h2", "label": "t:sections.hero.blocks.heading.settings.size.options__medium.label" },
+            { "value": "h1", "label": "t:sections.hero.blocks.heading.settings.size.options__large.label" },
+            { "value": "h0", "label": "t:sections.hero.blocks.heading.settings.size.options__extra_large.label" }
+          ],
+          "default": "h0"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.hero.blocks.text.name",
+      "limit": 1,
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "t:sections.hero.blocks.text.settings.text.label", "default": "<p>Doctor-designed products for intimate health and confidence.</p>" }
+      ]
+    },
+    {
+      "type": "buttons",
+      "name": "t:sections.hero.blocks.buttons.name",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label_1", "label": "t:sections.hero.blocks.buttons.settings.label_1.label", "default": "Shop now" },
+        { "type": "url", "id": "link_1", "label": "t:sections.hero.blocks.buttons.settings.link_1.label" },
+        { "type": "text", "id": "label_2", "label": "t:sections.hero.blocks.buttons.settings.label_2.label" },
+        { "type": "url", "id": "link_2", "label": "t:sections.hero.blocks.buttons.settings.link_2.label" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.hero.name",
+      "blocks": [{ "type": "heading" }, { "type": "text" }, { "type": "buttons" }]
+    }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

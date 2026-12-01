@@ -1,0 +1,155 @@
+{% comment %}
+  Video grid: up to six videos side by side, each a cover with a play
+  button. Nothing heavy loads until a shopper presses play
+  (assets/deferred-video.js, shared with the Video section). Each tile
+  plays an uploaded Shopify video, else a YouTube or Vimeo link.
+{% endcomment %}
+
+{% render 'section-stylesheet', file: 'section-video.css', index: section.index, location: section.location %}
+{% render 'section-stylesheet', file: 'section-video-grid.css', index: section.index, location: section.location %}
+<script src="{{ 'deferred-video.js' | asset_url }}" defer></script>
+
+<div class="section color-{{ section.settings.color_scheme }} full-width" style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width video-grid stack">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="video-grid__intro stack">
+        {%- if section.settings.subheading != blank -%}
+          <p class="label text-muted">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="rte text-muted">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ul class="video-grid__list" role="list" style="--video-columns: {{ section.settings.columns }}; --video-ratio: {{ section.settings.ratio }};">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign video = block.settings.video
+          assign external = block.settings.video_url
+          assign cover = block.settings.cover | default: video.preview_image
+          assign description = block.settings.title | default: video.alt | default: section.settings.heading
+          assign external_src = ''
+          assign external_href = ''
+          if external.type == 'youtube'
+            assign external_src = 'https://www.youtube-nocookie.com/embed/' | append: external.id | append: '?autoplay=1&rel=0&playsinline=1'
+            assign external_href = 'https://www.youtube.com/watch?v=' | append: external.id
+          elsif external.type == 'vimeo'
+            assign external_src = 'https://player.vimeo.com/video/' | append: external.id | append: '?autoplay=1&dnt=1'
+            assign external_href = 'https://vimeo.com/' | append: external.id
+          endif
+        -%}
+        <li class="video-grid__item stack" {{ block.shopify_attributes }}>
+          <deferred-video class="video-section__player video-grid__player media">
+            <div class="video-section__cover" data-video-cover>
+              {%- if cover -%}
+                {{
+                  cover
+                  | image_url: width: 1000
+                  | image_tag: widths: '360, 480, 640, 800, 1000', sizes: '(min-width: 990px) 33vw, 90vw', loading: 'lazy', alt: ''
+                }}
+              {%- else -%}
+                {% render 'placeholder-svg', name: 'lifestyle-2', class: 'video-section__placeholder' %}
+              {%- endif -%}
+
+              {%- capture play_label -%}{{ 'sections.video.play' | t: title: description }}{%- endcapture -%}
+              {%- if video -%}
+                <button type="button" class="video-section__play video-grid__play" data-video-play aria-label="{{ play_label | strip | escape }}">
+                  {{- 'icon-play.svg' | inline_asset_content -}}
+                </button>
+              {%- elsif external_href != blank -%}
+                <a class="video-section__play video-grid__play" href="{{ external_href }}" data-video-play aria-label="{{ play_label | strip | escape }}">
+                  {{- 'icon-play.svg' | inline_asset_content -}}
+                </a>
+              {%- endif -%}
+            </div>
+
+            {%- if video -%}
+              <template data-video-template>
+                {{ video | video_tag: controls: true, autoplay: true, playsinline: true, image_size: '1000x', title: description }}
+              </template>
+              <noscript>
+                {{ video | video_tag: controls: true, playsinline: true, image_size: '1000x', class: 'video-section__noscript' }}
+              </noscript>
+            {%- elsif external_src != blank -%}
+              <template data-video-template>
+                <iframe
+                  src="{{ external_src }}"
+                  title="{{ description | escape }}"
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowfullscreen
+                ></iframe>
+              </template>
+            {%- endif -%}
+          </deferred-video>
+          {%- if block.settings.title != blank -%}
+            <p class="video-grid__title">{{ block.settings.title | escape }}</p>
+          {%- endif -%}
+          {%- if block.settings.caption != blank -%}
+            <p class="video-grid__caption text-small text-muted">{{ block.settings.caption | escape }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Video grid",
+  "class": "section-video-grid",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "subheading", "label": "Subheading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Watch and learn" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    {
+      "type": "select", "id": "heading_size", "label": "Heading size",
+      "options": [
+        { "value": "h3", "label": "Small" },
+        { "value": "h2", "label": "Medium" },
+        { "value": "h1", "label": "Large" }
+      ],
+      "default": "h2"
+    },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 3 },
+    {
+      "type": "select", "id": "ratio", "label": "Video shape",
+      "options": [
+        { "value": "0.5625", "label": "Vertical (9:16)" },
+        { "value": "0.8", "label": "Portrait (4:5)" },
+        { "value": "1", "label": "Square" },
+        { "value": "1.7778", "label": "Landscape (16:9)" }
+      ],
+      "default": "0.8"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video", "info": "Uploaded videos play on the page" },
+        { "type": "video_url", "id": "video_url", "label": "Or YouTube or Vimeo link", "accept": ["youtube", "vimeo"] },
+        { "type": "image_picker", "id": "cover", "label": "Cover image", "info": "Defaults to the video's preview image" },
+        { "type": "text", "id": "title", "label": "Title", "info": "Also used to name the play button for screen readers" },
+        { "type": "text", "id": "caption", "label": "Caption" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video grid",
+      "blocks": [{ "type": "video" }, { "type": "video" }, { "type": "video" }]
+    }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

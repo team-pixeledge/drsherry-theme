@@ -1,0 +1,236 @@
+/* Shop the look (image hotspots). */
+.look {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Tablets (iPad portrait and landscape): the photo above, the cards in one
+   row across the full width, so they're big enough to tap. */
+@media (min-width: 750px) and (max-width: 1199px) {
+  /* Full width would push each choice far from its piece's name. */
+  .look .look-add-all__form {
+    inline-size: min(100%, 40rem);
+  }
+
+  /* A full-width portrait photo would fill more than a screen; it keeps its
+     shape (the dots stay on the pieces) and is centred. */
+  .look__media {
+    inline-size: min(100%, 36rem);
+    justify-self: center;
+  }
+}
+
+@media (min-width: 750px) {
+  .look .look__products {
+    grid-template-columns: repeat(var(--look-columns, 3), minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+}
+
+/* Side by side only where the column next to the photo is wide enough
+   for the cards (at 990px three cards came out about 120px wide). */
+@media (min-width: 1200px) {
+  /* Image width and products per row come from the section settings. */
+  .look {
+    grid-template-columns: minmax(0, var(--look-image-width, 55%)) minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  /* Narrow cards: a slightly smaller title so a row stays compact. */
+  .look .look__products .product-card__title {
+    font-size: 0.875rem;
+  }
+
+  .look--image-end .look__media {
+    order: 2;
+  }
+}
+
+/* Phones: the cards in a row you swipe, the next one peeking in, so a third
+   card never sits alone on its own line. */
+@media (max-width: 749px) {
+  .look .look__products {
+    grid-template-columns: none;
+    grid-auto-columns: 46%;
+    grid-auto-flow: column;
+    gap: 0.75rem;
+    /* A scrolling row clips whatever sticks out above or below it: room
+       for the outline a dot jump puts round a card (0.5rem out, 2px wide)
+       and the card's hover shadow. */
+    margin-inline: calc(var(--page-margin) * -1);
+    padding-block: 0.875rem;
+    padding-inline: var(--page-margin);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: var(--page-margin);
+    scroll-snap-type: inline mandatory;
+    scrollbar-width: none;
+  }
+
+  .look .look__products::-webkit-scrollbar {
+    display: none;
+  }
+
+  .look .look__product {
+    scroll-snap-align: start;
+  }
+
+  /* A card that fits the row needs no peek. */
+  .look .look__products:has(> .look__product:only-child) {
+    grid-auto-columns: 100%;
+  }
+}
+
+/* Touch screens: the look's cards keep only the Quick add (bag) button, so
+   the small card doesn't carry two round buttons that look alike; tapping
+   the card still opens the product. */
+@media (hover: none), (pointer: coarse) {
+  .look .product-card__quick-view {
+    display: none;
+  }
+}
+
+.look__media {
+  position: relative;
+}
+
+.look__placeholder {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.look__dot {
+  position: absolute;
+  inset-block-start: var(--y, 50%);
+  inset-inline-start: var(--x, 50%);
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  margin-block-start: -1rem;
+  margin-inline-start: -1rem;
+  border: 2px solid var(--color-foreground);
+  border-radius: 50%;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-size: 0.8125rem;
+  font-weight: var(--font-body-weight-bold);
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+  transition: scale 0.2s ease, background-color 0.2s ease;
+}
+
+.look__dot:hover {
+  scale: 1.2;
+}
+
+.look__content {
+  --stack-gap: 1.25rem;
+}
+
+.look__content > :is(h2, .rte) {
+  margin: 0;
+}
+
+.look__products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.look__product {
+  position: relative;
+  scroll-margin-block: 6rem;
+}
+
+.look__product .product-card__badges {
+  inset-inline-start: 2.625rem;
+}
+
+/* Top start corner, ahead of the card's badges; the quick view button
+   keeps the top end corner. */
+.look__number {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 50%;
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+/* A dot links here: outline the card so the jump is visible. */
+.look__product:target {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 0.5rem;
+  border-radius: var(--radius-media);
+}
+
+/* Hovering or focusing a card lights up its dot (up to 6 hotspots). */
+.look:has(.look__product:nth-child(1):is(:hover, :focus-within)) .look__dot:nth-of-type(1),
+.look:has(.look__product:nth-child(2):is(:hover, :focus-within)) .look__dot:nth-of-type(2),
+.look:has(.look__product:nth-child(3):is(:hover, :focus-within)) .look__dot:nth-of-type(3),
+.look:has(.look__product:nth-child(4):is(:hover, :focus-within)) .look__dot:nth-of-type(4),
+.look:has(.look__product:nth-child(5):is(:hover, :focus-within)) .look__dot:nth-of-type(5),
+.look:has(.look__product:nth-child(6):is(:hover, :focus-within)) .look__dot:nth-of-type(6) {
+  scale: 1.2;
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+/* Add the whole look (snippets/look-add-all.liquid). */
+.look-add-all__form {
+  --stack-gap: 1rem;
+  padding: 1.25rem;
+  border: var(--border-width, 1px) solid var(--color-border);
+  border-radius: var(--radius-media);
+}
+
+.look-add-all__pieces {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.look-add-all__piece {
+  display: grid;
+  /* One fixed-width choice column, so every piece's dropdown is the same size
+     whatever its longest option (a "Color" select was narrower than a "Size" one). */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 11rem);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.look-add-all__label {
+  overflow-wrap: anywhere;
+}
+
+.look-add-all__single {
+  justify-self: end;
+}
+
+.look-add-all__select {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+}
+
+.look-add-all__button {
+  inline-size: 100%;
+}
+
+.look-add-all__error {
+  margin: 0;
+  font-weight: var(--font-body-weight-bold);
+}

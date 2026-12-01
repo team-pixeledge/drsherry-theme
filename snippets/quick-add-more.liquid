@@ -1,0 +1,21 @@
+{% doc %}
+  "+N more" after the size buttons in a product card's quick add panel: opens
+  the quick add drawer with every option (product-card.js handles
+  [data-quick-add-open]); without JavaScript it's a link to the product.
+
+  @param {object} product - The product
+  @param {number} count - How many sizes aren't shown
+  @param {string} size_label - The size option's name, for screen readers
+
+  @example
+  {% render 'quick-add-more', product: product, count: 3, size_label: 'Size' %}
+{% enddoc %}
+<a
+  class="quick-add__size quick-add__more"
+  href="{{ product.url }}"
+  data-quick-add-open="{{ product.url }}"
+  aria-haspopup="dialog"
+>
+  {{- 'products.product.more_sizes' | t: count: count -}}
+  <span class="visually-hidden">: {{ 'products.product.more_sizes_label' | t: option: size_label, product: product.title | escape }}</span>
+</a>

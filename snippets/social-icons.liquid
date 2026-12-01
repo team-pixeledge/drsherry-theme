@@ -1,0 +1,44 @@
+{% doc %}
+  Links to the store's social media accounts from theme settings. Renders
+  nothing when no account is set. Theme settings > Social media > Icon
+  style: brand colors (each icon on its network's own color) or monochrome
+  (the text color). Brand colors live in base.css (.social-icons--brand).
+
+  @param {string} [style] - brand or mono to override the theme setting; theme (or empty) uses it
+
+  @example
+  {% render 'social-icons' %}
+{% enddoc %}
+
+{%- liquid
+  assign networks = 'instagram,facebook,tiktok,pinterest,youtube,linkedin,x,threads,snapchat,tumblr,vimeo' | split: ','
+  assign names = 'Instagram,Facebook,TikTok,Pinterest,YouTube,LinkedIn,X,Threads,Snapchat,Tumblr,Vimeo' | split: ','
+  assign has_any = false
+  assign icon_style = settings.social_icon_style | default: 'brand'
+  if style == 'brand' or style == 'mono'
+    assign icon_style = style
+  endif
+  for network in networks
+    assign key = 'social_' | append: network
+    if settings[key] != blank
+      assign has_any = true
+    endif
+  endfor
+-%}
+
+{%- if has_any -%}
+  <ul class="social-icons social-icons--{{ icon_style }} cluster" role="list" aria-label="{{ 'general.social.links' | t }}">
+    {%- for network in networks -%}
+      {%- assign key = 'social_' | append: network -%}
+      {%- if settings[key] != blank -%}
+        {%- assign icon = 'icon-social-' | append: network | append: '.svg' -%}
+        <li>
+          <a class="icon-button social-icons__link social-icons__link--{{ network }}" href="{{ settings[key] }}" target="_blank" rel="noopener">
+            {{- icon | inline_asset_content -}}
+            <span class="visually-hidden">{{ names[forloop.index0] }} {{ 'accessibility.opens_new_window' | t }}</span>
+          </a>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

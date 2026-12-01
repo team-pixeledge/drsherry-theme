@@ -1,0 +1,424 @@
+{% comment %}
+  Footer: blocks for a logo, menus, text, newsletter signup and social
+  links, grouped into columns: a block with "Stack under the previous block"
+  joins the column before it (drag blocks to reorder), and the first block of
+  a column sets its width (1 or 2 grid columns; auto = 1). On desktop the
+  grid has 3 or 4 columns ("Desktop columns"); the first column is the brand
+  column, a little wider than the rest, and columns past the count wrap to a
+  new row. A footer with fewer columns than the setting uses only as many as
+  it has, so no empty track is left on the right. Then a bottom row with
+  country and language pickers (unless the email signup shows them),
+  payment icons, Follow on Shop, policy links, copyright (merchant text,
+  [year] replaced by the current year) and the optional Shopify credit.
+{% endcomment %}
+
+{%- comment -%} Footer and newsletter form styles are in base.css (on screen at first paint on short pages). {%- endcomment -%}
+
+{%- liquid
+  assign localization_in_block = false
+  assign span_total = 0
+  for block in section.blocks
+    if block.type == 'newsletter' and block.settings.show_localization
+      assign localization_in_block = true
+    endif
+    assign stack = block.settings.stack_with_previous
+    if forloop.first
+      assign stack = false
+    endif
+    unless stack
+      if block.settings.column_width == '2'
+        assign span_total = span_total | plus: 2
+      else
+        assign span_total = span_total | plus: 1
+      endif
+    endunless
+  endfor
+  assign desktop_columns = section.settings.desktop_columns | default: '4' | plus: 0
+  if span_total < desktop_columns
+    assign desktop_columns = span_total
+  endif
+  if desktop_columns < 1
+    assign desktop_columns = 1
+  endif
+  assign menu_style = section.settings.menu_style | default: 'default'
+-%}
+
+<footer class="footer footer--menu-{{ menu_style }} full-width color-{{ section.settings.color_scheme }}">
+  {%- if section.blocks.size > 0 -%}
+    <div class="footer__blocks footer__blocks--cols-{{ desktop_columns }} page-width">
+      {%- assign column_open = false -%}
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign stack = block.settings.stack_with_previous
+          if forloop.first
+            assign stack = false
+          endif
+          unless stack
+            if column_open
+              echo '</div>'
+            endif
+            assign column_width = '1'
+            if block.settings.column_width == '2'
+              assign column_width = '2'
+            endif
+            echo '<div class="footer__column footer__column--span-' | append: column_width | append: '">'
+            assign column_open = true
+          endunless
+        -%}
+        <div class="footer__block footer__block--{{ block.type }}" {{ block.shopify_attributes }}>
+          {%- case block.type -%}
+            {%- when 'logo' -%}
+              {%- liquid
+                assign logo = block.settings.logo
+                assign logo_width = block.settings.logo_width
+                assign logo_height = logo_width | divided_by: logo.aspect_ratio | round
+                assign logo_sizes = logo_width | append: 'px'
+              -%}
+              <a href="{{ routes.root_url }}" class="footer__logo">
+                {%- if logo -%}
+                  {{
+                    logo
+                    | image_url: width: 600
+                    | image_tag:
+                      width: logo_width,
+                      height: logo_height,
+                      widths: '150, 300, 450, 600',
+                      sizes: logo_sizes,
+                      loading: 'lazy',
+                      alt: shop.name
+                  }}
+                {%- else -%}
+                  <span class="h3">{{ shop.name }}</span>
+                {%- endif -%}
+              </a>
+              {%- if block.settings.text != blank -%}
+                <div class="rte footer__logo-text">{{ block.settings.text }}</div>
+              {%- endif -%}
+            {%- when 'menu' -%}
+              {%- if block.settings.heading != blank -%}
+                <h2 class="footer__heading h6">{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+              <ul class="footer__menu" role="list">
+                {%- for link in block.settings.menu.links -%}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- when 'text' -%}
+              {%- if block.settings.heading != blank -%}
+                <h2 class="footer__heading h6">{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+              <div class="rte">{{ block.settings.text }}</div>
+            {%- when 'newsletter' -%}
+              {%- if block.settings.heading != blank -%}
+                {%- if block.settings.heading_style == 'label' -%}
+                  <h2 class="footer__heading footer__heading--label h6">{{ block.settings.heading | escape }}</h2>
+                {%- else -%}
+                  <h2 class="footer__heading h4">{{ block.settings.heading | escape }}</h2>
+                {%- endif -%}
+              {%- endif -%}
+              {%- liquid
+                assign button_class = ''
+                if block.settings.button_style == 'outline'
+                  assign button_class = 'button--outline'
+                endif
+              -%}
+              {% render 'newsletter-form', id: block.id, button_class: button_class %}
+              {%- if block.settings.show_localization -%}
+                {% render 'localization-form', id: 'Footer', class: 'footer__localization footer__localization--block cluster', panel: 'up' %}
+              {%- endif -%}
+            {%- when 'social' -%}
+              <div class="footer__social footer__social--{{ block.settings.alignment }} footer__social--{{ block.settings.vertical_position | default: 'top' }}">
+                {% render 'social-icons', style: block.settings.icon_style %}
+              </div>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+      {%- liquid
+        if column_open
+          echo '</div>'
+        endif
+      -%}
+    </div>
+  {%- endif -%}
+
+  <div class="footer__bottom page-width">
+    {%- unless localization_in_block -%}
+      {% render 'localization-form', id: 'Footer', class: 'footer__localization cluster', panel: 'up' %}
+    {%- endunless -%}
+
+    {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+      <ul class="footer__payment cluster" role="list" aria-label="{{ 'footer.payment_methods' | t }}">
+        {%- for type in shop.enabled_payment_types -%}
+          <li>{{ type | payment_type_svg_tag: class: 'footer__payment-icon' }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if section.settings.enable_follow_on_shop and shop.features.follow_on_shop? -%}
+      <div class="footer__follow">{{ shop | login_button: action: 'follow' }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.show_policies and shop.policies.size > 0 -%}
+      <ul class="footer__policies cluster text-small" role="list" aria-label="{{ 'footer.policies' | t }}">
+        {%- for policy in shop.policies -%}
+          {%- if policy != blank -%}
+            <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- liquid
+      assign year = 'now' | date: '%Y'
+      assign copyright = section.settings.copyright_text | strip
+    -%}
+    <p class="footer__copyright text-small">
+      {%- if copyright != blank -%}
+        {{ copyright | escape | replace: '[year]', year }}
+      {%- else -%}
+        &copy; {{ year }}, {{ shop.name | link_to: routes.root_url }}.
+      {%- endif -%}
+      {%- if section.settings.show_powered_by %} {{ powered_by_link }}{% endif -%}
+    </p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "class": "section-footer",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select",
+      "id": "desktop_columns",
+      "label": "t:sections.footer.settings.desktop_columns.label",
+      "info": "t:sections.footer.settings.desktop_columns.info",
+      "options": [
+        { "value": "3", "label": "t:sections.footer.settings.desktop_columns.options__3.label" },
+        { "value": "4", "label": "t:sections.footer.settings.desktop_columns.options__4.label" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "menu_style",
+      "label": "t:sections.footer.settings.menu_style.label",
+      "options": [
+        { "value": "default", "label": "t:sections.footer.settings.menu_style.options__default.label" },
+        { "value": "uppercase", "label": "t:sections.footer.settings.menu_style.options__uppercase.label" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_follow_on_shop",
+      "label": "t:sections.footer.settings.enable_follow_on_shop.label",
+      "info": "t:sections.footer.settings.enable_follow_on_shop.info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policies",
+      "label": "t:sections.footer.settings.show_policies.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "t:sections.footer.settings.show_payment_icons.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "t:sections.footer.settings.copyright_text.label",
+      "info": "t:sections.footer.settings.copyright_text.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_powered_by",
+      "label": "t:sections.footer.settings.show_powered_by.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "t:sections.footer.blocks.logo.name",
+      "limit": 1,
+      "settings": [
+        { "type": "image_picker", "id": "logo", "label": "t:sections.header.settings.logo.label", "info": "t:sections.footer.blocks.logo.settings.logo.info" },
+        { "type": "range", "id": "logo_width", "label": "t:sections.header.settings.logo_width.label", "min": 60, "max": 300, "step": 10, "unit": "px", "default": 120 },
+        { "type": "richtext", "id": "text", "label": "t:sections.footer.blocks.text.settings.text.label" },
+        { "type": "header", "content": "t:sections.footer.blocks.layout.header.content" },
+        { "type": "checkbox", "id": "stack_with_previous", "label": "t:sections.footer.blocks.layout.stack_with_previous.label", "info": "t:sections.footer.blocks.layout.stack_with_previous.info", "default": false },
+        {
+          "type": "select",
+          "id": "column_width",
+          "label": "t:sections.footer.blocks.layout.column_width.label",
+          "info": "t:sections.footer.blocks.layout.column_width.info",
+          "options": [
+            { "value": "auto", "label": "t:sections.footer.blocks.layout.column_width.options__auto.label" },
+            { "value": "1", "label": "t:sections.footer.blocks.layout.column_width.options__1.label" },
+            { "value": "2", "label": "t:sections.footer.blocks.layout.column_width.options__2.label" }
+          ],
+          "default": "auto"
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "t:sections.footer.blocks.menu.name",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "t:sections.footer.blocks.menu.settings.heading.label", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "t:sections.footer.blocks.menu.settings.menu.label", "default": "footer" },
+        { "type": "header", "content": "t:sections.footer.blocks.layout.header.content" },
+        { "type": "checkbox", "id": "stack_with_previous", "label": "t:sections.footer.blocks.layout.stack_with_previous.label", "info": "t:sections.footer.blocks.layout.stack_with_previous.info", "default": false },
+        {
+          "type": "select",
+          "id": "column_width",
+          "label": "t:sections.footer.blocks.layout.column_width.label",
+          "info": "t:sections.footer.blocks.layout.column_width.info",
+          "options": [
+            { "value": "auto", "label": "t:sections.footer.blocks.layout.column_width.options__auto.label" },
+            { "value": "1", "label": "t:sections.footer.blocks.layout.column_width.options__1.label" },
+            { "value": "2", "label": "t:sections.footer.blocks.layout.column_width.options__2.label" }
+          ],
+          "default": "auto"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.footer.blocks.text.name",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "t:sections.footer.blocks.text.settings.heading.label", "default": "About us" },
+        { "type": "richtext", "id": "text", "label": "t:sections.footer.blocks.text.settings.text.label", "default": "<p>Share a few words about your brand, your story and what you stand for.</p>" },
+        { "type": "header", "content": "t:sections.footer.blocks.layout.header.content" },
+        { "type": "checkbox", "id": "stack_with_previous", "label": "t:sections.footer.blocks.layout.stack_with_previous.label", "info": "t:sections.footer.blocks.layout.stack_with_previous.info", "default": false },
+        {
+          "type": "select",
+          "id": "column_width",
+          "label": "t:sections.footer.blocks.layout.column_width.label",
+          "info": "t:sections.footer.blocks.layout.column_width.info",
+          "options": [
+            { "value": "auto", "label": "t:sections.footer.blocks.layout.column_width.options__auto.label" },
+            { "value": "1", "label": "t:sections.footer.blocks.layout.column_width.options__1.label" },
+            { "value": "2", "label": "t:sections.footer.blocks.layout.column_width.options__2.label" }
+          ],
+          "default": "auto"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "t:sections.footer.blocks.newsletter.name",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "t:sections.footer.blocks.newsletter.settings.heading.label", "default": "Join our newsletter" },
+        {
+          "type": "select",
+          "id": "heading_style",
+          "label": "t:sections.footer.blocks.newsletter.settings.heading_style.label",
+          "options": [
+            { "value": "heading", "label": "t:sections.footer.blocks.newsletter.settings.heading_style.options__heading.label" },
+            { "value": "label", "label": "t:sections.footer.blocks.newsletter.settings.heading_style.options__label.label" }
+          ],
+          "default": "heading"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "t:sections.footer.blocks.newsletter.settings.button_style.label",
+          "options": [
+            { "value": "solid", "label": "t:sections.footer.blocks.newsletter.settings.button_style.options__solid.label" },
+            { "value": "outline", "label": "t:sections.footer.blocks.newsletter.settings.button_style.options__outline.label" }
+          ],
+          "default": "solid"
+        },
+        { "type": "checkbox", "id": "show_localization", "label": "t:sections.footer.blocks.newsletter.settings.show_localization.label", "info": "t:sections.footer.blocks.newsletter.settings.show_localization.info", "default": false },
+        { "type": "paragraph", "content": "t:sections.footer.blocks.newsletter.settings.paragraph.content" },
+        { "type": "header", "content": "t:sections.footer.blocks.layout.header.content" },
+        { "type": "checkbox", "id": "stack_with_previous", "label": "t:sections.footer.blocks.layout.stack_with_previous.label", "info": "t:sections.footer.blocks.layout.stack_with_previous.info", "default": false },
+        {
+          "type": "select",
+          "id": "column_width",
+          "label": "t:sections.footer.blocks.layout.column_width.label",
+          "info": "t:sections.footer.blocks.layout.column_width.info",
+          "options": [
+            { "value": "auto", "label": "t:sections.footer.blocks.layout.column_width.options__auto.label" },
+            { "value": "1", "label": "t:sections.footer.blocks.layout.column_width.options__1.label" },
+            { "value": "2", "label": "t:sections.footer.blocks.layout.column_width.options__2.label" }
+          ],
+          "default": "auto"
+        }
+      ]
+    },
+    {
+      "type": "social",
+      "name": "t:sections.footer.blocks.social.name",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "t:sections.footer.blocks.social.settings.paragraph.content" },
+        {
+          "type": "select",
+          "id": "icon_style",
+          "label": "t:sections.footer.blocks.social.settings.icon_style.label",
+          "options": [
+            { "value": "theme", "label": "t:sections.footer.blocks.social.settings.icon_style.options__theme.label" },
+            { "value": "mono", "label": "t:sections.footer.blocks.social.settings.icon_style.options__mono.label" },
+            { "value": "brand", "label": "t:sections.footer.blocks.social.settings.icon_style.options__brand.label" }
+          ],
+          "default": "theme"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "t:sections.footer.blocks.social.settings.alignment.label",
+          "options": [
+            { "value": "start", "label": "t:sections.footer.blocks.social.settings.alignment.options__start.label" },
+            { "value": "center", "label": "t:sections.footer.blocks.social.settings.alignment.options__center.label" },
+            { "value": "end", "label": "t:sections.footer.blocks.social.settings.alignment.options__end.label" }
+          ],
+          "default": "start"
+        },
+        {
+          "type": "select",
+          "id": "vertical_position",
+          "label": "t:sections.footer.blocks.social.settings.vertical_position.label",
+          "options": [
+            { "value": "top", "label": "t:sections.footer.blocks.social.settings.vertical_position.options__top.label" },
+            { "value": "middle", "label": "t:sections.footer.blocks.social.settings.vertical_position.options__middle.label" },
+            { "value": "bottom", "label": "t:sections.footer.blocks.social.settings.vertical_position.options__bottom.label" }
+          ],
+          "default": "top"
+        },
+        { "type": "header", "content": "t:sections.footer.blocks.layout.header.content" },
+        { "type": "checkbox", "id": "stack_with_previous", "label": "t:sections.footer.blocks.layout.stack_with_previous.label", "info": "t:sections.footer.blocks.layout.stack_with_previous.info", "default": false },
+        {
+          "type": "select",
+          "id": "column_width",
+          "label": "t:sections.footer.blocks.layout.column_width.label",
+          "info": "t:sections.footer.blocks.layout.column_width.info",
+          "options": [
+            { "value": "auto", "label": "t:sections.footer.blocks.layout.column_width.options__auto.label" },
+            { "value": "1", "label": "t:sections.footer.blocks.layout.column_width.options__1.label" },
+            { "value": "2", "label": "t:sections.footer.blocks.layout.column_width.options__2.label" }
+          ],
+          "default": "auto"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

@@ -1,0 +1,110 @@
+{% layout none %}
+{% comment %}
+  Gift card page: shop logo, balance, code with a copy button, QR code
+  (scanned at the shop's point of sale), Apple Wallet, shop link and print.
+{% endcomment %}
+
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" dir="{% render 'text-direction' %}">
+  <head>
+    {% render 'meta-tags' %}
+    <meta name="robots" content="noindex">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- endif -%}
+
+    {% render 'css-variables' %}
+    {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'template-gift-card.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="color-scheme-1 gift-card-page">
+    <main id="MainContent" class="gift-card">
+      <header class="gift-card__header">
+        {%- if shop.brand.logo -%}
+          {{
+            shop.brand.logo
+            | image_url: width: 400
+            | image_tag: widths: '200, 300, 400', sizes: '160px', alt: shop.name, class: 'gift-card__logo'
+          }}
+        {%- else -%}
+          <p class="h3 gift-card__shop-name">{{ shop.name | escape }}</p>
+        {%- endif -%}
+      </header>
+
+      <section class="gift-card__card stack" aria-labelledby="GiftCardTitle">
+        <h1 class="h5 text-muted" id="GiftCardTitle">{{ 'gift_card.title' | t: shop: shop.name }}</h1>
+
+        <p class="h0 gift-card__balance">{{ gift_card.balance | money }}</p>
+        {%- if gift_card.balance != gift_card.initial_value -%}
+          <p class="text-small text-muted">{%- assign initial_value = gift_card.initial_value | money -%}{{ 'gift_card.initial_value' | t: value: initial_value }}</p>
+        {%- endif -%}
+
+        {%- if gift_card.enabled == false or gift_card.expired -%}
+          <p class="gift-card__status">{{ 'gift_card.expired' | t }}</p>
+        {%- elsif gift_card.expires_on -%}
+          {%- assign expires_on = gift_card.expires_on | date: format: 'date' -%}
+          <p class="text-small text-muted">{{ 'gift_card.expires_on' | t: expires_on: expires_on }}</p>
+        {%- endif -%}
+
+        <div class="gift-card__code-row">
+          <label class="text-small" for="GiftCardCode">{{ 'gift_card.code_label' | t }}</label>
+          <div class="gift-card__code">
+            <input class="input" id="GiftCardCode" type="text" value="{{ gift_card.code | format_code }}" readonly>
+            <button type="button" class="button button--secondary" data-copy-code="{{ gift_card.code | format_code }}">
+              {{- 'gift_card.copy_code' | t -}}
+            </button>
+          </div>
+          <p class="visually-hidden" role="status" data-copy-status></p>
+        </div>
+
+        <div class="gift-card__qr" data-qr="{{ gift_card.qr_identifier }}" role="img" aria-label="{{ 'gift_card.qr_image_alt' | t }}"></div>
+        <p class="text-small text-muted">{{ 'gift_card.use_at_checkout' | t }}</p>
+
+        <div class="gift-card__actions cluster">
+          <a class="button" href="{{ shop.url }}">{{ 'gift_card.shop_link' | t }}</a>
+          <button type="button" class="button button--secondary" data-print>{{ 'gift_card.print' | t }}</button>
+        </div>
+
+        {%- if gift_card.pass_url -%}
+          <a class="gift-card__wallet" href="{{ gift_card.pass_url }}">
+            <img
+              src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}"
+              alt="{{ 'gift_card.add_to_apple_wallet' | t }}"
+              width="120"
+              height="40"
+              loading="lazy"
+            >
+          </a>
+        {%- endif -%}
+      </section>
+    </main>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const qr = document.querySelector('[data-qr]');
+        if (qr && window.QRCode) {
+          new QRCode(qr, { text: qr.dataset.qr, width: 160, height: 160, correctLevel: QRCode.CorrectLevel.M });
+          qr.querySelectorAll('img, canvas').forEach((el) => el.setAttribute('aria-hidden', 'true'));
+        }
+      });
+
+      document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+
+      const copyButton = document.querySelector('[data-copy-code]');
+      if (copyButton && navigator.clipboard) {
+        copyButton.addEventListener('click', () => {
+          navigator.clipboard.writeText(copyButton.dataset.copyCode).then(() => {
+            document.querySelector('[data-copy-status]').textContent = {{ 'gift_card.copied' | t | json }};
+          });
+        });
+      } else if (copyButton) {
+        copyButton.hidden = true;
+      }
+    </script>
+  </body>
+</html>

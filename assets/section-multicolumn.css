@@ -1,0 +1,64 @@
+/* Multicolumn section. */
+.multicolumn {
+  --stack-gap: 2rem;
+}
+
+.multicolumn__heading {
+  margin: 0;
+}
+
+.multicolumn--center .multicolumn__heading {
+  text-align: center;
+}
+
+.multicolumn__list {
+  display: grid;
+  grid-template-columns: repeat(var(--columns-mobile, 1), minmax(0, 1fr));
+  gap: 2.5rem var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 750px) {
+  .multicolumn__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 990px) {
+  .multicolumn__list {
+    grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  }
+}
+
+.multicolumn__item {
+  --stack-gap: 0.75rem;
+}
+
+.multicolumn__item > :is(h3, .rte) {
+  margin: 0;
+}
+
+.multicolumn__media {
+  margin-block-end: 0.5rem;
+}
+
+.multicolumn__placeholder {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: rgb(var(--color-foreground-rgb) / 0.3);
+}
+
+.multicolumn--center .multicolumn__item {
+  align-items: center;
+  text-align: center;
+}
+
+.multicolumn__link {
+  align-self: flex-start;
+}
+
+.multicolumn--center .multicolumn__link {
+  align-self: center;
+}

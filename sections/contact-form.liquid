@@ -1,0 +1,594 @@
+{% comment %}
+  Contact form for the contact page template. Uses Shopify's native contact
+  form, so messages go to the store's email with no app. Name, email,
+  optional phone, optional order number and message are built in; blocks
+  add more fields (text, long text, dropdown, checkbox), sent under their
+  label.
+
+  Layout "Support hub" centres a narrow column and, when question blocks
+  exist, splits it into Contact and FAQ tabs (ARIA tabs from
+  collection-tabs.js). Without JavaScript the tabs are hidden and both
+  panels show one after the other. After the form is sent (its status
+  message carries data-tabs-keep) the Contact tab stays selected; otherwise
+  the URL hash #faq opens the FAQ tab. Questions are only shown in the
+  support hub layout, with FAQPage structured data.
+{% endcomment %}
+
+{%- liquid
+  assign form_id = 'ContactForm-' | append: section.id
+  assign hub = false
+  if section.settings.layout == 'support_hub'
+    assign hub = true
+  endif
+  assign question_count = 0
+  if hub
+    for block in section.blocks
+      if block.type == 'question' and block.settings.question != blank
+        assign question_count = question_count | plus: 1
+      endif
+    endfor
+  endif
+  assign tabs = false
+  if question_count > 0
+    assign tabs = true
+  endif
+  assign placeholders = section.settings.show_placeholders
+-%}
+
+{% render 'section-stylesheet', file: 'section-contact-form.css', index: section.index, location: section.location %}
+{%- if tabs -%}
+  {% render 'section-stylesheet', file: 'section-faq.css', index: section.index, location: section.location %}
+  <script src="{{ 'collection-tabs.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+<div class="section contact-form contact-form--{{ section.settings.layout }} color-{{ section.settings.color_scheme }} full-width" style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width contact-form__inner stack">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="contact-form__intro stack">
+        {%- if section.settings.heading != blank -%}
+          {%- comment -%} First section of the template (no page title above it): its heading is the page's h1. {%- endcomment -%}
+          {%- liquid
+            assign heading_tag = 'h2'
+            if section.index == 1
+              assign heading_tag = 'h1'
+            endif
+          -%}
+          <{{ heading_tag }} class="{{ section.settings.heading_size }}" id="{{ form_id }}-heading">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="rte text-muted">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <aria-tabs class="contact-form__body stack">
+      {%- if tabs -%}
+        <div
+          class="contact-form__tablist"
+          role="tablist"
+          {% if section.settings.heading != blank %}
+            aria-labelledby="{{ form_id }}-heading"
+          {% else %}
+            aria-label="{{ 'contact.form.tabs_label' | t }}"
+          {% endif %}
+        >
+          <button
+            type="button"
+            class="contact-form__tab"
+            role="tab"
+            id="{{ form_id }}-tab-contact"
+            aria-controls="{{ form_id }}-panel-contact"
+            aria-selected="true"
+            tabindex="0"
+          >
+            {{- 'contact.form.tab_contact' | t -}}
+          </button>
+          <button
+            type="button"
+            class="contact-form__tab"
+            role="tab"
+            id="{{ form_id }}-tab-faq"
+            aria-controls="{{ form_id }}-panel-faq"
+            aria-selected="false"
+            tabindex="-1"
+            data-hash="faq"
+          >
+            {{- 'contact.form.tab_faq' | t -}}
+          </button>
+        </div>
+      {%- endif -%}
+
+      <div
+        class="contact-form__panel"
+        {% if tabs %}
+          role="tabpanel" id="{{ form_id }}-panel-contact" aria-labelledby="{{ form_id }}-tab-contact"
+        {% endif %}
+      >
+        {%- form 'contact', id: form_id, class: 'stack contact-form__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="contact-form__status" id="{{ form_id }}-status" role="status" tabindex="-1" data-tabs-keep>
+              {{ 'contact.form.success' | t }}
+            </p>
+          {%- elsif form.errors -%}
+            <div class="contact-form__status" id="{{ form_id }}-status" role="alert" tabindex="-1" data-tabs-keep>
+              <p>{{ 'contact.form.error_heading' | t }}</p>
+              <ul>
+                {%- for field in form.errors -%}
+                  <li>
+                    {%- if field == 'form' -%}
+                      {{ form.errors.messages[field] }}
+                    {%- else -%}
+                      <a href="#{{ form_id }}-{{ field }}">
+                        {{- form.errors.translated_fields[field] | capitalize }}
+                        {{ form.errors.messages[field] -}}
+                      </a>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          <div class="field">
+            <label for="{{ form_id }}-name">
+              {{ 'contact.form.name' | t }}
+              {%- if section.settings.name_required -%}
+                <span class="contact-form__required" aria-hidden="true"> *</span>
+                <span class="visually-hidden">{{ 'contact.form.required' | t }}</span>
+              {%- endif -%}
+            </label>
+            <input
+              class="input"
+              id="{{ form_id }}-name"
+              type="text"
+              name="contact[name]"
+              autocomplete="name"
+              value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+              {% if placeholders %}
+                placeholder="{{ 'contact.form.placeholder_name' | t }}"
+              {% endif %}
+              {% if section.settings.name_required %}
+                required
+              {% endif %}
+            >
+          </div>
+
+          <div class="field">
+            <label for="{{ form_id }}-email">
+              {{ 'contact.form.email' | t }}
+              <span class="contact-form__required" aria-hidden="true"> *</span>
+              <span class="visually-hidden">{{ 'contact.form.required' | t }}</span>
+            </label>
+            <input
+              class="input"
+              id="{{ form_id }}-email"
+              type="email"
+              name="contact[email]"
+              autocomplete="email"
+              spellcheck="false"
+              autocapitalize="off"
+              required
+              value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+              {% if placeholders %}
+                placeholder="{{ 'contact.form.placeholder_email' | t }}"
+              {% endif %}
+              {% if form.errors contains 'email' %}
+                aria-invalid="true"
+                aria-describedby="{{ form_id }}-email-error"
+              {% endif %}
+            >
+            {%- if form.errors contains 'email' -%}
+              <p class="text-small" id="{{ form_id }}-email-error">
+                {{ form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email }}
+              </p>
+            {%- endif -%}
+          </div>
+
+          {%- if section.settings.show_phone -%}
+            <div class="field">
+              <label for="{{ form_id }}-phone">{{ 'contact.form.phone' | t }}</label>
+              <input
+                class="input"
+                id="{{ form_id }}-phone"
+                type="tel"
+                name="contact[phone]"
+                autocomplete="tel"
+                value="{{ form.phone }}"
+                {% if placeholders %}
+                  placeholder="{{ 'contact.form.placeholder_phone' | t }}"
+                {% endif %}
+              >
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.show_order_number -%}
+            <div class="field">
+              <label for="{{ form_id }}-order">{{ 'contact.form.order_number' | t }}</label>
+              <input
+                class="input"
+                id="{{ form_id }}-order"
+                type="text"
+                name="contact[Order number]"
+                autocomplete="off"
+                spellcheck="false"
+                {% if placeholders %}
+                  placeholder="{{ 'contact.form.placeholder_order_number' | t }}"
+                {% endif %}
+              >
+            </div>
+          {%- endif -%}
+
+          {%- for block in section.blocks -%}
+            {%- liquid
+              if block.type == 'question'
+                continue
+              endif
+              assign field_id = form_id | append: '-' | append: block.id
+              assign field_label = block.settings.label | default: block.type | escape
+              assign field_name = 'contact[' | append: field_label | append: ']'
+            -%}
+            {%- case block.type -%}
+              {%- when 'text', 'textarea' -%}
+                <div class="field" {{ block.shopify_attributes }}>
+                  <label for="{{ field_id }}">
+                    {{ field_label }}
+                    {%- if block.settings.required -%}
+                      <span class="contact-form__required" aria-hidden="true"> *</span>
+                      <span class="visually-hidden">{{ 'contact.form.required' | t }}</span>
+                    {%- endif -%}
+                  </label>
+                  {%- if block.type == 'textarea' -%}
+                    <textarea class="textarea" id="{{ field_id }}" name="{{ field_name }}" rows="4"{% if block.settings.required %} required{% endif %}></textarea>
+                  {%- else -%}
+                    <input class="input" id="{{ field_id }}" type="text" name="{{ field_name }}"{% if block.settings.required %} required{% endif %}>
+                  {%- endif -%}
+                </div>
+              {%- when 'dropdown' -%}
+                {%- assign choices = block.settings.choices | split: ',' -%}
+                <div class="field" {{ block.shopify_attributes }}>
+                  <label for="{{ field_id }}">
+                    {{ field_label }}
+                    {%- if block.settings.required -%}
+                      <span class="contact-form__required" aria-hidden="true"> *</span>
+                      <span class="visually-hidden">{{ 'contact.form.required' | t }}</span>
+                    {%- endif -%}
+                  </label>
+                  <select class="select" id="{{ field_id }}" name="{{ field_name }}"{% if block.settings.required %} required{% endif %}>
+                    <option value="">{{ 'contact.form.choose' | t }}</option>
+                    {%- for choice in choices -%}
+                      {%- assign choice = choice | strip -%}
+                      {%- if choice != blank -%}
+                        <option value="{{ choice | escape }}">{{ choice | escape }}</option>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </select>
+                </div>
+              {%- when 'checkbox' -%}
+                <div class="contact-form__check" {{ block.shopify_attributes }}>
+                  <input type="checkbox" id="{{ field_id }}" name="{{ field_name }}" value="{{ 'contact.form.yes' | t }}"{% if block.settings.required %} required{% endif %}>
+                  <label for="{{ field_id }}">{{ field_label }}</label>
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+
+          <div class="field">
+            <label for="{{ form_id }}-body">{{ 'contact.form.comment' | t }}</label>
+            <textarea
+              class="textarea"
+              id="{{ form_id }}-body"
+              name="contact[body]"
+              rows="{% if hub %}8{% else %}6{% endif %}"
+              {% if placeholders %}
+                placeholder="{{ 'contact.form.placeholder_message' | t }}"
+              {% endif %}
+            >
+              {{- form.body -}}
+            </textarea>
+          </div>
+
+          <div>
+            <button type="submit" class="button{% if hub %} button--full{% endif %}">{{ 'contact.form.send' | t }}</button>
+          </div>
+          {%- if form.posted_successfully? or form.errors -%}
+            <script>document.getElementById('{{ form_id }}-status')?.focus();</script>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+
+      {%- if tabs -%}
+        <div
+          class="contact-form__panel"
+          role="tabpanel"
+          id="{{ form_id }}-panel-faq"
+          aria-labelledby="{{ form_id }}-tab-faq"
+          hidden
+        >
+          <h3 class="contact-form__panel-heading h3">{{ 'contact.form.tab_faq' | t }}</h3>
+          <div class="faq__list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'question' and block.settings.question != blank -%}
+                <details
+                  class="faq__item"
+                  {% if section.settings.single_open %}
+                    name="faq-{{ section.id }}"
+                  {% endif %}
+                  {% if block.settings.open %}
+                    open
+                  {% endif %}
+                  {{ block.shopify_attributes }}
+                >
+                  <summary class="faq__question">
+                    {{ block.settings.question | escape }}
+                    {{- 'icon-plus.svg' | inline_asset_content -}}
+                  </summary>
+                  <div class="faq__answer rte">{{ block.settings.answer }}</div>
+                </details>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </aria-tabs>
+  </div>
+</div>
+
+{%- if tabs -%}
+  {%- assign question_index = 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'question' and block.settings.question != blank -%}
+            {%- assign question_index = question_index | plus: 1 -%}
+            {
+              "@type": "Question",
+              "name": {{ block.settings.question | json }},
+              "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | json }} }
+            }{% if question_index < question_count %},{% endif %}
+          {%- endif -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.contact_form.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.contact_form.settings.layout.label",
+      "info": "t:sections.contact_form.settings.layout.info",
+      "options": [
+        {
+          "value": "standard",
+          "label": "t:sections.contact_form.settings.layout.options__standard.label"
+        },
+        {
+          "value": "support_hub",
+          "label": "t:sections.contact_form.settings.layout.options__support_hub.label"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.contact_form.settings.heading.label",
+      "default": "Contact us"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.contact_form.settings.text.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "name_required",
+      "label": "t:sections.contact_form.settings.name_required.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "t:sections.contact_form.settings.show_phone.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_order_number",
+      "label": "t:sections.contact_form.settings.show_order_number.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_placeholders",
+      "label": "t:sections.contact_form.settings.show_placeholders.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "single_open",
+      "label": "t:sections.faq.settings.single_open.label",
+      "info": "t:sections.faq.settings.single_open.info",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.all.heading_size.label",
+      "options": [
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_size.options__small.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__medium.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__large.label"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header__spacing.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.all.padding_top.label",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.all.padding_bottom.label",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.contact_form.presets.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "name": "t:sections.contact_form.blocks.text.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.contact_form.blocks.field.settings.label.label",
+          "default": "Order number"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:sections.contact_form.blocks.field.settings.required.label",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "textarea",
+      "name": "t:sections.contact_form.blocks.textarea.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.contact_form.blocks.field.settings.label.label",
+          "default": "Details"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:sections.contact_form.blocks.field.settings.required.label",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "t:sections.contact_form.blocks.dropdown.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.contact_form.blocks.field.settings.label.label",
+          "default": "Topic"
+        },
+        {
+          "type": "text",
+          "id": "choices",
+          "label": "t:sections.contact_form.blocks.dropdown.settings.choices.label",
+          "info": "t:sections.contact_form.blocks.dropdown.settings.choices.info",
+          "default": "Order, Returns, Product question, Other"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:sections.contact_form.blocks.field.settings.required.label",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "name": "t:sections.contact_form.blocks.checkbox.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.contact_form.blocks.field.settings.label.label",
+          "default": "Contact me by phone"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "t:sections.contact_form.blocks.field.settings.required.label",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "t:sections.faq.blocks.question.name",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.contact_form.blocks.question.settings.paragraph.content"
+        },
+        {
+          "type": "text",
+          "id": "question",
+          "label": "t:sections.faq.blocks.question.settings.question.label",
+          "default": "Add a question shoppers often ask"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "t:sections.faq.blocks.question.settings.answer.label",
+          "default": "<p>Answer it here, in a few sentences.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "t:sections.faq.blocks.question.settings.open.label",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 30
+}
+{% endschema %}

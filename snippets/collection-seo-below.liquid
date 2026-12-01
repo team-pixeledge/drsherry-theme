@@ -1,0 +1,37 @@
+{% doc %}
+  Below-grid SEO text for a collection. With `collapse`, the first paragraph
+  stays visible and the rest sits in a native <details> ("Read more"): no
+  JavaScript, keyboard and screen-reader friendly, and the hidden text is
+  still in the HTML for search engines.
+
+  @param {string} content - Rich text HTML (section setting or a connected metafield)
+  @param {boolean} collapse - Fold everything after the first paragraph
+
+  @example
+  {% render 'collection-seo-below', content: section.settings.seo_below, collapse: true %}
+{% enddoc %}
+
+{%- liquid
+  assign lead = content
+  assign rest = ''
+  if collapse
+    assign parts = content | split: '</p>'
+    if parts.size > 1
+      assign lead = parts.first | append: '</p>'
+      assign rest = content | remove_first: lead | strip
+    endif
+  endif
+-%}
+
+<div class="collection__seo collection__seo--below">
+  <div class="rte">{{ lead }}</div>
+  {%- if rest != blank -%}
+    <details class="collection__seo-more">
+      <summary class="collection__seo-toggle">
+        <span class="collection__seo-toggle-more">{{ 'collections.seo.read_more' | t }}</span>
+        <span class="collection__seo-toggle-less">{{ 'collections.seo.read_less' | t }}</span>
+      </summary>
+      <div class="rte">{{ rest }}</div>
+    </details>
+  {%- endif -%}
+</div>

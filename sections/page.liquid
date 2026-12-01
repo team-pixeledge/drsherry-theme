@@ -1,0 +1,50 @@
+{% comment %}
+  Page template: title and the page's content in a reading column. "Show
+  title" off: a banner above names the page (a first-section hero heading
+  is the page's h1); with nothing above, the h1 stays for screen readers
+  only, so the page always has one main heading.
+{% endcomment %}
+
+<div class="section color-{{ section.settings.color_scheme }} full-width">
+  <div class="page-width stack" style="--stack-gap: 2rem; max-inline-size: {{ section.settings.content_width }}rem;">
+    {%- if section.settings.show_title -%}
+      <h1 class="h1" style="text-align: {{ section.settings.heading_alignment }};">{{ page.title | escape }}</h1>
+    {%- elsif section.index == 1 -%}
+      <h1 class="visually-hidden">{{ page.title | escape }}</h1>
+    {%- endif -%}
+    {%- if page.content != blank -%}
+      <div class="rte">{{ page.content }}</div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.page",
+  "class": "section-page",
+  "settings": [
+    { "type": "checkbox", "id": "show_title", "label": "t:sections.page.settings.show_title.label", "info": "t:sections.page.settings.show_title.info", "default": true },
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "t:sections.page.settings.content_width.label",
+      "options": [
+        { "value": "44", "label": "t:sections.page.settings.content_width.options__narrow.label" },
+        { "value": "64", "label": "t:sections.page.settings.content_width.options__wide.label" }
+      ],
+      "default": "44"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "t:sections.all.heading_alignment.label",
+      "options": [
+        { "value": "start", "label": "t:sections.all.alignment.options__start.label" },
+        { "value": "center", "label": "t:sections.all.alignment.options__center.label" }
+      ],
+      "default": "start"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

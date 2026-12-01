@@ -1,0 +1,56 @@
+{% doc %}
+  Gift wrapping checkbox for the cart drawer and cart page. Adds or removes
+  the product chosen in Theme settings > Cart (one unit) through
+  assets/cart.js. Needs JavaScript, so it's hidden without it. Renders
+  nothing when no gift wrap product is set, it's unavailable, or the cart
+  holds only the gift wrap itself. In that last case it outputs a hidden
+  marker with the wrap lines' keys, and cart.js removes them: gift wrap is
+  never bought on its own (all other items removed).
+
+  Only a line added by this checkbox counts as gift wrap (it carries the
+  hidden _gift_wrap property). The same product bought from its own page is
+  an ordinary line and is never removed, so a store that picks a product it
+  also sells doesn't lose that sale.
+
+  @param {string} id - Unique id for the checkbox
+
+  @example
+  {% render 'cart-gift-wrap', id: 'CartDrawer' %}
+{% enddoc %}
+
+{%- liquid
+  assign wrap = settings.gift_wrap_product
+  assign wrap_variant = wrap.selected_or_first_available_variant
+  assign wrap_line = 0
+  assign wrap_keys = ''
+  assign other_items = 0
+  for item in cart.items
+    if item.product_id == wrap.id and item.properties['_gift_wrap'] != blank
+      assign wrap_line = forloop.index
+      assign wrap_keys = wrap_keys | append: item.key | append: ','
+    else
+      assign other_items = other_items | plus: item.quantity
+    endif
+  endfor
+-%}
+
+{%- if wrap != blank and wrap_variant.available and other_items > 0 -%}
+  <div class="cart-gift-wrap" data-gift-wrap data-variant-id="{{ wrap_variant.id }}" data-wrap-line="{{ wrap_line }}">
+    <input
+      type="checkbox"
+      class="cart-gift-wrap__input"
+      id="{{ id }}-GiftWrap"
+      data-gift-wrap-toggle
+      {% if wrap_line > 0 %}
+        checked
+      {% endif %}
+    >
+    <label for="{{ id }}-GiftWrap" class="text-small">
+      {%- assign wrap_price = wrap_variant.price | money -%}
+      {{ 'cart.gift_wrap' | t: price: wrap_price }}
+    </label>
+  </div>
+{%- endif -%}
+{%- if wrap != blank and wrap_line > 0 and other_items == 0 -%}
+  <div hidden data-gift-wrap-orphan data-keys="{{ wrap_keys | remove_last: ',' | escape }}"></div>
+{%- endif -%}

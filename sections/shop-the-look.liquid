@@ -1,0 +1,186 @@
+{% comment %}
+  Shop the look (image hotspots): an outfit photo with numbered dots placed
+  on each piece, and the matching numbered product cards beside it. A dot
+  jumps to its card (and highlights it); hovering a card lights up its
+  dot (matched by position in section-shop-the-look.css). The cards are
+  the theme's product cards, so quick add works. No JavaScript: links,
+  :target and :has().
+{% endcomment %}
+
+{% render 'section-stylesheet', file: 'component-product-card.css', index: section.index, location: section.location %}
+{% render 'product-card-assets', quick_add: section.settings.card_quick_add, quick_view: section.settings.card_quick_view %}
+{% render 'section-stylesheet', file: 'section-shop-the-look.css', index: section.index, location: section.location %}
+{% render 'product-card-script' %}
+
+{%- liquid
+  assign image = section.settings.image
+  if section.index == 1
+    assign loading = 'eager'
+  else
+    assign loading = 'lazy'
+  endif
+-%}
+
+{%- comment -%}
+  image_tag leaves out alt when it's given nil, so an image without alt text
+  needs a fallback (the section heading), or '' at the very least.
+{%- endcomment -%}
+{%- assign image_alt = image.alt | default: section.settings.heading | default: '' -%}
+<div
+  class="section color-{{ section.settings.color_scheme }} full-width"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div
+    class="page-width look look--image-{{ section.settings.image_position }}"
+    style="--look-image-width: {{ section.settings.image_width | default: 55 }}%; --look-columns: {{ section.settings.products_per_row | default: 3 }};"
+  >
+    <div class="look__media media" style="aspect-ratio: {{ image.aspect_ratio | default: 0.8 }}">
+      {%- if image -%}
+        {{
+          image
+          | image_url: width: 1600
+          | image_tag: widths: '540, 720, 990, 1200, 1600', sizes: '(min-width: 1200px) 55vw, 100vw', loading: loading, alt: image_alt
+        }}
+      {%- else -%}
+        {% render 'placeholder-svg', name: 'lifestyle-1', class: 'look__placeholder' %}
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- assign dot_product = block.settings.product.title | default: forloop.index -%}
+        <a
+          class="look__dot"
+          href="#Look-{{ section.id }}-{{ block.id }}"
+          style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%;"
+          aria-label="{{ 'sections.shop_the_look.dot' | t: number: forloop.index, product: dot_product | escape }}"
+          data-look-dot="{{ block.id }}"
+          {{ block.shopify_attributes }}
+        >
+          {{- forloop.index -}}
+        </a>
+      {%- endfor -%}
+    </div>
+
+    <div class="look__content stack">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="rte text-muted">{{ section.settings.text }}</div>
+      {%- endif -%}
+      <ol class="look__products" role="list">
+        {%- for block in section.blocks -%}
+          <li class="look__product" id="Look-{{ section.id }}-{{ block.id }}" data-look-item="{{ block.id }}">
+            <span class="look__number" aria-hidden="true">{{ forloop.index }}</span>
+            {%- if block.settings.product != blank -%}
+              {% render 'product-card', product: block.settings.product, sizes: '(min-width: 1200px) 15vw, (min-width: 750px) 30vw, 46vw', image_ratio: section.settings.card_image_ratio, quick_add: section.settings.card_quick_add, quick_view: section.settings.card_quick_view, hover_image: section.settings.card_hover_image %}
+            {%- else -%}
+              {% render 'product-card', image_ratio: section.settings.card_image_ratio, quick_add: section.settings.card_quick_add, quick_view: section.settings.card_quick_view, hover_image: section.settings.card_hover_image %}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+      {%- if section.settings.show_add_all -%}
+        {% render 'look-add-all', blocks: section.blocks, id: section.id %}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.shop_the_look.name",
+  "class": "section-shop-the-look",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:sections.shop_the_look.settings.image.label" },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:sections.shop_the_look.settings.image_position.label",
+      "options": [
+        { "value": "start", "label": "t:sections.shop_the_look.settings.image_position.options__start.label" },
+        { "value": "end", "label": "t:sections.shop_the_look.settings.image_position.options__end.label" }
+      ],
+      "default": "start"
+    },
+    { "type": "range", "id": "image_width", "label": "t:sections.shop_the_look.settings.image_width.label", "info": "t:sections.shop_the_look.settings.image_width.info", "min": 40, "max": 65, "step": 5, "unit": "%", "default": 55 },
+    { "type": "range", "id": "products_per_row", "label": "t:sections.shop_the_look.settings.products_per_row.label", "info": "t:sections.shop_the_look.settings.products_per_row.info", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "Shop the look" },
+    { "type": "richtext", "id": "text", "label": "t:sections.shop_the_look.settings.text.label", "default": "<p>Every product in this photo, ready to add.</p>" },
+    {
+      "type": "select", "id": "heading_size", "label": "t:sections.all.heading_size.label",
+      "options": [
+        { "value": "h3", "label": "t:sections.all.heading_size.options__small.label" },
+        { "value": "h2", "label": "t:sections.all.heading_size.options__medium.label" },
+        { "value": "h1", "label": "t:sections.all.heading_size.options__large.label" }
+      ],
+      "default": "h2"
+    },
+    { "type": "checkbox", "id": "show_add_all", "label": "t:sections.shop_the_look.settings.show_add_all.label", "info": "t:sections.shop_the_look.settings.show_add_all.info", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" },
+    { "type": "header", "content": "t:sections.all.header__product_cards.content", "info": "t:sections.all.header__product_cards.info" },
+    {
+      "type": "select", "id": "card_image_ratio", "label": "t:settings_schema.product_cards.settings.card_image_ratio.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "portrait", "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__portrait.label" },
+        { "value": "square", "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__square.label" },
+        { "value": "natural", "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__natural.label" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select", "id": "card_quick_add", "label": "t:settings_schema.product_cards.settings.quick_add.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "sizes", "label": "t:settings_schema.product_cards.settings.quick_add.options__sizes.label" },
+        { "value": "button", "label": "t:settings_schema.product_cards.settings.quick_add.options__button.label" },
+        { "value": "none", "label": "t:settings_schema.product_cards.settings.quick_add.options__none.label" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select", "id": "card_quick_view", "label": "t:sections.all.card_quick_view.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "show", "label": "t:sections.all.card_override.options__show.label" },
+        { "value": "hide", "label": "t:sections.all.card_override.options__hide.label" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select", "id": "card_hover_image", "label": "t:sections.all.card_hover_image.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "show", "label": "t:sections.all.card_override.options__show.label" },
+        { "value": "hide", "label": "t:sections.all.card_override.options__hide.label" }
+      ],
+      "default": "theme"
+    },
+    { "type": "header", "content": "t:sections.all.header__spacing.content" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.all.padding_top.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.all.padding_bottom.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "t:sections.shop_the_look.blocks.hotspot.name",
+      "settings": [
+        { "type": "product", "id": "product", "label": "t:sections.shop_the_look.blocks.hotspot.settings.product.label" },
+        { "type": "range", "id": "x", "label": "t:sections.shop_the_look.blocks.hotspot.settings.x.label", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "y", "label": "t:sections.shop_the_look.blocks.hotspot.settings.y.label", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.shop_the_look.name",
+      "blocks": [
+        { "type": "hotspot", "settings": { "x": 45, "y": 28 } },
+        { "type": "hotspot", "settings": { "x": 52, "y": 58 } },
+        { "type": "hotspot", "settings": { "x": 48, "y": 88 } }
+      ]
+    }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

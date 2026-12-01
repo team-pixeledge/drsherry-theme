@@ -1,0 +1,71 @@
+{% doc %}
+  "Add the whole look": one form that adds every piece of a look. A piece
+  with more than one available variant gets a picker (its first option's
+  name, for example Size); a single-variant piece goes in as it is. Sold-out
+  pieces are left out, and nothing renders when no piece can be added.
+  Without JavaScript the form posts to the cart; with the cart drawer,
+  assets/look-add-all.js adds everything in one request and opens it.
+
+  @param {object} blocks - The section's blocks (hotspot blocks carry settings.product)
+  @param {number} [offset] - Index to start from (a lookbook look's first hotspot)
+  @param {string} id - Unique id for the form
+
+  @example
+  {% render 'look-add-all', blocks: section.blocks, id: section.id %}
+{% enddoc %}
+
+{%- liquid
+  assign offset = offset | default: 0
+  assign variant_label = 'products.product.variant' | t
+  assign addable = 0
+  for block in blocks offset: offset
+    if block.type == 'look'
+      break
+    endif
+    if block.settings.product.available
+      assign addable = addable | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if addable > 0 -%}
+  <script src="{{ 'look-add-all.js' | asset_url }}" defer></script>
+  <look-add-all class="look-add-all">
+    <form action="{{ routes.cart_add_url }}" method="post" class="look-add-all__form stack" id="LookAddAll-{{ id }}">
+      <ul class="look-add-all__pieces" role="list">
+        {%- for block in blocks offset: offset -%}
+          {%- if block.type == 'look' -%}
+            {%- break -%}
+          {%- endif -%}
+          {%- assign piece = block.settings.product -%}
+          {%- unless piece.available -%}
+            {%- continue -%}
+          {%- endunless -%}
+          {%- assign choices = piece.variants | where: 'available' -%}
+          <li class="look-add-all__piece">
+            {%- if choices.size > 1 -%}
+              {%- assign option_name = piece.options.first | default: variant_label -%}
+              <label class="look-add-all__label text-small" for="LookAddAll-{{ id }}-{{ block.id }}">
+                {{- piece.title | escape -}}
+                <span class="visually-hidden">: {{ option_name | escape }}</span>
+              </label>
+              <select class="select look-add-all__select" id="LookAddAll-{{ id }}-{{ block.id }}" name="items[][id]" required>
+                <option value="" disabled selected>{{ option_name | escape }}</option>
+                {%- for variant in choices -%}
+                  <option value="{{ variant.id }}">{{ variant.title | escape }}</option>
+                {%- endfor -%}
+              </select>
+            {%- else -%}
+              <span class="look-add-all__label text-small">{{ piece.title | escape }}</span>
+              <span class="look-add-all__single text-small text-muted">{{ choices.first.title | replace: 'Default Title', '' | escape }}</span>
+              <input type="hidden" name="items[][id]" value="{{ choices.first.id }}">
+            {%- endif -%}
+            <input type="hidden" name="items[][quantity]" value="1">
+          </li>
+        {%- endfor -%}
+      </ul>
+      <button type="submit" class="button look-add-all__button">{{ 'sections.shop_the_look.add_all' | t }}</button>
+      <p class="look-add-all__error text-small" role="alert" data-look-add-all-error hidden></p>
+    </form>
+  </look-add-all>
+{%- endif -%}

@@ -1,0 +1,68 @@
+{% doc %}
+  Quick order list: every variant of a product in a table with its price,
+  stock state and a quantity field, added to the cart in one go. Built for
+  wholesale (B2B) buyers ordering several sizes at once; respects quantity
+  rules (minimum, maximum, increment). Without JavaScript the form posts
+  to the cart; assets/quick-order.js adds only rows with a quantity and
+  opens the cart drawer.
+
+  @param {product} product - The product
+  @param {string} id - Unique id for the form and fields
+  @param {string} [attributes] - Block editor attributes
+
+  @example
+  {% render 'quick-order-list', product: product, id: block.id %}
+{% enddoc %}
+
+{%- assign form_id = 'QuickOrder-' | append: id -%}
+
+<quick-order class="quick-order" data-cart-url="{{ routes.cart_url }}" data-empty="{{ 'products.quick_order.empty' | t | escape }}" {{ attributes }}>
+  <form action="{{ routes.cart_add_url }}" method="post" id="{{ form_id }}" class="quick-order__form" novalidate>
+    <table class="quick-order__table">
+      <caption class="visually-hidden">{{ 'products.quick_order.caption' | t: product: product.title }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'products.quick_order.variant' | t }}</th>
+          <th scope="col">{{ 'products.quick_order.price' | t }}</th>
+          <th scope="col">{{ 'products.quick_order.quantity' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for variant in product.variants -%}
+          {%- assign rule = variant.quantity_rule -%}
+          <tr{% unless variant.available %} class="quick-order__row--unavailable"{% endunless %}>
+            <th scope="row">
+              <label for="{{ form_id }}-{{ variant.id }}">{{ variant.title | escape }}</label>
+              {%- unless variant.available -%}
+                <span class="text-small text-muted"> · {{ 'products.product.sold_out' | t }}</span>
+              {%- endunless -%}
+            </th>
+            <td>{{ variant.price | money }}</td>
+            <td>
+              <input type="hidden" name="items[{{ forloop.index0 }}][id]" value="{{ variant.id }}">
+              <input
+                class="input quick-order__qty"
+                type="number"
+                inputmode="numeric"
+                id="{{ form_id }}-{{ variant.id }}"
+                name="items[{{ forloop.index0 }}][quantity]"
+                value="0"
+                min="0"
+                step="{{ rule.increment }}"
+                {% if rule.max != null %}
+                  max="{{ rule.max }}"
+                {% endif %}
+                data-min="{{ rule.min }}"
+                {% unless variant.available %}
+                  disabled
+                {% endunless %}
+              >
+            </td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+    <p class="quick-order__error text-small" role="alert" data-quick-order-error hidden></p>
+    <button type="submit" class="button button--full">{{ 'products.quick_order.add' | t }}</button>
+  </form>
+</quick-order>

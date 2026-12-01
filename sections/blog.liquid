@@ -1,0 +1,182 @@
+{% comment %}
+  Blog page: title, tag filter, article cards (image, date, author, title,
+  excerpt) and numbered pagination. Layout: grid, list (image beside the
+  text) or featured first (the newest post spans the row on page 1).
+{% endcomment %}
+
+{{ 'section-blog.css' | asset_url | stylesheet_tag }}
+{{ 'component-pagination.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign columns = section.settings.columns
+  assign card_vw = 100 | divided_by: columns
+  assign columns_mobile = section.settings.columns_mobile | default: '1' | plus: 0
+  assign card_vw_mobile = 100 | divided_by: columns_mobile
+  assign layout = section.settings.layout | default: 'grid'
+  if layout == 'list'
+    capture sizes
+      echo '(min-width: 750px) 40vw, ' | append: card_vw_mobile | append: 'vw'
+    endcapture
+  else
+    capture sizes
+      echo '(min-width: 990px) ' | append: card_vw | append: 'vw, (min-width: 750px) 50vw, ' | append: card_vw_mobile | append: 'vw'
+    endcapture
+  endif
+  assign featured_sizes = '(min-width: 750px) 60vw, 100vw'
+-%}
+
+<div class="section blog color-{{ section.settings.color_scheme }} full-width">
+  <div class="page-width stack" style="--columns: {{ columns }}; --columns-mobile: {{ columns_mobile }}; --blog-ratio: {{ section.settings.image_ratio }};">
+    <div class="blog__header stack">
+      <h1 class="h1">{{ blog.title | escape }}</h1>
+
+      {%- if section.settings.show_tags and blog.all_tags.size > 0 -%}
+        <nav aria-label="{{ 'blog.tags_label' | t }}">
+          <ul class="blog__tags cluster" role="list">
+            <li>
+              <a
+                class="blog__tag"
+                href="{{ blog.url }}"
+                {% if current_tags == blank %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{- 'blog.all_posts' | t -}}
+              </a>
+            </li>
+            {%- for tag in blog.all_tags -%}
+              <li>
+                <a
+                  class="blog__tag"
+                  href="{{ blog.url }}/tagged/{{ tag | handle }}"
+                  {% if current_tags contains tag %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  {{- tag | escape -}}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+
+    {%- paginate blog.articles by section.settings.per_page -%}
+      {%- if blog.articles.size > 0 -%}
+        <ul class="blog__grid blog__grid--{{ layout }}" role="list">
+          {%- for article in blog.articles -%}
+            {%- liquid
+              assign featured = false
+              if layout == 'featured' and forloop.first and paginate.current_page == 1
+                assign featured = true
+              endif
+              assign card_sizes = sizes
+              if featured
+                assign card_sizes = featured_sizes
+              endif
+            -%}
+            <li class="article-card{% if featured %} article-card--featured{% endif %}">
+              {%- if section.settings.show_image -%}
+                <a class="article-card__media media" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
+                  {%- if article.image -%}
+                    {%- liquid
+                      if forloop.index <= columns and paginate.current_page == 1
+                        assign loading = 'eager'
+                      else
+                        assign loading = 'lazy'
+                      endif
+                    -%}
+                    {{
+                      article.image
+                      | image_url: width: 1200
+                      | image_tag: widths: '360, 540, 720, 900, 1200', sizes: card_sizes, loading: loading, alt: ''
+                    }}
+                  {%- else -%}
+                    {% render 'placeholder-svg', name: 'image', class: 'article-card__placeholder' %}
+                  {%- endif -%}
+                </a>
+              {%- endif -%}
+              <div class="article-card__body stack">
+                {%- if section.settings.show_date or section.settings.show_author -%}
+                  <p class="article-card__meta text-small text-muted">
+                    {%- if section.settings.show_date -%}
+                      {{- article.published_at | time_tag: format: 'date' -}}
+                    {%- endif -%}
+                    {%- if section.settings.show_date and section.settings.show_author -%}
+                      <span aria-hidden="true"> · </span>
+                    {%- endif -%}
+                    {%- if section.settings.show_author -%}
+                      {{- article.author | escape -}}
+                    {%- endif -%}
+                  </p>
+                {%- endif -%}
+                <h2 class="{% if featured %}h2{% else %}h4{% endif %}"><a class="article-card__title" href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+                {%- if section.settings.show_excerpt -%}
+                  <p class="text-muted">
+                    {%- if article.excerpt != blank -%}
+                      {{- article.excerpt | strip_html | truncatewords: 28 -}}
+                    {%- else -%}
+                      {{- article.content | strip_html | truncatewords: 28 -}}
+                    {%- endif -%}
+                  </p>
+                {%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <p class="text-muted">{{ 'blog.empty' | t }}</p>
+      {%- endif -%}
+
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.blog",
+  "class": "section-blog",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "t:sections.blog.settings.per_page.label", "min": 3, "max": 24, "step": 3, "default": 9 },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.blog.settings.layout.label",
+      "options": [
+        { "value": "grid", "label": "t:sections.blog.settings.layout.options__grid.label" },
+        { "value": "list", "label": "t:sections.blog.settings.layout.options__list.label" },
+        { "value": "featured", "label": "t:sections.blog.settings.layout.options__featured.label" }
+      ],
+      "default": "grid"
+    },
+    { "type": "range", "id": "columns", "label": "t:sections.blog.settings.columns.label", "min": 2, "max": 4, "step": 1, "default": 3 },
+    {
+      "type": "select", "id": "columns_mobile", "label": "t:sections.featured_collection.settings.columns_mobile.label",
+      "options": [
+        { "value": "1", "label": "t:sections.featured_collection.settings.columns_mobile.options__1.label" },
+        { "value": "2", "label": "t:sections.featured_collection.settings.columns_mobile.options__2.label" }
+      ],
+      "default": "1"
+    },
+    { "type": "checkbox", "id": "show_tags", "label": "t:sections.blog.settings.show_tags.label", "default": true },
+    { "type": "checkbox", "id": "show_image", "label": "t:sections.blog.settings.show_image.label", "default": true },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:sections.blog.settings.image_ratio.label",
+      "options": [
+        { "value": "3 / 2", "label": "t:sections.blog.settings.image_ratio.options__landscape.label" },
+        { "value": "1 / 1", "label": "t:sections.blog.settings.image_ratio.options__square.label" },
+        { "value": "4 / 5", "label": "t:sections.blog.settings.image_ratio.options__portrait.label" }
+      ],
+      "default": "3 / 2"
+    },
+    { "type": "checkbox", "id": "show_date", "label": "t:sections.blog.settings.show_date.label", "default": true },
+    { "type": "checkbox", "id": "show_author", "label": "t:sections.blog.settings.show_author.label", "default": false },
+    { "type": "checkbox", "id": "show_excerpt", "label": "t:sections.blog.settings.show_excerpt.label", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

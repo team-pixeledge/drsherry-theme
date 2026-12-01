@@ -1,0 +1,66 @@
+/* FAQ section. */
+.faq {
+  display: grid;
+  gap: 2rem;
+}
+
+/* Same reading column as the page section's default (sections/page.liquid,
+   narrow = 44rem), so a page title and intro above line up with the
+   questions. */
+.faq--stacked {
+  max-inline-size: 44rem;
+}
+
+@media (min-width: 990px) {
+  .faq--side {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+.faq__intro {
+  --stack-gap: 1rem;
+  align-items: flex-start;
+}
+
+.faq__intro > :is(h2, .rte) {
+  margin: 0;
+}
+
+.faq__item {
+  border-block-end: var(--border-width, 1px) solid var(--color-border);
+}
+
+.faq__item:first-child {
+  border-block-start: var(--border-width, 1px) solid var(--color-border);
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-block-size: 3.5rem;
+  padding-block: 1rem;
+  font-weight: var(--font-body-weight-bold);
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__question svg {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+
+.faq__item[open] .faq__question svg {
+  transform: rotate(45deg);
+}
+
+.faq__answer {
+  padding-block-end: 1.25rem;
+}

@@ -1,0 +1,107 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "t:general.header",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "message_1": {
+          "type": "message",
+          "settings": {
+            "text": "Discreet packaging on every order",
+            "link": ""
+          }
+        },
+        "message_2": {
+          "type": "message",
+          "settings": {
+            "text": "Designed by board-certified OB/GYN Dr. Sherry Ross",
+            "link": "shopify://pages/about"
+          }
+        }
+      },
+      "block_order": [
+        "message_1",
+        "message_2"
+      ],
+      "settings": {
+        "layout": "static",
+        "duration": 30,
+        "color_scheme": "scheme-4"
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "menu_promo_1": {
+          "type": "menu_promo",
+          "settings": {
+            "menu_item": "Shop",
+            "image_ratio": "square",
+            "card_style": "classic",
+            "bar_style": "dark",
+            "heading": "She-ology™ wellness collection",
+            "link_label": "Shop now",
+            "link": "shopify://collections/sexual-wellness-products",
+            "color_scheme": "scheme-3",
+            "cards_only": true
+          }
+        }
+      },
+      "block_order": [
+        "menu_promo_1"
+      ],
+      "settings": {
+        "logo_width": 150,
+        "desktop_layout": "logo_left",
+        "menu": "main-menu",
+        "menu_open_on": "click",
+        "highlight_item": "",
+        "highlight_style": "pill",
+        "mark_current": false,
+        "show_shop_all": true,
+        "shop_all_label": "",
+        "show_previews": true,
+        "mobile_cards": false,
+        "show_search": true,
+        "show_account": true,
+        "cart_icon": "bag",
+        "show_localization": false,
+        "customer_account_menu": "footer",
+        "search_menu": "",
+        "search_trending_heading": "",
+        "search_popular_show": true,
+        "search_collection": "",
+        "search_popular_heading": "",
+        "search_popular_count": 4,
+        "search_popular_hide_sold_out": false,
+        "search_popular_show_price": true,
+        "search_results_count": 8,
+        "search_show_suggestions": true,
+        "search_show_collections": true,
+        "search_show_pages": true,
+        "search_show_articles": true,
+        "search_layout": "full",
+        "search_color_scheme": "",
+        "sticky": true,
+        "hide_on_scroll": false,
+        "transparent_home": false,
+        "color_scheme": "scheme-1",
+        "logo": "shopify://shop_images/drsherry-logo_77279720-efcd-4cf8-8529-7e94f238ea06.png"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

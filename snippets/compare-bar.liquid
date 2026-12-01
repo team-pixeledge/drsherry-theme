@@ -1,0 +1,45 @@
+{% doc %}
+  Product compare (optional, Theme settings > Product cards). A bar shows
+  how many products are picked; the dialog compares up to 4 side by side.
+  Picks are kept in the shopper's browser; product details come from
+  Shopify's public product JSON. Rendered only when compare is enabled.
+
+  @example
+  {% render 'compare-bar' %}
+{% enddoc %}
+
+{{ 'component-compare.css' | asset_url | stylesheet_tag: media: 'print', onload: "this.media='all'" }}
+<script src="{{ 'compare.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign open_label = 'products.compare.open' | t: count: '[count]'
+  assign remove_label = 'products.compare.remove' | t: title: '[title]'
+-%}
+
+<product-compare
+  data-root="{{ routes.root_url }}"
+  data-open-label="{{ open_label | escape }}"
+  data-remove-label="{{ remove_label | escape }}"
+  data-max-label="{{ 'products.compare.max' | t | escape }}"
+  data-labels="{{ 'products.compare.product' | t | escape }}|{{ 'products.compare.price' | t | escape }}|{{ 'products.compare.vendor' | t | escape }}|{{ 'products.compare.type' | t | escape }}|{{ 'products.compare.availability' | t | escape }}|{{ 'products.compare.in_stock' | t | escape }}|{{ 'products.compare.sold_out' | t | escape }}|{{ 'products.compare.view' | t | escape }}"
+>
+  <div class="compare-bar color-scheme-4" data-compare-bar hidden>
+    <p class="compare-bar__status" role="status" data-compare-status></p>
+    <div class="compare-bar__actions">
+      <button type="button" class="button button--small" data-compare-open>{{ 'products.compare.title' | t }}</button>
+      <button type="button" class="button-link text-small" data-compare-clear>{{ 'products.compare.clear' | t }}</button>
+    </div>
+  </div>
+
+  <dialog class="compare-dialog" aria-labelledby="CompareTitle" data-scroll-lock>
+    <div class="compare-dialog__header">
+      <h2 class="h3" id="CompareTitle">{{ 'products.compare.title' | t }}</h2>
+      <button type="button" class="icon-button" data-compare-close aria-label="{{ 'products.compare.close' | t }}">
+        {{- 'icon-close.svg' | inline_asset_content -}}
+      </button>
+    </div>
+    <div class="compare-dialog__body" data-compare-body>
+      <p class="text-muted">{{ 'products.compare.empty' | t }}</p>
+    </div>
+  </dialog>
+</product-compare>

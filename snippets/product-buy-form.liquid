@@ -1,0 +1,207 @@
+{% doc %}
+  The product buy box: selling plans, gift card recipient fields, quantity,
+  add to cart (or pre-order, for a variant out of stock that keeps selling),
+  dynamic checkout, volume pricing and pickup availability.
+  Used by the product page and the quick add drawer.
+
+  @param {product} product - The product
+  @param {variant} variant - The selected variant
+  @param {string} form_id - Unique id for the product form
+  @param {string} section_id - The section id, for unique ids
+  @param {boolean} [show_quantity] - Show the quantity selector
+  @param {boolean} [show_dynamic_checkout] - Show dynamic checkout buttons
+  @param {string} [attributes] - Editor attributes for the block
+
+  @example
+  {% render 'product-buy-form', product: product, variant: variant, form_id: form_id, section_id: section.id, show_quantity: true %}
+{% enddoc %}
+
+{%- liquid
+  assign preorder = false
+  if settings.preorder_enable and variant.available and variant.inventory_management == 'shopify' and variant.inventory_policy == 'continue' and variant.inventory_quantity <= 0
+    assign preorder = true
+    assign preorder_note = product.metafields.custom.preorder_note.value | default: settings.preorder_note
+  endif
+-%}
+
+<product-form class="product__buy" data-product-region="buy" {{ attributes }}>
+  {%- form 'product', product, id: form_id, class: 'product__form', novalidate: 'novalidate' -%}
+    <input type="hidden" name="id" value="{{ variant.id }}" {% if variant.available == false %}disabled{% endif %}>
+
+    {%- if product.selling_plan_groups.size > 0 -%}
+      <fieldset class="product__plans">
+        <legend class="variant-picker__legend">{{ 'products.product.purchase_options' | t }}</legend>
+        {%- unless product.requires_selling_plan -%}
+          <label class="product__plan">
+            <input type="radio" name="selling_plan" value="" {% unless variant.selected_selling_plan_allocation %}checked{% endunless %}>
+            {{ 'products.product.one_time' | t }} · {{ variant.price | money }}
+          </label>
+        {%- endunless -%}
+        {%- for allocation in variant.selling_plan_allocations -%}
+          <label class="product__plan">
+            <input
+              type="radio"
+              name="selling_plan"
+              value="{{ allocation.selling_plan.id }}"
+              {% if allocation.selling_plan.id == variant.selected_selling_plan_allocation.selling_plan.id or forloop.first and product.requires_selling_plan %}
+                checked
+              {% endif %}
+            >
+            {{ allocation.selling_plan.name | escape }} · {{ allocation.price | money }}
+          </label>
+        {%- endfor -%}
+      </fieldset>
+    {%- endif -%}
+
+    {%- if product.gift_card? -%}
+      {% render 'gift-card-recipient', form_id: form_id %}
+    {%- endif -%}
+
+    <div class="product__actions">
+      {%- if show_quantity -%}
+        {%- comment -%}
+          Disabled with the button for a sold-out variant; choosing another
+          variant re-renders this region (assets/product-info.js).
+        {%- endcomment -%}
+        <div class="quantity product__quantity">
+          <label class="visually-hidden" for="Quantity-{{ section_id }}">{{ 'cart.quantity' | t }}</label>
+          <button type="button" class="quantity__button" data-quantity-step="-1" {% unless variant.available %}disabled {% endunless %}aria-label="{{ 'products.product.decrease' | t }}">
+            {{- 'icon-minus.svg' | inline_asset_content -}}
+          </button>
+          <input
+            class="quantity__input"
+            id="Quantity-{{ section_id }}"
+            type="number"
+            inputmode="numeric"
+            name="quantity"
+            value="{{ variant.quantity_rule.min }}"
+            min="{{ variant.quantity_rule.min }}"
+            {% if variant.quantity_rule.max != null %}
+              max="{{ variant.quantity_rule.max }}"
+            {% endif %}
+            step="{{ variant.quantity_rule.increment }}"
+            {% unless variant.available %}
+              disabled
+            {% endunless %}
+          >
+          <button type="button" class="quantity__button" data-quantity-step="1" {% unless variant.available %}disabled {% endunless %}aria-label="{{ 'products.product.increase' | t }}">
+            {{- 'icon-plus.svg' | inline_asset_content -}}
+          </button>
+        </div>
+      {%- endif -%}
+
+      <button
+        type="submit"
+        name="add"
+        class="button product__add"
+        {% unless variant.available %}
+          disabled
+        {% endunless %}
+      >
+        {%- if preorder -%}
+          {{ 'products.product.preorder_button' | t }}
+        {%- elsif variant.available -%}
+          {{ 'products.product.add_to_cart' | t }}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- endif -%}
+      </button>
+    </div>
+
+    {%- if preorder and preorder_note != blank -%}
+      <p class="product__preorder-note text-small">{{ preorder_note | escape }}</p>
+    {%- endif -%}
+
+    <p class="product-form__error text-small" role="alert" data-product-form-error hidden></p>
+
+    {%- if show_dynamic_checkout and variant.available -%}
+      {{ form | payment_button }}
+    {%- endif -%}
+  {%- endform -%}
+
+  {%- if settings.back_in_stock_enable and variant.available == false -%}
+    {%- assign notify_id = 'BackInStock-' | append: section_id -%}
+    {%- assign notify_url = shop.url | append: variant.url -%}
+    {%- form 'contact', id: notify_id, class: 'back-in-stock' -%}
+      <details class="back-in-stock__details"{% if form.posted_successfully? or form.errors %} open{% endif %}>
+        <summary class="button-link text-small">{{ 'products.back_in_stock.toggle' | t }}</summary>
+        {%- if form.posted_successfully? -%}
+          <p class="back-in-stock__status text-small" role="status">{{ 'products.back_in_stock.success' | t }}</p>
+        {%- else -%}
+          <input type="hidden" name="contact[tags]" value="back-in-stock">
+          <input type="hidden" name="contact[body]" value="{{ 'products.back_in_stock.message' | t: product: product.title, variant: variant.title, url: notify_url | escape }}">
+          <div class="field">
+            <label class="text-small" for="{{ notify_id }}-email">{{ 'products.back_in_stock.email' | t }}</label>
+            <div class="back-in-stock__row">
+              <input
+                class="input"
+                id="{{ notify_id }}-email"
+                type="email"
+                name="contact[email]"
+                autocomplete="email"
+                spellcheck="false"
+                autocapitalize="off"
+                required
+                value="{{ customer.email }}"
+                {% if form.errors %}
+                  aria-invalid="true" aria-describedby="{{ notify_id }}-error"
+                {% endif %}
+              >
+              <button type="submit" class="button button--secondary">{{ 'products.back_in_stock.submit' | t }}</button>
+            </div>
+            {%- if form.errors -%}
+              <p class="text-small" id="{{ notify_id }}-error" role="alert">
+                {{ form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email }}
+              </p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </details>
+    {%- endform -%}
+  {%- endif -%}
+
+  {%- if variant.quantity_price_breaks.size > 0 -%}
+    <div class="product__volume text-small">
+      <p class="variant-picker__legend">{{ 'products.product.volume_pricing' | t }}</p>
+      <ul role="list">
+        <li>{{ variant.quantity_rule.min }}+ · {{ variant.price | money }}</li>
+        {%- for price_break in variant.quantity_price_breaks -%}
+          <li>{{ price_break.minimum_quantity }}+ · {{ price_break.price | money }}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+
+  {%- assign pickup = variant.store_availabilities | where: 'pick_up_enabled', true -%}
+  {%- if pickup.size > 0 -%}
+    {%- assign first = pickup.first -%}
+    <details class="product__pickup text-small">
+      <summary>
+        {%- if first.available -%}
+          {{ 'products.product.pickup_available_html' | t: location: first.location.name }}
+          <span class="text-muted">{{ first.pick_up_time }}</span>
+        {%- else -%}
+          {{ 'products.product.pickup_unavailable_html' | t: location: first.location.name }}
+        {%- endif -%}
+      </summary>
+      <ul class="product__pickup-list" role="list">
+        {%- for availability in pickup -%}
+          <li>
+            <strong>{{ availability.location.name }}</strong>
+            <span class="text-muted">
+              {%- if availability.available -%}
+                {{ 'products.product.pickup_ready' | t: time: availability.pick_up_time }}
+              {%- else -%}
+                {{ 'products.product.pickup_not_available' | t }}
+              {%- endif -%}
+            </span>
+            {%- if availability.location.address -%}
+              <span class="text-muted">{{ availability.location.address | format_address }}</span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </details>
+  {%- endif -%}
+</product-form>

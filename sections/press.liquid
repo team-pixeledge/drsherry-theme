@@ -1,0 +1,97 @@
+{% comment %}
+  Press coverage ("as seen in"): publication logos, each with an optional
+  quote and link. Grid of quotes, or a compact row of logos only. Lazy
+  images, no JavaScript.
+{% endcomment %}
+
+{% render 'section-stylesheet', file: 'section-press.css', index: section.index, location: section.location %}
+
+<div
+  class="section color-{{ section.settings.color_scheme }} full-width"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width stack press press--{{ section.settings.layout }}" style="--logo-height: {{ section.settings.logo_height }}px; --columns: {{ section.blocks.size | at_most: 4 | at_least: 1 }}">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="h6 press__heading text-muted">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    <ul class="press__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign logo = block.settings.logo
+          assign name = block.settings.name | escape
+          if logo
+            assign logo_width = section.settings.logo_height | times: logo.aspect_ratio | round
+          endif
+        -%}
+        <li class="press__item" {{ block.shopify_attributes }}>
+          <figure class="press__figure">
+            {%- capture mark -%}
+              {%- if logo -%}
+                {{
+                  logo
+                  | image_url: height: 160
+                  | image_tag: height: section.settings.logo_height, width: logo_width, loading: 'lazy', alt: block.settings.name, class: 'press__logo'
+                }}
+              {%- else -%}
+                <span class="press__name h4">{{ name }}</span>
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- if block.settings.link != blank -%}
+              <a class="press__link" href="{{ block.settings.link }}">{{ mark }}</a>
+            {%- else -%}
+              {{ mark }}
+            {%- endif -%}
+            {%- if section.settings.layout == 'quotes' and block.settings.quote != blank -%}
+              <blockquote class="press__quote">{{ block.settings.quote | escape }}</blockquote>
+            {%- endif -%}
+          </figure>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.press.name",
+  "class": "section-press",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "As seen in" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.press.settings.layout.label",
+      "options": [
+        { "value": "quotes", "label": "t:sections.press.settings.layout.options__quotes.label" },
+        { "value": "logos", "label": "t:sections.press.settings.layout.options__logos.label" }
+      ],
+      "default": "quotes"
+    },
+    { "type": "range", "id": "logo_height", "label": "t:sections.press.settings.logo_height.label", "min": 16, "max": 64, "step": 4, "unit": "px", "default": 28 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" },
+    { "type": "header", "content": "t:sections.all.header__spacing.content" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.all.padding_top.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.all.padding_bottom.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "publication",
+      "name": "t:sections.press.blocks.publication.name",
+      "settings": [
+        { "type": "image_picker", "id": "logo", "label": "t:sections.press.blocks.publication.settings.logo.label", "info": "t:sections.press.blocks.publication.settings.logo.info" },
+        { "type": "text", "id": "name", "label": "t:sections.press.blocks.publication.settings.name.label", "default": "Publication name" },
+        { "type": "textarea", "id": "quote", "label": "t:sections.press.blocks.publication.settings.quote.label", "default": "Share a short line the publication wrote about you." },
+        { "type": "url", "id": "link", "label": "t:sections.press.blocks.publication.settings.link.label" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.press.name",
+      "blocks": [{ "type": "publication" }, { "type": "publication" }, { "type": "publication" }]
+    }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

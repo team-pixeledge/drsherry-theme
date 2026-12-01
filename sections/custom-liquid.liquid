@@ -1,0 +1,30 @@
+{% comment %}
+  Custom Liquid: merchant-supplied Liquid or HTML (app snippets, embeds),
+  inside the page width with section spacing.
+{% endcomment %}
+
+<div
+  class="section color-{{ section.settings.color_scheme }} full-width"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="{% if section.settings.full_width %}full-width{% else %}page-width{% endif %}">
+    {{ section.settings.custom_liquid }}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.custom_liquid.name",
+  "tag": "section",
+  "class": "section-custom-liquid",
+  "settings": [
+    { "type": "liquid", "id": "custom_liquid", "label": "t:sections.custom_liquid.settings.custom_liquid.label", "info": "t:sections.custom_liquid.settings.custom_liquid.info" },
+    { "type": "checkbox", "id": "full_width", "label": "t:sections.custom_liquid.settings.full_width.label", "default": false },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" },
+    { "type": "header", "content": "t:sections.all.header__spacing.content" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.all.padding_top.label", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.all.padding_bottom.label", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "presets": [{ "name": "t:sections.custom_liquid.name" }]
+}
+{% endschema %}

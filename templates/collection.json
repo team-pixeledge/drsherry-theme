@@ -1,0 +1,48 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "collection",
+      "blocks": {
+        "promo_AwYQxH": {
+          "type": "promo",
+          "settings": {
+            "position": 3,
+            "width": "1",
+            "heading": "Picked by Dr. Sherry",
+            "text": "Pieces picked to wear together.",
+            "button_label": "Shop now",
+            "link": "",
+            "color_scheme": "scheme-4"
+          }
+        }
+      },
+      "block_order": [
+        "promo_AwYQxH"
+      ],
+      "settings": {
+        "show_image": true,
+        "show_description": true,
+        "nav_menu": "",
+        "products_per_page": 8,
+        "columns": 4,
+        "pagination_style": "numbered",
+        "enable_filtering": true,
+        "filter_layout": "horizontal",
+        "enable_sorting": true,
+        "color_scheme": ""
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

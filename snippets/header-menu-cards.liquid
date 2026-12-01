@@ -1,0 +1,119 @@
+{% doc %}
+  Image cards for one main menu item: every header "Menu promo" block whose
+  menu item matches the link, in block order, up to four. Each card is one
+  link. "Image with text below" is the original promo card; "Image with
+  label bar" fills the card with the image and lays a bar with an uppercase
+  label and a round arrow over its bottom edge (assets/section-header-cards.css).
+
+  @param {object} section - The header section
+  @param {object} link - The top-level menu link
+  @param {number} count - How many cards match (1 to 4)
+  @param {string} [context] - 'mega' (desktop panel, default) or 'drawer' (mobile menu row)
+  @param {boolean} [cards_only] - The panel shows cards without link columns
+
+  @example
+  {% render 'header-menu-cards', section: section, link: link, count: card_count, cards_only: cards_only %}
+{% enddoc %}
+
+{%- liquid
+  # Image sizes: one card beside the columns stays the original 30vw card;
+  # several share the space, and a cards-only panel spans the page width.
+  if context == 'drawer'
+    assign card_sizes = '(min-width: 990px) 1px, (min-width: 480px) 16rem, 65vw'
+    assign list_class = 'menu-drawer__cards'
+  else
+    assign list_class = 'mega__cards'
+    if count == 1 and cards_only != true
+      assign card_sizes = '(min-width: 990px) 30vw, 1px'
+    else
+      if cards_only
+        assign card_vw = 90 | divided_by: count
+      else
+        assign card_vw = 60 | divided_by: count
+      endif
+      assign card_sizes = '(min-width: 990px) ' | append: card_vw | append: 'vw, 1px'
+    endif
+  endif
+  assign rendered = 0
+-%}
+
+<ul class="{{ list_class }}" role="list" style="--cards: {{ count }}">
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign promo_handle = block.settings.menu_item | handle
+      assign matches = false
+      if block.type == 'menu_promo' and promo_handle == link.handle and rendered < 4
+        assign matches = true
+        assign rendered = rendered | plus: 1
+      endif
+    -%}
+    {%- if matches -%}
+      {%- liquid
+        case block.settings.image_ratio
+          when 'portrait'
+            assign promo_ratio = '0.8'
+          when 'landscape'
+            assign promo_ratio = '1.333'
+          else
+            assign promo_ratio = '1'
+        endcase
+        assign card_style = block.settings.card_style | default: 'classic'
+        assign card_label = block.settings.heading | default: block.settings.link_label | default: link.title
+      -%}
+      <li class="mega__card">
+        {%- if card_style == 'overlay_bar' -%}
+          <a
+            class="mega__promo mega__promo--overlay color-{{ block.settings.color_scheme }}"
+            style="--promo-ratio: {{ promo_ratio }}"
+            href="{{ block.settings.link | default: link.url }}"
+            {{ block.shopify_attributes }}
+          >
+            <span class="mega__promo-media media">
+              {%- comment -%} The label names the link; an alt repeating it would be read twice. {%- endcomment -%}
+              {%- if block.settings.image -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 1200
+                  | image_tag: widths: '300, 400, 600, 900, 1200', sizes: card_sizes, loading: 'lazy', alt: ''
+                }}
+              {%- else -%}
+                {% render 'placeholder-svg', name: 'lifestyle-2', class: 'mega__promo-placeholder' %}
+              {%- endif -%}
+            </span>
+            <span class="mega__promo-bar{% if block.settings.bar_style != 'scheme' %} mega__promo-bar--dark{% endif %}">
+              <span class="mega__promo-label">{{ card_label | escape }}</span>
+              <span class="mega__promo-arrow">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>
+            </span>
+          </a>
+        {%- else -%}
+          <a
+            class="mega__promo color-{{ block.settings.color_scheme }}"
+            style="--promo-ratio: {{ promo_ratio }}"
+            href="{{ block.settings.link | default: link.url }}"
+            {{ block.shopify_attributes }}
+          >
+            <span class="mega__promo-media media">
+              {%- if block.settings.image -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 900
+                  | image_tag: widths: '300, 400, 600, 900', sizes: card_sizes, loading: 'lazy', alt: ''
+                }}
+              {%- else -%}
+                {% render 'placeholder-svg', name: 'lifestyle-2', class: 'mega__promo-placeholder' %}
+              {%- endif -%}
+            </span>
+            <span class="mega__promo-text">
+              {%- if block.settings.heading != blank -%}
+                <span class="h4">{{ block.settings.heading | escape }}</span>
+              {%- endif -%}
+              {%- if block.settings.link_label != blank -%}
+                <span class="mega__promo-link label">{{ block.settings.link_label | escape }}</span>
+              {%- endif -%}
+            </span>
+          </a>
+        {%- endif -%}
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

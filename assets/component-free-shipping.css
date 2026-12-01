@@ -1,0 +1,48 @@
+/* Free shipping progress: cart drawer and cart page. */
+.free-shipping {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.free-shipping__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.free-shipping__icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+}
+
+.free-shipping__icon svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.free-shipping__bar {
+  inline-size: 100%;
+  block-size: 0.375rem;
+  border: 0;
+  border-radius: 1rem;
+  background-color: rgb(var(--color-foreground-rgb) / 0.12);
+  overflow: hidden;
+  appearance: none;
+}
+
+.free-shipping__bar::-webkit-progress-bar {
+  background-color: rgb(var(--color-foreground-rgb) / 0.12);
+}
+
+.free-shipping__bar::-webkit-progress-value {
+  background-color: var(--color-foreground);
+  transition: inline-size 0.3s ease;
+}
+
+.free-shipping__bar::-moz-progress-bar {
+  background-color: var(--color-foreground);
+}

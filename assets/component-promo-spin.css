@@ -1,0 +1,153 @@
+/* Promo popup, "Spin to win" style (sections/promo-popup.liquid). Loaded
+   only in that style, after component-promo-popup.css. */
+
+/* The wheel takes the image's place: above the text on phones, beside it
+   from 750px. */
+@media (min-width: 750px) {
+  .promo-popup--spin[open] {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.promo-spin__media {
+  display: grid;
+  place-items: center;
+  padding-block: 2.5rem 0;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 750px) {
+  .promo-spin__media {
+    padding-block: 2.5rem;
+    padding-inline: 1.5rem 0;
+  }
+}
+
+.promo-spin__dial {
+  position: relative;
+  inline-size: min(100%, 14rem);
+  aspect-ratio: 1;
+}
+
+@media (min-width: 750px) {
+  .promo-spin__dial {
+    inline-size: min(100%, 18rem);
+  }
+}
+
+.promo-spin__wheel {
+  /* Read here, outside the slices' own color schemes. */
+  --spin-line: var(--color-foreground);
+  inline-size: 100%;
+  block-size: 100%;
+  transform-origin: 50% 50%;
+}
+
+.promo-spin__wheel.is-spinning {
+  transition: transform 4.5s cubic-bezier(0.15, 0.85, 0.25, 1);
+}
+
+.promo-spin__slice path {
+  fill: var(--color-background);
+  stroke: var(--spin-line);
+  stroke-width: 1;
+}
+
+.promo-spin__slice text {
+  fill: var(--color-foreground);
+  font-size: 11px;
+  font-weight: 700;
+  direction: ltr;
+}
+
+.promo-spin__slice .promo-spin__label--long {
+  font-size: 9px;
+}
+
+.promo-spin__rim {
+  fill: none;
+  stroke: var(--spin-line);
+  stroke-width: 3;
+}
+
+.promo-spin__hub {
+  fill: var(--color-background);
+  stroke: var(--spin-line);
+  stroke-width: 3;
+}
+
+/* Pointer at the top, over the wheel's edge. Centered with margins so it
+   stays put in right-to-left languages. */
+.promo-spin__pointer {
+  position: absolute;
+  inset-block-start: -0.75rem;
+  inset-inline: 0;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-inline: auto;
+  fill: var(--color-foreground);
+  stroke: var(--color-background);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-spin__wheel.is-spinning {
+    transition: none;
+  }
+}
+
+/* The panel below the heading: signup form, then Spin, then the result. */
+.promo-spin {
+  --stack-gap: 1rem;
+}
+
+.promo-spin [hidden] {
+  display: none;
+}
+
+.promo-spin__ready > p {
+  margin: 0;
+}
+
+.promo-spin__ready > .button,
+.promo-spin__result > .button {
+  align-self: flex-start;
+}
+
+.promo-spin__message:focus {
+  outline: none;
+}
+
+.promo-spin__message:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 3px;
+}
+
+.promo-spin__result {
+  --stack-gap: 0.75rem;
+}
+
+.promo-spin__result > p {
+  margin: 0;
+}
+
+.promo-spin__code-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.promo-spin__code {
+  display: inline-flex;
+  flex: 1 1 8rem;
+  align-items: center;
+  min-block-size: 3rem;
+  padding-inline: 1rem;
+  border: 1px dashed var(--color-foreground);
+  border-radius: var(--radius-button);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  user-select: all;
+}

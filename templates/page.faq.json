@@ -1,0 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "How long does delivery take?", "answer": "<p>Share your usual delivery times for each region here.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "Can I return or exchange an item?", "answer": "<p>Explain your return window and how to start a return.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "How do I find my size?", "answer": "<p>Point shoppers to your size chart and fit notes.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3"],
+      "settings": {
+        "heading": "",
+        "padding_top": 0
+      }
+    }
+  },
+  "order": ["main", "faq"]
+}

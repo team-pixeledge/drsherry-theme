@@ -1,0 +1,93 @@
+{% comment %}
+  Scrolling text: short phrases moving sideways in a loop. Pure CSS. A pause
+  control stops it (WCAG 2.2.2), and it stays still for visitors who prefer
+  reduced motion. The repeated copies (enough to fill a wide screen, see
+  snippets/scrolling-text-copies.liquid) are hidden from screen readers.
+{% endcomment %}
+
+{%- if section.blocks.size > 0 -%}
+  {% render 'section-stylesheet', file: 'section-scrolling-text.css', index: section.index, location: section.location %}
+
+  <div
+    class="scrolling-text{% if section.settings.direction == 'reverse' %} scrolling-text--reverse{% endif %} color-{{ section.settings.color_scheme }} full-width"
+    style="--scroll-duration: {{ section.settings.duration }}s"
+  >
+    {%- liquid
+      # Two equal halves, each wide enough to fill a wide screen.
+      case section.settings.size
+        when 'h1'
+          assign char_px = 24
+        when 'h4'
+          assign char_px = 10
+        else
+          assign char_px = 16
+      endcase
+    -%}
+    {%- capture copies -%}{% render 'scrolling-text-copies', blocks: section.blocks, char_px: char_px %}{%- endcapture -%}
+    {%- assign total_copies = copies | strip | times: 2 -%}
+    <div class="scrolling-text__track">
+      {%- for copy in (1..total_copies) -%}
+        <ul class="scrolling-text__list" role="list" {% if copy > 1 %}aria-hidden="true"{% endif %}>
+          {%- for block in section.blocks -%}
+            <li class="scrolling-text__item {{ section.settings.size }}" {% if copy == 1 %}{{ block.shopify_attributes }}{% endif %}>
+              {{- block.settings.text | escape -}}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endfor -%}
+    </div>
+    <label class="scrolling-text__pause">
+      <input class="visually-hidden" type="checkbox" data-scrolling-pause>
+      <span class="scrolling-text__pause-icon" aria-hidden="true">
+        {{- 'icon-pause.svg' | inline_asset_content -}}
+        {{- 'icon-play.svg' | inline_asset_content -}}
+      </span>
+      <span class="visually-hidden">{{ 'sections.scrolling_text.pause' | t }}</span>
+    </label>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.scrolling_text.name",
+  "class": "section-scrolling-text",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select",
+      "id": "size",
+      "label": "t:sections.scrolling_text.settings.size.label",
+      "options": [
+        { "value": "h4", "label": "t:sections.scrolling_text.settings.size.options__small.label" },
+        { "value": "h2", "label": "t:sections.scrolling_text.settings.size.options__medium.label" },
+        { "value": "h1", "label": "t:sections.scrolling_text.settings.size.options__large.label" }
+      ],
+      "default": "h2"
+    },
+    { "type": "range", "id": "duration", "label": "t:sections.scrolling_text.settings.duration.label", "min": 10, "max": 60, "step": 5, "unit": "s", "default": 30 },
+    {
+      "type": "select", "id": "direction", "label": "t:sections.scrolling_text.settings.direction.label",
+      "options": [
+        { "value": "forward", "label": "t:sections.scrolling_text.settings.direction.options__forward.label" },
+        { "value": "reverse", "label": "t:sections.scrolling_text.settings.direction.options__reverse.label" }
+      ],
+      "default": "forward"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "t:sections.scrolling_text.blocks.text.name",
+      "settings": [{ "type": "text", "id": "text", "label": "t:sections.scrolling_text.blocks.text.settings.text.label", "default": "Doctor designed" }]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.scrolling_text.name",
+      "blocks": [{ "type": "text" }, { "type": "text" }, { "type": "text" }]
+    }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

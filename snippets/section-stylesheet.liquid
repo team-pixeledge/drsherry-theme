@@ -1,0 +1,35 @@
+{% doc %}
+  Loads a section's stylesheet. The first two sections of a template are
+  likely above the fold, so their CSS loads normally; later sections load
+  theirs without blocking the first paint (they're styled long before a
+  visitor scrolls to them). Section group sections (header and footer
+  groups) always load normally: the header group is on screen at first
+  paint, and so is the footer group on short pages (empty cart, collection
+  list) on desktop, where deferred CSS painted it unstyled. A link in the
+  body only holds back the content after it. section.index restarts at 1 in each group, so the location
+  decides, not the index: a countdown third in the header group with
+  deferred CSS painted unstyled and shifted every page (CLS 0.67).
+
+  @param {string} file - Asset file name, for example 'section-hero.css'
+  @param {number} [index] - The section's position in its location (section.index)
+  @param {string} [location] - section.location: 'template', 'header', 'footer', 'static'…
+
+  @example
+  {% render 'section-stylesheet', file: 'section-hero.css', index: section.index, location: section.location %}
+{% enddoc %}
+
+{%- liquid
+  assign defer = false
+  if location == blank or location == 'template'
+    if index != blank and index > 2
+      assign defer = true
+    endif
+  endif
+-%}
+
+{%- if defer -%}
+  {{ file | asset_url | stylesheet_tag: media: 'print', onload: "this.media='all'" }}
+  <noscript>{{ file | asset_url | stylesheet_tag }}</noscript>
+{%- else -%}
+  {{ file | asset_url | stylesheet_tag }}
+{%- endif -%}

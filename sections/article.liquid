@@ -1,0 +1,278 @@
+{% comment %}
+  Article page: back link, title, date and author, featured image, content,
+  tags, share links, and comments with the comment form when the blog
+  allows them. Layout setting: classic, title over a full-width image, or
+  image beside the title; text width narrow or wide.
+{% endcomment %}
+
+{{ 'section-article.css' | asset_url | stylesheet_tag }}
+{{ 'component-pagination.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  # Layout: classic (title above the image), overlay (title over a
+  # full-width image) or split (image beside the title). Without an image
+  # every layout is classic.
+  assign layout = section.settings.layout | default: 'classic'
+  assign has_image = false
+  if section.settings.show_image and article.image
+    assign has_image = true
+  endif
+  unless has_image
+    assign layout = 'classic'
+  endunless
+  case layout
+    when 'overlay'
+      assign image_sizes = '100vw'
+    when 'split'
+      assign image_sizes = '(min-width: 990px) 50vw, 100vw'
+    else
+      assign image_sizes = '(min-width: 1200px) 1100px, 100vw'
+  endcase
+-%}
+
+{%- capture article_header -%}
+  <header class="article__header stack">
+    <a class="article__back text-small" href="{{ blog.url }}">
+      <span class="article__back-icon" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>
+      {{- 'blog.back_to_blog' | t: title: blog.title -}}
+    </a>
+    <h1 class="h1">{{ article.title | escape }}</h1>
+    {%- if section.settings.show_date or section.settings.show_author -%}
+      <p class="text-small article__meta">
+        {%- if section.settings.show_date -%}
+          {{- article.published_at | time_tag: format: 'date' -}}
+        {%- endif -%}
+        {%- if section.settings.show_date and section.settings.show_author -%}
+          <span aria-hidden="true"> · </span>
+        {%- endif -%}
+        {%- if section.settings.show_author -%}
+          {{- article.author | escape -}}
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+  </header>
+{%- endcapture -%}
+
+{%- capture article_media -%}
+  {%- if has_image -%}
+    <div class="article__media media"{% unless layout == 'overlay' %} style="aspect-ratio: {{ article.image.aspect_ratio }}"{% endunless %}>
+      {%- assign article_image_alt = article.image.alt | default: '' -%}
+      {{
+        article.image
+        | image_url: width: 2000
+        | image_tag:
+          widths: '540, 720, 990, 1280, 1600, 2000',
+          sizes: image_sizes,
+          loading: 'eager',
+          fetchpriority: 'high',
+          alt: article_image_alt
+      }}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+<article class="section article article--{{ layout }} article--text-{{ section.settings.content_width | default: 'narrow' }} color-{{ section.settings.color_scheme }} full-width">
+  {%- if layout == 'overlay' -%}
+    <div class="article__hero article__hero--overlay">
+      {{ article_media }}
+      <div class="article__hero-text page-width">{{ article_header }}</div>
+    </div>
+  {%- endif -%}
+
+  <div class="page-width article__inner stack">
+    {%- case layout -%}
+      {%- when 'split' -%}
+        <div class="article__hero article__hero--split">
+          {{ article_header }}
+          {{ article_media }}
+        </div>
+      {%- when 'classic' -%}
+        {{ article_header }}
+        {{ article_media }}
+    {%- endcase -%}
+
+    <div class="article__content rte">{{ article.content }}</div>
+
+    {%- if article.tags.size > 0 or section.settings.show_share -%}
+      <footer class="article__footer cluster text-small">
+        {%- if article.tags.size > 0 -%}
+          <ul class="article__tags cluster" role="list" aria-label="{{ 'blog.tags_label' | t }}">
+            {%- for tag in article.tags -%}
+              <li><a href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if section.settings.show_share -%}
+          {%- assign share_url = shop.url | append: article.url -%}
+          <p class="article__share social-icons--{{ settings.social_icon_style | default: 'brand' }} cluster">
+            <span class="text-muted">{{ 'blog.share' | t }}</span>
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | url_encode }}" target="_blank" rel="noopener"><span class="article__share-icon social-icons__link social-icons__link--facebook" aria-hidden="true">{{- 'icon-social-facebook.svg' | inline_asset_content -}}</span>Facebook<span aria-hidden="true"> &#8599;</span><span class="visually-hidden">{{ 'accessibility.opens_new_window' | t }}</span></a>
+            <a href="https://pinterest.com/pin/create/button/?url={{ share_url | url_encode }}&amp;description={{ article.title | url_encode }}" target="_blank" rel="noopener"><span class="article__share-icon social-icons__link social-icons__link--pinterest" aria-hidden="true">{{- 'icon-social-pinterest.svg' | inline_asset_content -}}</span>Pinterest<span aria-hidden="true"> &#8599;</span><span class="visually-hidden">{{ 'accessibility.opens_new_window' | t }}</span></a>
+            <a href="https://x.com/intent/post?url={{ share_url | url_encode }}&amp;text={{ article.title | url_encode }}" target="_blank" rel="noopener"><span class="article__share-icon social-icons__link social-icons__link--x" aria-hidden="true">{{- 'icon-social-x.svg' | inline_asset_content -}}</span>X<span aria-hidden="true"> &#8599;</span><span class="visually-hidden">{{ 'accessibility.opens_new_window' | t }}</span></a>
+          </p>
+        {%- endif -%}
+      </footer>
+    {%- endif -%}
+
+    {%- if section.settings.show_prev_next and blog.previous_article or section.settings.show_prev_next and blog.next_article -%}
+      {%- comment -%}
+        Previous / next post in the blog. Shopify lists articles newest
+        first: blog.previous_article is the older one ("Previous"),
+        blog.next_article the newer one ("Next").
+      {%- endcomment -%}
+      <nav class="article__pager" aria-label="{{ 'blog.pager_label' | t }}">
+        {%- if blog.previous_article -%}
+          <a class="article__pager-link article__pager-link--prev" href="{{ blog.previous_article.url }}" rel="prev">
+            <span class="article__pager-label label">
+              <span class="article__pager-arrow" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>
+              {{- 'blog.previous_post' | t -}}
+            </span>
+            <span class="article__pager-title">{{ blog.previous_article.title | escape }}</span>
+          </a>
+        {%- endif -%}
+        {%- if blog.next_article -%}
+          <a class="article__pager-link article__pager-link--next" href="{{ blog.next_article.url }}" rel="next">
+            <span class="article__pager-label label">
+              {{- 'blog.next_post' | t -}}
+              <span class="article__pager-arrow" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>
+            </span>
+            <span class="article__pager-title">{{ blog.next_article.title | escape }}</span>
+          </a>
+        {%- endif -%}
+      </nav>
+    {%- endif -%}
+
+    {%- if blog.comments_enabled? -%}
+      <section class="article__comments stack" id="comments" aria-labelledby="CommentsTitle">
+        <h2 class="h3" id="CommentsTitle">{{ 'blog.comments_count' | t: count: article.comments_count }}</h2>
+
+        {%- paginate article.comments by 10 -%}
+          {%- if article.comments.size > 0 -%}
+            <ul class="article__comment-list" role="list">
+              {%- for comment in article.comments -%}
+                <li class="article__comment stack">
+                  <div class="rte">{{ comment.content }}</div>
+                  <p class="text-small text-muted">
+                    {{- comment.author | escape }} · {{ comment.created_at | time_tag: format: 'date' -}}
+                  </p>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+
+        {%- form 'new_comment', article, class: 'article__comment-form stack', id: 'CommentForm' -%}
+          <h2 class="h4">{{ 'blog.comment_form_title' | t }}</h2>
+
+          {%- if form.posted_successfully? -%}
+            <p class="article__form-message" role="status">
+              {%- if blog.moderated? -%}
+                {{- 'blog.comment_moderated' | t -}}
+              {%- else -%}
+                {{- 'blog.comment_posted' | t -}}
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+
+          {%- if form.errors -%}
+            <div class="article__form-message article__form-message--error" role="alert" id="CommentForm-errors">
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+
+          <div class="article__form-row">
+            <div class="field">
+              <label for="CommentForm-author">{{ 'blog.comment_form_name' | t }}</label>
+              <input
+                class="input"
+                type="text"
+                name="comment[author]"
+                id="CommentForm-author"
+                value="{{ form.author | escape }}"
+                autocomplete="name"
+                required
+                {% if form.errors contains 'author' %}
+                  aria-invalid="true" aria-describedby="CommentForm-errors"
+                {% endif %}
+              >
+            </div>
+            <div class="field">
+              <label for="CommentForm-email">{{ 'blog.comment_form_email' | t }}</label>
+              <input
+                class="input"
+                type="email"
+                name="comment[email]"
+                id="CommentForm-email"
+                value="{{ form.email | escape }}"
+                autocomplete="email"
+                spellcheck="false"
+                autocapitalize="off"
+                required
+                {% if form.errors contains 'email' %}
+                  aria-invalid="true" aria-describedby="CommentForm-errors"
+                {% endif %}
+              >
+            </div>
+          </div>
+          <div class="field">
+            <label for="CommentForm-body">{{ 'blog.comment_form_body' | t }}</label>
+            <textarea
+              class="textarea"
+              name="comment[body]"
+              id="CommentForm-body"
+              rows="5"
+              required
+              {% if form.errors contains 'body' %}
+                aria-invalid="true" aria-describedby="CommentForm-errors"
+              {% endif %}
+            >
+              {{- form.body -}}
+            </textarea>
+          </div>
+          {%- if blog.moderated? -%}
+            <p class="text-small text-muted">{{ 'blog.moderated_note' | t }}</p>
+          {%- endif -%}
+          <p><button type="submit" class="button">{{ 'blog.comment_form_submit' | t }}</button></p>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "t:general.article",
+  "class": "section-article",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.article.settings.layout.label",
+      "info": "t:sections.article.settings.layout.info",
+      "options": [
+        { "value": "classic", "label": "t:sections.article.settings.layout.options__classic.label" },
+        { "value": "overlay", "label": "t:sections.article.settings.layout.options__overlay.label" },
+        { "value": "split", "label": "t:sections.article.settings.layout.options__split.label" }
+      ],
+      "default": "classic"
+    },
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "t:sections.article.settings.content_width.label",
+      "options": [
+        { "value": "narrow", "label": "t:sections.article.settings.content_width.options__narrow.label" },
+        { "value": "wide", "label": "t:sections.article.settings.content_width.options__wide.label" }
+      ],
+      "default": "narrow"
+    },
+    { "type": "checkbox", "id": "show_image", "label": "t:sections.article.settings.show_image.label", "default": true },
+    { "type": "checkbox", "id": "show_date", "label": "t:sections.article.settings.show_date.label", "default": true },
+    { "type": "checkbox", "id": "show_author", "label": "t:sections.article.settings.show_author.label", "default": true },
+    { "type": "checkbox", "id": "show_share", "label": "t:sections.article.settings.show_share.label", "default": true },
+    { "type": "checkbox", "id": "show_prev_next", "label": "t:sections.article.settings.show_prev_next.label", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

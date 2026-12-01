@@ -1,0 +1,14 @@
+{% doc %}
+  Outputs "rtl" for right-to-left storefront languages, otherwise "ltr".
+  Used for the dir attribute on <html>.
+{%- enddoc -%}
+
+{%- liquid
+  assign language = request.locale.iso_code | split: '-' | first
+  assign rtl_languages = 'ar,arc,ckb,dv,fa,ha,he,khw,ks,ku,ps,sd,ur,yi' | split: ','
+  if rtl_languages contains language
+    echo 'rtl'
+  else
+    echo 'ltr'
+  endif
+-%}

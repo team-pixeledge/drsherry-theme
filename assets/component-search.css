@@ -1,0 +1,221 @@
+/* Full-screen search overlay. Loaded without blocking: the dialog is
+   closed until opened. */
+
+.search-overlay {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  overflow-x: hidden;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+}
+
+.search-overlay[open] {
+  animation: search-in 0.25s ease-out;
+}
+
+@keyframes search-in {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+
+.search-overlay::backdrop {
+  background-color: rgb(0 0 0 / 0.5);
+}
+
+/* Half screen (Header > Search > Search layout): a panel from the top,
+   as tall as its content up to 75% of the screen, the page dimmed below.
+   Phones keep the full screen, where a panel would leave too little room. */
+@media (min-width: 750px) {
+  .search-overlay--half {
+    block-size: auto;
+    max-block-size: min(75dvh, 52rem);
+    margin-block-end: auto;
+    border-end-start-radius: var(--radius-card, 1rem);
+    border-end-end-radius: var(--radius-card, 1rem);
+    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.2);
+    overscroll-behavior: contain;
+  }
+}
+
+.search-overlay__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-block: 1.5rem 3rem;
+}
+
+.search-overlay__top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.search-overlay__form {
+  display: flex;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  align-items: center;
+  gap: 0.75rem;
+  border-block-end: var(--border-width, 2px) solid var(--color-foreground);
+}
+
+.search-overlay__form svg {
+  flex: 0 0 auto;
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.search-overlay__input {
+  flex: 1 1 auto;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding-block: 0.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(2rem, 1.2rem + 4vw, 4.5rem);
+  letter-spacing: var(--font-heading-letter-spacing);
+  line-height: 1.1;
+}
+
+.search-overlay__input::placeholder {
+  color: inherit;
+  opacity: 0.45;
+}
+
+.search-overlay__input:focus-visible {
+  outline: none;
+}
+
+.search-overlay__form:has(:focus-visible) {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 6px;
+}
+
+.search-overlay__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.search-overlay__close {
+  flex: 0 0 auto;
+  border: var(--border-width, 2px) solid var(--color-foreground);
+  border-radius: 50%;
+}
+
+.search-overlay__idle,
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.search-overlay__idle[hidden] {
+  display: none;
+}
+
+.search-results__heading {
+  margin-block-end: 0.875rem;
+}
+
+.search-results__empty {
+  margin: 0;
+}
+
+.search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-chip {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: var(--border-width, 2px) solid var(--color-foreground);
+  border-radius: 2rem;
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  font-weight: var(--font-body-weight-bold);
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.search-chip mark {
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+}
+
+.search-chip--outline {
+  background-color: transparent;
+  color: var(--color-foreground);
+}
+
+.search-chip:hover {
+  transform: rotate(-2deg) scale(1.03);
+}
+
+.search-results__products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 750px) {
+  .search-results__products {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .search-results__products {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.search-product {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.search-product__media {
+  display: block;
+  aspect-ratio: 3 / 4;
+  border: var(--border-width, 1px) solid var(--color-foreground);
+}
+
+.search-product__title {
+  font-size: 0.9375rem;
+}
+
+.search-product:hover .search-product__title {
+  text-decoration: underline;
+}
+
+.search-results__all {
+  align-self: flex-start;
+}
+
+.search-product__media svg {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: rgb(var(--color-foreground-rgb) / 0.35);
+}

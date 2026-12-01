@@ -1,0 +1,260 @@
+{% comment %}
+  Promo popup: a newsletter signup or promotion in a modal <dialog>, shown
+  once after a delay and then not again for the chosen number of days
+  (remembered in the shopper's browser). Off by default. When off, nothing
+  is rendered and no script loads. Opens straight away after a signup to
+  show the result. Rendered from layout/theme.liquid.
+
+  Popup style "Spin to win" (with at least two prize blocks): the shopper
+  signs up first, then spins a wheel once for one of the prizes. A theme
+  can't create discounts, so the prize is picked in the browser
+  (promo-spin.js) from the codes entered here, which are in the page
+  source. Its CSS and script load only in this style. The Spin tags below
+  sit inline so the Standard style renders exactly as before.
+{% endcomment %}
+
+{%- liquid
+  assign spin = false
+  if section.settings.style == 'spin' and section.blocks.size >= 2
+    assign spin = true
+  endif
+-%}
+{%- if section.settings.enable or request.design_mode -%}
+  {{ 'component-promo-popup.css' | asset_url | stylesheet_tag: media: 'print', onload: "this.media='all'" }}
+  <script src="{{ 'promo-popup.js' | asset_url }}" defer></script>{%- if spin %}
+  {{ 'component-promo-spin.css' | asset_url | stylesheet_tag: media: 'print', onload: "this.media='all'" }}
+  <script src="{{ 'promo-spin.js' | asset_url }}" defer></script>
+  {%- endif %}
+
+  <promo-popup
+    data-delay="{{ section.settings.delay }}"
+    data-days="{{ section.settings.frequency }}"
+    data-trigger="{{ section.settings.trigger | default: 'delay' }}"
+    data-scroll="{{ section.settings.scroll_percent | default: 40 }}"
+    data-session="{{ section.settings.once_per_session }}"
+    data-enabled="{{ section.settings.enable }}"
+    data-section-id="{{ section.id }}"
+  >
+    <dialog class="promo-popup promo-popup--{{ section.settings.position }} promo-popup--mobile-{{ section.settings.mobile_style | default: 'sheet' }} color-{{ section.settings.color_scheme }}{% if spin %} promo-popup--spin{% endif %}{% if section.settings.image and spin == false %} promo-popup--image{% endif %}" aria-labelledby="PromoPopup-title" data-scroll-lock>
+      <button type="button" class="icon-button promo-popup__close" data-popup-close aria-label="{{ 'general.popup.close' | t }}">
+        {{- 'icon-close.svg' | inline_asset_content -}}
+      </button>
+      {%- if spin -%}
+        {%- liquid
+          # Half the slice angle as 100 × sin and 100 × cos: Liquid has no trigonometry.
+          case section.blocks.size
+            when 2
+              assign half_x = '100'
+              assign half_y = '0'
+            when 3
+              assign half_x = '86.603'
+              assign half_y = '50'
+            when 4
+              assign half_x = '70.711'
+              assign half_y = '70.711'
+            when 5
+              assign half_x = '58.779'
+              assign half_y = '80.902'
+            when 6
+              assign half_x = '50'
+              assign half_y = '86.603'
+            when 7
+              assign half_x = '43.388'
+              assign half_y = '90.097'
+            else
+              assign half_x = '38.268'
+              assign half_y = '92.388'
+          endcase
+          assign slice_angle = 360.0 | divided_by: section.blocks.size
+        -%}
+        <div class="promo-spin__media" aria-hidden="true">
+          <div class="promo-spin__dial">
+            <svg class="promo-spin__wheel" data-spin-wheel viewBox="-102 -102 204 204">
+              {%- for block in section.blocks -%}
+                {%- liquid
+                  assign rotation = forloop.index0 | times: slice_angle | round: 3
+                  assign label = block.settings.label | truncate: 16
+                  assign label_class = ''
+                  assign label_length = ''
+                  if label.size > 9
+                    assign label_class = ' class="promo-spin__label--long"'
+                  endif
+                  # Squeeze only labels that would run into the hub.
+                  if label.size > 12
+                    assign label_length = ' textLength="68" lengthAdjust="spacingAndGlyphs"'
+                  endif
+                -%}
+                <g
+                  class="promo-spin__slice color-{{ block.settings.color_scheme }}"
+                  transform="rotate({{ rotation }})"
+                  data-prize
+                  data-label="{{ block.settings.label | escape }}"
+                  data-code="{{ block.settings.code | strip | escape }}"
+                  data-weight="{{ block.settings.weight }}"
+                  {{ block.shopify_attributes }}
+                >
+                  <path d="M0 0L-{{ half_x }} -{{ half_y }}A100 100 0 0 1 {{ half_x }} -{{ half_y }}Z"/>
+                  <text x="88" y="0" transform="rotate(-90)" text-anchor="end" dominant-baseline="central"{{ label_class }}{{ label_length }}>
+                    {{- label | escape -}}
+                  </text>
+                </g>
+              {%- endfor -%}
+              <circle class="promo-spin__rim" r="100"/>
+              <circle class="promo-spin__hub" r="12"/>
+            </svg>
+            <svg class="promo-spin__pointer" viewBox="0 0 24 24">
+              <path d="M2 2h20L12 22Z"/>
+            </svg>
+          </div>
+        </div>
+      {%- elsif section.settings.image -%}
+        <div class="promo-popup__media" aria-hidden="true">
+          {{
+            section.settings.image
+            | image_url: width: 900
+            | image_tag: widths: '450, 600, 900', sizes: '(min-width: 750px) 22rem, 100vw', loading: 'lazy', alt: ''
+          }}
+        </div>
+      {%- endif -%}
+      <div class="promo-popup__content stack">
+        <h2 class="h2" id="PromoPopup-title">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="rte text-muted">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if spin -%}
+          {%- liquid
+            assign signup_label = 'general.popup.spin.signup' | t
+            if section.settings.signup_label != blank
+              assign signup_label = section.settings.signup_label
+            endif
+          -%}
+          <promo-spin
+            class="promo-spin stack"
+            data-root="{{ routes.root_url }}"
+            data-cart="{{ routes.cart_url }}"
+            data-won="{{ 'general.popup.spin.won' | t: prize: '[prize]', code: '[code]' | escape }}"
+            data-lost="{{ 'general.popup.spin.lost' | t | escape }}"
+            data-spinning="{{ 'general.popup.spin.spinning' | t | escape }}"
+            data-copied="{{ 'general.popup.spin.copied' | t | escape }}"
+            data-copy-failed="{{ 'general.popup.spin.copy_failed' | t | escape }}"
+          >
+            <div class="visually-hidden">
+              <p>{{ 'general.popup.spin.prizes' | t }}</p>
+              <ul>
+                {%- for block in section.blocks -%}
+                  <li>{{ block.settings.label | escape }}</li>
+                {%- endfor -%}
+              </ul>
+            </div>
+            {% render 'newsletter-form', id: 'popup', button_label: signup_label %}
+            <div class="promo-spin__ready stack" data-spin-ready hidden>
+              <p>{{ 'general.popup.spin.ready' | t }}</p>
+              <button type="button" class="button" data-spin-button>{{ 'general.popup.spin.spin' | t }}</button>
+            </div>
+            <div class="promo-spin__message h4" role="status" tabindex="-1" data-spin-message></div>
+            <div class="promo-spin__result stack" data-spin-result hidden>
+              <p class="text-small text-muted">{{ 'general.popup.spin.code_label' | t }}</p>
+              <div class="promo-spin__code-row">
+                <code class="promo-spin__code" data-spin-code></code>
+                <button type="button" class="button button--secondary" data-spin-copy>{{ 'general.popup.spin.copy' | t }}</button>
+              </div>
+              <a class="button" href="{{ routes.cart_url }}" data-spin-apply>{{ 'general.popup.spin.apply' | t }}</a>
+            </div>
+            <p class="visually-hidden" role="status" data-spin-copy-status></p>
+          </promo-spin>
+        {%- elsif section.settings.show_newsletter -%}
+          {% render 'newsletter-form', id: 'popup' %}
+        {%- endif -%}
+        {%- if section.settings.button_label != blank and spin == false -%}
+          <a class="button" href="{{ section.settings.link | default: routes.all_products_collection_url }}" data-popup-close>
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </dialog>
+  </promo-popup>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.promo_popup.name",
+  "class": "section-promo-popup",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "checkbox", "id": "enable", "label": "t:sections.promo_popup.settings.enable.label", "info": "t:sections.promo_popup.settings.enable.info", "default": false },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.promo_popup.settings.style.label",
+      "info": "t:sections.promo_popup.settings.style.info",
+      "options": [
+        { "value": "standard", "label": "t:sections.promo_popup.settings.style.options__standard.label" },
+        { "value": "spin", "label": "t:sections.promo_popup.settings.style.options__spin.label" }
+      ],
+      "default": "standard"
+    },
+    { "type": "image_picker", "id": "image", "label": "t:sections.promo_popup.settings.image.label", "visible_if": "{{ section.settings.style == 'standard' }}" },
+    { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "Join our list" },
+    { "type": "richtext", "id": "text", "label": "t:sections.promo_popup.settings.text.label", "default": "<p>Hear about new arrivals and offers first.</p>" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "t:sections.promo_popup.settings.show_newsletter.label", "default": true, "visible_if": "{{ section.settings.style == 'standard' }}" },
+    { "type": "text", "id": "button_label", "label": "t:sections.promo_popup.settings.button_label.label", "visible_if": "{{ section.settings.style == 'standard' }}" },
+    { "type": "url", "id": "link", "label": "t:sections.promo_popup.settings.link.label", "visible_if": "{{ section.settings.style == 'standard' }}" },
+    { "type": "text", "id": "signup_label", "label": "t:sections.promo_popup.settings.signup_label.label", "info": "t:sections.promo_popup.settings.signup_label.info", "visible_if": "{{ section.settings.style == 'spin' }}" },
+    {
+      "type": "select", "id": "trigger", "label": "t:sections.promo_popup.settings.trigger.label", "info": "t:sections.promo_popup.settings.trigger.info",
+      "options": [
+        { "value": "delay", "label": "t:sections.promo_popup.settings.trigger.options__delay.label" },
+        { "value": "scroll", "label": "t:sections.promo_popup.settings.trigger.options__scroll.label" },
+        { "value": "exit", "label": "t:sections.promo_popup.settings.trigger.options__exit.label" }
+      ],
+      "default": "delay"
+    },
+    { "type": "range", "id": "scroll_percent", "label": "t:sections.promo_popup.settings.scroll_percent.label", "min": 10, "max": 90, "step": 10, "unit": "%", "default": 40, "visible_if": "{{ section.settings.trigger != 'delay' }}" },
+    { "type": "checkbox", "id": "once_per_session", "label": "t:sections.promo_popup.settings.once_per_session.label", "info": "t:sections.promo_popup.settings.once_per_session.info", "default": true },
+    {
+      "type": "select", "id": "mobile_style", "label": "t:sections.promo_popup.settings.mobile_style.label",
+      "options": [
+        { "value": "sheet", "label": "t:sections.promo_popup.settings.mobile_style.options__sheet.label" },
+        { "value": "center", "label": "t:sections.promo_popup.settings.mobile_style.options__center.label" }
+      ],
+      "default": "sheet"
+    },
+    { "type": "range", "id": "delay", "label": "t:sections.promo_popup.settings.delay.label", "visible_if": "{{ section.settings.trigger == 'delay' }}", "min": 3, "max": 60, "step": 1, "unit": "s", "default": 10 },
+    { "type": "range", "id": "frequency", "label": "t:sections.promo_popup.settings.frequency.label", "info": "t:sections.promo_popup.settings.frequency.info", "min": 1, "max": 90, "step": 1, "unit": "d", "default": 14 },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "t:sections.promo_popup.settings.position.label",
+      "options": [
+        { "value": "top", "label": "t:sections.promo_popup.settings.position.options__top.label" },
+        { "value": "center", "label": "t:sections.promo_popup.settings.position.options__center.label" },
+        { "value": "bottom", "label": "t:sections.promo_popup.settings.position.options__bottom.label" }
+      ],
+      "default": "center"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "prize",
+      "name": "t:sections.promo_popup.blocks.prize.name",
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:sections.promo_popup.blocks.prize.settings.label.label", "info": "t:sections.promo_popup.blocks.prize.settings.label.info", "default": "10% off" },
+        { "type": "text", "id": "code", "label": "t:sections.promo_popup.blocks.prize.settings.code.label", "info": "t:sections.promo_popup.blocks.prize.settings.code.info" },
+        { "type": "range", "id": "weight", "label": "t:sections.promo_popup.blocks.prize.settings.weight.label", "info": "t:sections.promo_popup.blocks.prize.settings.weight.info", "min": 0, "max": 100, "step": 5, "default": 20 },
+        { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.promo_popup.blocks.prize.settings.color_scheme.label", "info": "t:sections.promo_popup.blocks.prize.settings.color_scheme.info", "default": "scheme-3" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "prize", "settings": { "label": "10% off", "code": "SPIN10", "weight": 15, "color_scheme": "scheme-3" } },
+      { "type": "prize", "settings": { "label": "Free shipping", "code": "SPINSHIP", "weight": 20, "color_scheme": "scheme-4" } },
+      { "type": "prize", "settings": { "label": "5% off", "code": "SPIN5", "weight": 30, "color_scheme": "scheme-5" } },
+      { "type": "prize", "settings": { "label": "Try again", "code": "", "weight": 15, "color_scheme": "scheme-2" } },
+      { "type": "prize", "settings": { "label": "15% off", "code": "SPIN15", "weight": 5, "color_scheme": "scheme-6" } },
+      { "type": "prize", "settings": { "label": "Next time", "code": "", "weight": 15, "color_scheme": "scheme-7" } }
+    ]
+  }
+}
+{% endschema %}

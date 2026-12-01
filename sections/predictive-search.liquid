@@ -1,0 +1,100 @@
+{% comment %}
+  Predictive search results, requested by assets/search.js from
+  /search/suggest?section_id=predictive-search. Products with images,
+  suggested queries, collections, pages and articles.
+{% endcomment %}
+
+{%- liquid
+  assign terms = predictive_search.terms
+  assign safe_terms = terms | escape
+  assign r = predictive_search.resources
+  assign total = r.products.size | plus: r.collections.size | plus: r.pages.size | plus: r.articles.size
+-%}
+
+<div class="search-results" data-search-results data-count="{{ total }}">
+  {%- if predictive_search.performed -%}
+    {%- if total == 0 and r.queries.size == 0 -%}
+      <div class="search-results__empty stack">
+        <p class="h4">{{ 'search.no_results_html' | t: terms: safe_terms }}</p>
+        <p class="text-muted">{{ 'search.no_results_hint' | t }}</p>
+      </div>
+    {%- else -%}
+      {%- if r.queries.size > 0 -%}
+        <div class="search-results__group">
+          <h2 class="search-results__heading label">{{ 'search.suggestions' | t }}</h2>
+          <ul class="search-chips" role="list">
+            {%- for query in r.queries -%}
+              <li>
+                <a class="search-chip" href="{{ query.url }}">{{ query.styled_text }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- if r.products.size > 0 -%}
+        <div class="search-results__group">
+          <h2 class="search-results__heading label">{{ 'search.products' | t }}</h2>
+          <ul class="search-results__products" role="list">
+            {%- for item in r.products -%}
+              <li>
+                <a class="search-product" href="{{ item.url }}">
+                  <span class="search-product__media media">
+                    {%- if item.featured_media -%}
+                      {{
+                        item.featured_media.preview_image
+                        | image_url: width: 400
+                        | image_tag: widths: '200, 300, 400', sizes: '(min-width: 990px) 15vw, 40vw', loading: 'lazy', alt: ''
+                      }}
+                    {%- else -%}
+                      {% render 'placeholder-svg', name: 'product-apparel-1' %}
+                    {%- endif -%}
+                  </span>
+                  <span class="search-product__title">{{ item.title | escape }}</span>
+                  {% render 'price', product: item, show_range: true %}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- if r.collections.size > 0 -%}
+        <div class="search-results__group">
+          <h2 class="search-results__heading label">{{ 'search.collections' | t }}</h2>
+          <ul class="search-chips" role="list">
+            {%- for item in r.collections -%}
+              <li><a class="search-chip search-chip--outline" href="{{ item.url }}">{{ item.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- if r.pages.size > 0 -%}
+        <div class="search-results__group">
+          <h2 class="search-results__heading label">{{ 'search.pages' | t }}</h2>
+          <ul class="search-chips" role="list">
+            {%- for item in r.pages -%}
+              <li><a class="search-chip search-chip--outline" href="{{ item.url }}">{{ item.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- if r.articles.size > 0 -%}
+        <div class="search-results__group">
+          <h2 class="search-results__heading label">{{ 'search.articles' | t }}</h2>
+          <ul class="search-chips" role="list">
+            {%- for item in r.articles -%}
+              <li><a class="search-chip search-chip--outline" href="{{ item.url }}">{{ item.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      <a class="button search-results__all" href="{{ routes.search_url }}?q={{ terms | url_encode }}&amp;options%5Bprefix%5D=last">
+        {{- 'search.view_all' | t: terms: safe_terms -}}
+      </a>
+    {%- endif -%}
+  {%- endif -%}
+</div>

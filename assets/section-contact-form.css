@@ -1,0 +1,131 @@
+/* Contact form section. */
+.contact-form__inner {
+  --stack-gap: 1.5rem;
+  max-inline-size: 40rem;
+}
+
+.contact-form__status {
+  padding: 0.75rem 1rem;
+  border: var(--border-width, 1px) solid currentColor;
+  border-radius: var(--radius-input);
+}
+
+.contact-form__status :is(p, ul) {
+  margin: 0;
+}
+
+.contact-form__status ul {
+  padding-inline-start: 1.25em;
+}
+
+.contact-form__status a {
+  color: inherit;
+}
+
+.contact-form__check {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-block-size: 2.75rem;
+}
+
+.contact-form__check input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+  accent-color: var(--color-foreground);
+}
+
+.contact-form__body {
+  --stack-gap: 1.5rem;
+}
+
+.contact-form__intro {
+  --stack-gap: 0.75rem;
+}
+
+.contact-form__intro > :is(h2, .rte) {
+  margin: 0;
+}
+
+.contact-form__required {
+  color: color-mix(in srgb, #d72c0d 70%, var(--color-foreground));
+}
+
+/* Support hub: a centred narrow column with Contact / FAQ tabs. */
+.contact-form--support_hub .contact-form__inner {
+  --stack-gap: 2rem;
+}
+
+.contact-form--support_hub .contact-form__intro {
+  text-align: center;
+}
+
+.contact-form--support_hub .field > label {
+  font-size: 0.8125rem;
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contact-form--support_hub .contact-form__form .textarea[name='contact[body]'] {
+  min-block-size: 12rem;
+}
+
+.contact-form__tablist {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  border-block-end: var(--border-width, 1px) solid var(--color-border);
+}
+
+.contact-form__tab {
+  min-block-size: 3rem;
+  padding: 0.75rem 1rem;
+  margin-block-end: calc(var(--border-width, 1px) * -1);
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  font-weight: var(--font-body-weight-bold);
+  cursor: pointer;
+}
+
+.contact-form__tab:hover,
+.contact-form__tab[aria-selected='true'] {
+  color: var(--color-foreground);
+}
+
+.contact-form__tab[aria-selected='true'] {
+  border-block-end-color: var(--color-foreground);
+}
+
+.contact-form__tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.contact-form__panel[hidden] {
+  display: none;
+}
+
+.contact-form__panel-heading {
+  margin: 0 0 1rem;
+}
+
+.js .contact-form__panel-heading {
+  display: none;
+}
+
+/* Without JavaScript the tabs can't switch: hide them, show both panels. */
+.no-js .contact-form__tablist {
+  display: none;
+}
+
+.no-js .contact-form__panel[hidden] {
+  display: block;
+}
+
+.js .contact-form__panel .faq__item:first-child {
+  border-block-start: 0;
+}

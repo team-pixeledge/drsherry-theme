@@ -1,0 +1,133 @@
+{% doc %}
+  Product badges, in priority order: sold out (if enabled), pre-order, sale, low stock,
+  best seller, new arrival, then custom badges from "badge:" tags. Shows at most the
+  "Badges per product" setting. Every badge comes from real product data
+  (stock, prices, publish date, collections, tags), never invented urgency.
+
+  @param {product} product - The product
+  @param {string} [class] - Extra class for the wrapper
+
+  @example
+  {% render 'product-badges', product: product %}
+{% enddoc %}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign limit = settings.badge_limit
+  assign shown = 0
+-%}
+
+{%- capture badges -%}
+  {%- if product.available == false and settings.badge_sold_out_enable -%}
+    <span class="badge badge--sold-out">{{ 'products.product.sold_out' | t }}</span>
+    {%- assign shown = shown | plus: 1 -%}
+  {%- endif -%}
+
+  {%- if shown < limit and settings.preorder_enable -%}
+    {%- liquid
+      assign preorder = false
+      if variant.available and variant.inventory_management == 'shopify' and variant.inventory_policy == 'continue' and variant.inventory_quantity <= 0
+        assign preorder = true
+      endif
+    -%}
+    {%- if preorder -%}
+      <span class="badge badge--custom">{{ 'products.product.preorder' | t }}</span>
+      {%- assign shown = shown | plus: 1 -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if shown < limit and variant.compare_at_price > variant.price and settings.sale_badge != 'none' -%}
+    {%- liquid
+      case settings.sale_badge
+        when 'percent'
+          assign saving = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round
+          assign label = 'products.product.save_percent' | t: percent: saving
+        when 'amount'
+          assign saving = variant.compare_at_price | minus: variant.price | money
+          assign label = 'products.product.save_amount' | t: amount: saving
+        else
+          assign label = 'products.product.on_sale' | t
+      endcase
+    -%}
+    <span class="badge badge--sale">{{ label }}</span>
+    {%- assign shown = shown | plus: 1 -%}
+  {%- endif -%}
+
+  {%- if shown < limit and settings.badge_low_stock_enable and product.available -%}
+    {%- liquid
+      assign stock = 0
+      assign tracked = false
+      for v in product.variants
+        if v.inventory_management == 'shopify' and v.inventory_policy == 'deny'
+          assign tracked = true
+          if v.inventory_quantity > 0
+            assign stock = stock | plus: v.inventory_quantity
+          endif
+        else
+          assign tracked = false
+          break
+        endif
+      endfor
+    -%}
+    {%- if tracked and stock > 0 and stock <= settings.badge_low_stock_threshold -%}
+      <span class="badge badge--low-stock">{{ 'products.product.low_stock' | t: count: stock }}</span>
+      {%- assign shown = shown | plus: 1 -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if shown < limit and settings.badge_bestseller_enable -%}
+    {%- liquid
+      assign is_bestseller = false
+      if product.tags contains 'bestseller' or product.tags contains 'Bestseller' or product.tags contains 'best-seller'
+        assign is_bestseller = true
+      elsif settings.badge_bestseller_collection != blank
+        assign collection_ids = product.collections | map: 'id'
+        if collection_ids contains settings.badge_bestseller_collection.id
+          assign is_bestseller = true
+        endif
+      endif
+    -%}
+    {%- if is_bestseller -%}
+      <span class="badge badge--bestseller">{{ 'products.product.bestseller' | t }}</span>
+      {%- assign shown = shown | plus: 1 -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if shown < limit and settings.badge_new_enable and product.available -%}
+    {%- liquid
+      assign is_new = false
+      if product.tags contains 'new' or product.tags contains 'New'
+        assign is_new = true
+      elsif settings.badge_new_days > 0 and product.published_at
+        assign now_s = 'now' | date: '%s' | plus: 0
+        assign published_s = product.published_at | date: '%s' | plus: 0
+        assign age_days = now_s | minus: published_s | divided_by: 86400
+        if age_days <= settings.badge_new_days
+          assign is_new = true
+        endif
+      endif
+    -%}
+    {%- if is_new -%}
+      <span class="badge badge--new">{{ 'products.product.new' | t }}</span>
+      {%- assign shown = shown | plus: 1 -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if settings.badge_custom_enable -%}
+    {%- for tag in product.tags -%}
+      {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+      {%- assign prefix = tag | slice: 0, 6 | downcase -%}
+      {%- if prefix == 'badge:' -%}
+        {%- assign custom = tag | slice: 6, 60 | strip -%}
+        {%- if custom != blank -%}
+          <span class="badge badge--custom">{{ custom | escape }}</span>
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if badges != blank -%}
+  <div class="product-badges {{ class }}">{{ badges }}</div>
+{%- endif -%}

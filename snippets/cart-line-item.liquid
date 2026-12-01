@@ -1,0 +1,140 @@
+{% doc %}
+  One line of the cart drawer and the cart page: image, title, options, selling plan, custom
+  properties, prices with discounts (and the price each when there are
+  several), quantity stepper and remove button.
+  The gift wrap line (Theme settings > Cart) has no stepper: it's one wrap
+  per order, added and removed with the cart's gift wrap checkbox.
+
+  @param {object} item - The cart line item
+  @param {number} index - 1-based line number, used for unique ids
+
+  @example
+  {% render 'cart-line-item', item: item, index: forloop.index %}
+{% enddoc %}
+
+{%- liquid
+  assign item_id = 'CartLine-' | append: index
+  assign title = item.product.title | escape
+  assign is_gift_wrap = false
+  if settings.gift_wrap_product != blank and item.product_id == settings.gift_wrap_product.id and item.properties['_gift_wrap'] != blank
+    assign is_gift_wrap = true
+  endif
+-%}
+
+<li class="cart-line" data-line="{{ index }}" data-key="{{ item.key }}">
+  <a class="cart-line__media media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+    {%- if item.image -%}
+      {{
+        item.image
+        | image_url: width: 240
+        | image_tag: widths: '120, 180, 240', sizes: '96px', loading: 'lazy', alt: item.image.alt
+      }}
+    {%- endif -%}
+  </a>
+
+  <div class="cart-line__details">
+    <a class="cart-line__title" href="{{ item.url }}" id="{{ item_id }}-title">{{ item.product.title }}</a>
+
+    {%- unless item.product.has_only_default_variant -%}
+      <p class="cart-line__meta text-small text-muted">
+        {%- for option in item.options_with_values -%}
+          <span>{{ option.name }}: {{ option.value }}</span>
+          {%- unless forloop.last %} / {% endunless -%}
+        {%- endfor -%}
+      </p>
+    {%- endunless -%}
+
+    {%- if item.selling_plan_allocation -%}
+      <p class="cart-line__meta text-small text-muted">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+    {%- endif -%}
+
+    {%- for property in item.properties -%}
+      {%- assign first_character = property.first | slice: 0 -%}
+      {%- if property.last != blank and first_character != '_' -%}
+        {%- comment -%} A file uploaded with the product (app or form field) links to the file. {%- endcomment -%}
+        <p class="cart-line__meta text-small text-muted">
+          {{- property.first }}:
+          {% if property.last contains '/uploads/' -%}
+            <a href="{{ property.last }}">{{ property.last | split: '/' | last }}</a>
+          {%- else -%}
+            {{ property.last }}
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if item.unit_price_measurement -%}
+      <p class="cart-line__meta text-small text-muted">
+        {{ item.unit_price | money }}/
+        {%- if item.unit_price_measurement.reference_value != 1 -%}
+          {{- item.unit_price_measurement.reference_value -}}
+        {%- endif -%}
+        {{ item.unit_price_measurement.reference_unit }}
+      </p>
+    {%- endif -%}
+
+    {%- for discount in item.line_level_discount_allocations -%}
+      <p class="cart-line__discount text-small">{{ discount.discount_application.title }} (-{{ discount.amount | money }})</p>
+    {%- endfor -%}
+
+    <div class="cart-line__actions">
+      {%- if is_gift_wrap -%}
+        {%- comment -%} Keeps the no-JavaScript cart form's updates[] in line order. {%- endcomment -%}
+        <input type="hidden" name="updates[]" value="{{ item.quantity }}">
+      {%- else -%}
+      <div class="quantity" role="group" aria-labelledby="{{ item_id }}-quantity-label">
+        <span class="visually-hidden" id="{{ item_id }}-quantity-label">{{ 'cart.quantity_for' | t: title: title }}</span>
+        <button
+          type="button"
+          class="quantity__button"
+          data-quantity-change="-1"
+          aria-label="{{ 'cart.decrease' | t: title: title }}"
+          {% if item.quantity <= 1 %}
+            aria-disabled="true"
+          {% endif %}
+        >
+          {{- 'icon-minus.svg' | inline_asset_content -}}
+        </button>
+        <input
+          class="quantity__input"
+          type="number"
+          inputmode="numeric"
+          name="updates[]"
+          value="{{ item.quantity }}"
+          min="0"
+          {% if item.variant.quantity_rule.max != null %}
+            max="{{ item.variant.quantity_rule.max }}"
+          {% endif %}
+          step="{{ item.variant.quantity_rule.increment }}"
+          aria-labelledby="{{ item_id }}-quantity-label"
+          data-quantity-input
+        >
+        <button
+          type="button"
+          class="quantity__button"
+          data-quantity-change="1"
+          aria-label="{{ 'cart.increase' | t: title: title }}"
+        >
+          {{- 'icon-plus.svg' | inline_asset_content -}}
+        </button>
+      </div>
+      {%- endif -%}
+
+      <a class="button-link cart-line__remove text-small" href="{{ item.url_to_remove }}" data-remove>
+        {{ 'cart.remove' | t }}
+        <span class="visually-hidden">{{ item.product.title }}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="cart-line__price">
+    {%- if item.original_line_price != item.final_line_price -%}
+      <s class="text-small text-muted">{{ item.original_line_price | money }}</s>
+    {%- endif -%}
+    <span>{{ item.final_line_price | money }}</span>
+    {%- if item.quantity > 1 -%}
+      {%- assign unit_price = item.final_price | money -%}
+      <span class="text-small text-muted">{{ 'cart.price_each' | t: price: unit_price }}</span>
+    {%- endif -%}
+  </div>
+</li>

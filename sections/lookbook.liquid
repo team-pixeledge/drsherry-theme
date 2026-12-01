@@ -1,0 +1,310 @@
+{% comment %}
+  Lookbook: several looks, each an outfit photo with numbered dots on the
+  pieces and the matching product cards beside it (the Shop the look layout,
+  per look). A "Look" block starts a look; the "Product hotspot" blocks after
+  it belong to it, until the next look. Hotspots before the first look are
+  left out.
+
+  Layout: Slider (one look at a time in a scroll-snap row with arrows and
+  dots; assets/slideshow.js, autoplay off) or Stacked (looks one under
+  another, optionally alternating the image side). Dots, card highlighting
+  and quick add work as in Shop the look, without extra JavaScript.
+{% endcomment %}
+
+{% render 'section-stylesheet', file: 'component-product-card.css', index: section.index, location: section.location %}
+{% render 'product-card-assets', quick_add: section.settings.card_quick_add, quick_view: section.settings.card_quick_view %}
+{% render 'section-stylesheet', file: 'section-shop-the-look.css', index: section.index, location: section.location %}
+{% render 'section-stylesheet', file: 'section-lookbook.css', index: section.index, location: section.location %}
+{% render 'product-card-script' %}
+
+{%- liquid
+  assign layout = section.settings.layout
+  assign look_count = 0
+  for block in section.blocks
+    if block.type == 'look'
+      assign look_count = look_count | plus: 1
+    endif
+  endfor
+  if layout == 'slider' and look_count < 2
+    assign layout = 'stacked'
+  endif
+  assign label = section.settings.heading | default: 'Lookbook'
+-%}
+
+{%- if layout == 'slider' -%}
+  <script src="{{ 'slideshow.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+<div
+  class="section lookbook lookbook--{{ layout }} color-{{ section.settings.color_scheme }} full-width"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  {%- if section.settings.heading != blank or section.settings.text != blank -%}
+    <div class="page-width lookbook__intro stack">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="rte text-muted">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if layout == 'slider' -%}
+    <slide-show
+      class="lookbook__slider page-width"
+      role="region"
+      aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
+      aria-label="{{ label | escape }}"
+    >
+  {%- endif -%}
+
+  <div class="lookbook__looks{% if layout == 'slider' %} lookbook__track{% endif %}"{% if layout == 'slider' %} data-slides{% endif %}>
+    {%- assign look_number = 0 -%}
+    {%- for look in section.blocks -%}
+      {%- if look.type != 'look' -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- liquid
+        assign look_number = look_number | plus: 1
+        assign start = forloop.index
+        assign image = look.settings.image
+        assign image_alt = image.alt | default: look.settings.heading | default: ''
+        if look_number == 1 and section.index == 1
+          assign loading = 'eager'
+        else
+          assign loading = 'lazy'
+        endif
+        assign image_position = 'start'
+        if layout == 'stacked' and section.settings.alternate
+          assign remainder = look_number | modulo: 2
+          if remainder == 0
+            assign image_position = 'end'
+          endif
+        endif
+      -%}
+      <div
+        class="lookbook__look"
+        id="Look-{{ section.id }}-{{ look.id }}"
+        {% if layout == 'slider' %}
+          role="group"
+          aria-roledescription="{{ 'sections.slideshow.slide' | t }}"
+          aria-label="{{ 'sections.slideshow.slide_label' | t: number: look_number, count: look_count }}"
+        {% endif %}
+        {{ look.shopify_attributes }}
+      >
+        <div class="{% if layout == 'stacked' %}page-width {% endif %}look look--image-{{ image_position }}">
+          <div class="look__media media" style="aspect-ratio: {{ image.aspect_ratio | default: 0.8 }}">
+            {%- if image -%}
+              {{
+                image
+                | image_url: width: 1600
+                | image_tag: widths: '540, 720, 990, 1200, 1600', sizes: '(min-width: 990px) 55vw, 100vw', loading: loading, alt: image_alt
+              }}
+            {%- else -%}
+              {%- assign placeholder = look_number | modulo: 2 | plus: 1 | prepend: 'lifestyle-' -%}
+              {% render 'placeholder-svg', name: placeholder, class: 'look__placeholder' %}
+            {%- endif -%}
+            {%- assign dot_number = 0 -%}
+            {%- for block in section.blocks offset: start -%}
+              {%- if block.type == 'look' -%}
+                {%- break -%}
+              {%- endif -%}
+              {%- assign dot_number = dot_number | plus: 1 -%}
+              {%- assign dot_product = block.settings.product.title | default: dot_number -%}
+              <a
+                class="look__dot"
+                href="#LookItem-{{ section.id }}-{{ block.id }}"
+                style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%;"
+                aria-label="{{ 'sections.shop_the_look.dot' | t: number: dot_number, product: dot_product | escape }}"
+                {{ block.shopify_attributes }}
+              >
+                {{- dot_number -}}
+              </a>
+            {%- endfor -%}
+          </div>
+
+          <div class="look__content stack">
+            {%- if look.settings.heading != blank -%}
+              <h3 class="h3">{{ look.settings.heading | escape }}</h3>
+            {%- endif -%}
+            {%- if look.settings.text != blank -%}
+              <div class="rte text-muted">{{ look.settings.text }}</div>
+            {%- endif -%}
+            {%- if dot_number > 0 -%}
+              <ol class="look__products" role="list">
+                {%- assign card_number = 0 -%}
+                {%- for block in section.blocks offset: start -%}
+                  {%- if block.type == 'look' -%}
+                    {%- break -%}
+                  {%- endif -%}
+                  {%- assign card_number = card_number | plus: 1 -%}
+                  <li class="look__product" id="LookItem-{{ section.id }}-{{ block.id }}">
+                    <span class="look__number" aria-hidden="true">{{ card_number }}</span>
+                    {%- if block.settings.product != blank -%}
+                      {% render 'product-card', product: block.settings.product, sizes: '(min-width: 990px) 20vw, 50vw', image_ratio: section.settings.card_image_ratio, quick_add: section.settings.card_quick_add, quick_view: section.settings.card_quick_view, hover_image: section.settings.card_hover_image %}
+                    {%- else -%}
+                      {% render 'product-card', image_ratio: section.settings.card_image_ratio, quick_add: section.settings.card_quick_add, quick_view: section.settings.card_quick_view, hover_image: section.settings.card_hover_image %}
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ol>
+            {%- endif -%}
+            {%- if section.settings.show_add_all and dot_number > 0 -%}
+              {%- assign add_all_id = section.id | append: '-' | append: look.id -%}
+              {% render 'look-add-all', blocks: section.blocks, offset: start, id: add_all_id %}
+            {%- endif -%}
+            {%- if look.settings.link_label != blank and look.settings.link != blank -%}
+              <a class="link lookbook__link" href="{{ look.settings.link }}">{{ look.settings.link_label | escape }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if layout == 'slider' -%}
+      <div class="lookbook__controls">
+        <button type="button" class="icon-button lookbook__arrow lookbook__arrow--prev" data-slide-prev aria-label="{{ 'sections.slideshow.previous' | t }}">
+          {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+        </button>
+        <div class="lookbook__dots">
+          {%- assign dot_index = 0 -%}
+          {%- for look in section.blocks -%}
+            {%- if look.type == 'look' -%}
+              {%- assign dot_label_number = dot_index | plus: 1 -%}
+              <button
+                type="button"
+                class="lookbook__dot"
+                data-slide-to="{{ dot_index }}"
+                aria-controls="Look-{{ section.id }}-{{ look.id }}"
+                aria-label="{{ 'sections.slideshow.go_to' | t: number: dot_label_number }}"
+                {% if dot_index == 0 %}
+                  aria-current="true"
+                {% endif %}
+              ></button>
+              {%- assign dot_index = dot_index | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        <button type="button" class="icon-button lookbook__arrow" data-slide-next aria-label="{{ 'sections.slideshow.next' | t }}">
+          {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+        </button>
+      </div>
+    </slide-show>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.lookbook.name",
+  "class": "section-lookbook",
+  "max_blocks": 42,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "Lookbook" },
+    { "type": "richtext", "id": "text", "label": "t:sections.shop_the_look.settings.text.label" },
+    {
+      "type": "select", "id": "heading_size", "label": "t:sections.all.heading_size.label",
+      "options": [
+        { "value": "h3", "label": "t:sections.all.heading_size.options__small.label" },
+        { "value": "h2", "label": "t:sections.all.heading_size.options__medium.label" },
+        { "value": "h1", "label": "t:sections.all.heading_size.options__large.label" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.lookbook.settings.layout.label",
+      "info": "t:sections.lookbook.settings.layout.info",
+      "options": [
+        { "value": "slider", "label": "t:sections.lookbook.settings.layout.options__slider.label" },
+        { "value": "stacked", "label": "t:sections.lookbook.settings.layout.options__stacked.label" }
+      ],
+      "default": "slider"
+    },
+    { "type": "checkbox", "id": "alternate", "label": "t:sections.lookbook.settings.alternate.label", "default": true },
+    { "type": "checkbox", "id": "show_add_all", "label": "t:sections.shop_the_look.settings.show_add_all.label", "info": "t:sections.shop_the_look.settings.show_add_all.info", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" },
+    { "type": "header", "content": "t:sections.all.header__product_cards.content", "info": "t:sections.all.header__product_cards.info" },
+    {
+      "type": "select", "id": "card_image_ratio", "label": "t:settings_schema.product_cards.settings.card_image_ratio.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "portrait", "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__portrait.label" },
+        { "value": "square", "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__square.label" },
+        { "value": "natural", "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__natural.label" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select", "id": "card_quick_add", "label": "t:settings_schema.product_cards.settings.quick_add.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "sizes", "label": "t:settings_schema.product_cards.settings.quick_add.options__sizes.label" },
+        { "value": "button", "label": "t:settings_schema.product_cards.settings.quick_add.options__button.label" },
+        { "value": "none", "label": "t:settings_schema.product_cards.settings.quick_add.options__none.label" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select", "id": "card_quick_view", "label": "t:sections.all.card_quick_view.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "show", "label": "t:sections.all.card_override.options__show.label" },
+        { "value": "hide", "label": "t:sections.all.card_override.options__hide.label" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select", "id": "card_hover_image", "label": "t:sections.all.card_hover_image.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "show", "label": "t:sections.all.card_override.options__show.label" },
+        { "value": "hide", "label": "t:sections.all.card_override.options__hide.label" }
+      ],
+      "default": "theme"
+    },
+    { "type": "header", "content": "t:sections.all.header__spacing.content" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.all.padding_top.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.all.padding_bottom.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "t:sections.lookbook.blocks.look.name",
+      "settings": [
+        { "type": "paragraph", "content": "t:sections.lookbook.blocks.look.settings.paragraph.content" },
+        { "type": "image_picker", "id": "image", "label": "t:sections.shop_the_look.settings.image.label" },
+        { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "Look" },
+        { "type": "richtext", "id": "text", "label": "t:sections.shop_the_look.settings.text.label" },
+        { "type": "text", "id": "link_label", "label": "t:sections.lookbook.blocks.look.settings.link_label.label" },
+        { "type": "url", "id": "link", "label": "t:sections.lookbook.blocks.look.settings.link.label" }
+      ]
+    },
+    {
+      "type": "hotspot",
+      "name": "t:sections.shop_the_look.blocks.hotspot.name",
+      "settings": [
+        { "type": "product", "id": "product", "label": "t:sections.shop_the_look.blocks.hotspot.settings.product.label" },
+        { "type": "range", "id": "x", "label": "t:sections.shop_the_look.blocks.hotspot.settings.x.label", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "y", "label": "t:sections.shop_the_look.blocks.hotspot.settings.y.label", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.lookbook.name",
+      "blocks": [
+        { "type": "look", "settings": { "heading": "Look 1" } },
+        { "type": "hotspot", "settings": { "x": 45, "y": 28 } },
+        { "type": "hotspot", "settings": { "x": 52, "y": 62 } },
+        { "type": "look", "settings": { "heading": "Look 2" } },
+        { "type": "hotspot", "settings": { "x": 50, "y": 30 } },
+        { "type": "hotspot", "settings": { "x": 48, "y": 70 } }
+      ]
+    }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

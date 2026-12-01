@@ -1,0 +1,30 @@
+{% doc %}
+  Loads the product card script and the quick view drawer for a section that
+  turns quick add or quick view on for its own cards while the theme
+  settings have both off (otherwise product-card-script and the layout's
+  drawer cover it). The script is a module (runs once per page) and the
+  drawer script uses the first drawer on the page, so two such sections on
+  one page are fine.
+
+  @param {string} [quick_add] - The section's quick add override (sizes, button, none, theme)
+  @param {string} [quick_view] - The section's quick view override (show, hide, theme)
+
+  @example
+  {% render 'product-card-assets', quick_add: section.settings.card_quick_add, quick_view: section.settings.card_quick_view %}
+{% enddoc %}
+
+{%- liquid
+  assign theme_loads = false
+  if settings.quick_add != 'none' or settings.card_quick_view
+    assign theme_loads = true
+  endif
+  assign needs = false
+  if quick_add == 'sizes' or quick_add == 'button' or quick_view == 'show'
+    assign needs = true
+  endif
+-%}
+
+{%- if needs and theme_loads == false -%}
+  {% render 'product-card-script', force: true %}
+  {% render 'quick-add-drawer' %}
+{%- endif -%}

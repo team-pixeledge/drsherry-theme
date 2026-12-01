@@ -1,0 +1,35 @@
+{% doc %}
+  Empty quick view / quick add drawer, filled on demand by
+  assets/product-card.js: from a card's quick view button, or for products
+  that need more than a size choice. Markup only: its CSS (data-styles) and
+  the product scripts load the first time it opens.
+
+  @example
+  {% render 'quick-add-drawer' %}
+{% enddoc %}
+
+{%- liquid
+  # Its styles load when it first opens (product-card.js), not on every page.
+  assign drawer_styles = 'section-product.css' | asset_url
+  unless settings.cart_type == 'drawer'
+    assign cart_drawer_css = 'section-cart-drawer.css' | asset_url
+    assign quantity_css = 'component-quantity.css' | asset_url
+    assign drawer_styles = drawer_styles | append: ' ' | append: cart_drawer_css | append: ' ' | append: quantity_css
+  endunless
+-%}
+
+<quick-add-drawer
+  data-styles="{{ drawer_styles }}"
+  data-product-info-src="{{ 'product-info.js' | asset_url }}"
+  data-product-form-src="{{ 'product-form.js' | asset_url }}"
+>
+  <dialog class="quick-add-drawer cart-drawer" aria-label="{{ 'products.product.quick_view' | t }}" data-scroll-lock>
+    <div class="quick-add-drawer__header cart-drawer__header">
+      <p class="h4">{{ 'products.product.quick_view' | t }}</p>
+      <button type="button" class="cart-drawer__close" data-quick-add-close aria-label="{{ 'products.product.close_quick_add' | t }}">
+        {{- 'icon-close.svg' | inline_asset_content -}}
+      </button>
+    </div>
+    <div class="quick-add-drawer__content" data-quick-add-content></div>
+  </dialog>
+</quick-add-drawer>

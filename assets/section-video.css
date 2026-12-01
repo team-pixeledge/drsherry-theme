@@ -1,0 +1,118 @@
+/* Video section (sections/video.liquid). */
+.video-section {
+  --stack-gap: 1.5rem;
+}
+
+.video-section__intro {
+  --stack-gap: 0.75rem;
+  max-inline-size: 44rem;
+}
+
+.video-section__intro > * {
+  margin: 0;
+}
+
+.video-section__player {
+  display: block;
+  aspect-ratio: var(--video-ratio, 1.7778);
+}
+
+/* Full width: edge to edge, no rounded corners. */
+.video-section__player--full {
+  border-radius: 0;
+}
+
+.video-section__cover,
+.video-section__player > :is(video, iframe) {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+.video-section__player > video {
+  object-fit: contain;
+  background-color: #000;
+}
+
+.video-section__cover > :is(img, svg) {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.video-section__placeholder {
+  fill: rgb(var(--color-foreground-rgb) / 0.3);
+}
+
+/* A big round play button in the middle; the photo dims slightly on hover. */
+.video-section__play {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: grid;
+  place-items: center;
+  inline-size: clamp(4rem, 9vw, 6rem);
+  block-size: clamp(4rem, 9vw, 6rem);
+  translate: -50% -50%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.25);
+  cursor: pointer;
+  transition: scale 0.2s ease;
+}
+
+[dir='rtl'] .video-section__play {
+  translate: 50% -50%;
+}
+
+.video-section__play svg {
+  inline-size: 35%;
+  block-size: 35%;
+  margin-inline-start: 8%;
+}
+
+.video-section__play:hover {
+  scale: 1.08;
+}
+
+.video-section__cover::after {
+  position: absolute;
+  inset: 0;
+  background-color: rgb(0 0 0 / 0);
+  content: '';
+  pointer-events: none;
+  transition: background-color 0.2s ease;
+}
+
+.video-section__cover:has(.video-section__play:hover)::after {
+  background-color: rgb(0 0 0 / 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-section__play,
+  .video-section__cover::after {
+    transition: none;
+  }
+}
+
+html[data-a11y-motion='reduce'] .video-section__play,
+html[data-a11y-motion='reduce'] .video-section__cover::after {
+  transition: none;
+}
+
+/* Without JavaScript the uploaded video replaces the cover. */
+.no-js .video-section__cover:has(+ template + noscript) {
+  display: none;
+}
+
+.video-section__noscript {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}

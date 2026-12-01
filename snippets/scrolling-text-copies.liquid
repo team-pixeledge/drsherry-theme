@@ -1,0 +1,31 @@
+{% doc %}
+  How many copies of the phrases one half of a scrolling-text track needs to
+  be wider than a wide screen (2800 px). The track holds two equal halves and
+  moves by 50%, so with too little text the loop shows blank space after the
+  last phrase. Estimated from the text length with a deliberately small
+  character width, so it errs towards an extra copy. Outputs a number (1–8).
+
+  @param {object} blocks - The section's text blocks (settings.text)
+  @param {number} char_px - Rough width of one character at this text size
+  @param {number} [gap_px] - Gap plus separator per phrase (default 96)
+
+  @example
+  {%- capture copies -%}{% render 'scrolling-text-copies', blocks: section.blocks, char_px: 16 %}{%- endcapture -%}
+{% enddoc %}
+
+{%- liquid
+  assign gap_px = gap_px | default: 96
+  assign width = 0
+  for block in blocks
+    assign chars = block.settings.text | size
+    assign width = chars | times: char_px | plus: gap_px | plus: width
+  endfor
+  if width < 1
+    assign width = 1
+  endif
+  assign copies = 2800 | divided_by: width | plus: 1
+  if copies > 8
+    assign copies = 8
+  endif
+  echo copies
+-%}

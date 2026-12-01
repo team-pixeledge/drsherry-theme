@@ -1,0 +1,3263 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "404": "Page introuvable",
+    "article": "Article",
+    "block": "Bloc",
+    "blog": "Blog",
+    "cart": "Panier",
+    "collection": "Collection",
+    "collections": "Collections",
+    "collection_card": "Carte de collection",
+    "collections_grid": "Grille de collections",
+    "colors": "Couleurs",
+    "column": "Colonne",
+    "content": "Contenu",
+    "custom_section": "Section personnalisée",
+    "fonts": "Polices",
+    "footer": "Pied de page",
+    "group": "Groupe",
+    "header": "En-tête",
+    "layout": "Mise en page",
+    "main": "Principal",
+    "page": "Page",
+    "password": "Mot de passe",
+    "primary": "Principal",
+    "product": "Produit",
+    "row": "Ligne",
+    "search": "Recherche",
+    "secondary": "Secondaire",
+    "section": "Section",
+    "settings": "Paramètres",
+    "sidebar": "Barre latérale",
+    "text": "Texte",
+    "theme": "Thème",
+    "typography": "Typographie"
+  },
+  "labels": {
+    "alignment": "Alignement",
+    "background": "Arrière-plan",
+    "foreground": "Premier plan",
+    "grid_gap": "Espacement de la grille",
+    "grid_item_width": "Largeur des éléments de la grille",
+    "input_corner_radius": "Rayon des coins des champs",
+    "layout_direction": "Orientation de la mise en page",
+    "menu": "Menu",
+    "customer_account_menu": "Menu du compte client",
+    "padding": "Marge intérieure",
+    "page_margin": "Marge de la page",
+    "page_width": "Largeur de la page",
+    "show_payment_icons": "Afficher les icônes de paiement",
+    "text_style": "Style du texte",
+    "text": "Texte"
+  },
+  "options": {
+    "alignment": {
+      "left": "Gauche",
+      "center": "Centre",
+      "right": "Droite"
+    },
+    "direction": {
+      "horizontal": "Horizontale",
+      "vertical": "Verticale"
+    },
+    "page_width": {
+      "narrow": "Étroite",
+      "wide": "Large"
+    },
+    "size": {
+      "large": "Grande",
+      "small": "Petite"
+    },
+    "text_style": {
+      "title": "Titre",
+      "subtitle": "Sous-titre",
+      "normal": "Texte normal"
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Couleurs",
+      "settings": {
+        "background": {
+          "label": "Arrière-plan"
+        },
+        "foreground": {
+          "label": "Texte"
+        },
+        "heading": {
+          "label": "Titres"
+        },
+        "muted": {
+          "label": "Texte secondaire"
+        },
+        "border": {
+          "label": "Bordures"
+        },
+        "link": {
+          "label": "Liens"
+        },
+        "header__buttons": {
+          "content": "Boutons"
+        },
+        "button": {
+          "label": "Bouton principal"
+        },
+        "button_label": {
+          "label": "Texte du bouton principal"
+        },
+        "secondary_button": {
+          "label": "Bouton secondaire"
+        },
+        "secondary_button_label": {
+          "label": "Texte et bordure du bouton secondaire"
+        }
+      }
+    },
+    "typography": {
+      "name": "Typographie",
+      "settings": {
+        "header__headings": {
+          "content": "Titres"
+        },
+        "type_heading_font": {
+          "label": "Police"
+        },
+        "heading_scale": {
+          "label": "Taille"
+        },
+        "heading_case": {
+          "label": "Casse",
+          "options__none": {
+            "label": "Telle que saisie"
+          },
+          "options__uppercase": {
+            "label": "Majuscules"
+          }
+        },
+        "heading_letter_spacing": {
+          "label": "Espacement des lettres"
+        },
+        "header__body": {
+          "content": "Corps du texte"
+        },
+        "type_body_font": {
+          "label": "Police"
+        },
+        "body_scale": {
+          "label": "Taille"
+        },
+        "header__accent": {
+          "content": "Accent"
+        },
+        "paragraph__accent": {
+          "content": "Utilisée pour les boutons, les libellés, la navigation et les badges."
+        },
+        "type_accent_font": {
+          "label": "Police"
+        },
+        "accent_uppercase": {
+          "label": "Utiliser des majuscules"
+        }
+      }
+    },
+    "layout": {
+      "name": "Mise en page",
+      "settings": {
+        "page_width": {
+          "label": "Largeur de la page",
+          "options__narrow": {
+            "label": "Étroite"
+          },
+          "options__normal": {
+            "label": "Normale"
+          },
+          "options__wide": {
+            "label": "Large"
+          }
+        },
+        "page_margin": {
+          "label": "Marge de la page"
+        },
+        "section_spacing": {
+          "label": "Espace entre les sections"
+        },
+        "grid_gap": {
+          "label": "Espacement de la grille"
+        },
+        "header__corners": {
+          "content": "Rayon des coins"
+        },
+        "button_shape": {
+          "label": "Forme des boutons",
+          "options__square": {
+            "label": "Carrée"
+          },
+          "options__soft": {
+            "label": "Légèrement arrondie"
+          },
+          "options__rounded": {
+            "label": "Arrondie"
+          },
+          "options__pill": {
+            "label": "Pilule"
+          },
+          "options__custom": {
+            "label": "Personnalisée (rayon ci-dessous)"
+          }
+        },
+        "button_radius": {
+          "label": "Rayon des coins des boutons"
+        },
+        "input_radius": {
+          "label": "Champs"
+        },
+        "media_radius": {
+          "label": "Images et cartes"
+        }
+      }
+    },
+    "animations": {
+      "name": "Navigation et animations",
+      "settings": {
+        "reveal_on_scroll": {
+          "label": "Faire apparaître les sections au défilement",
+          "info": "Désactivé automatiquement pour les visiteurs qui préfèrent réduire les animations."
+        },
+        "back_to_top": {
+          "label": "Afficher le bouton de retour en haut"
+        },
+        "show_breadcrumbs": {
+          "label": "Afficher le fil d'Ariane",
+          "info": "Sur les modèles de produit, collection, blog, article et page."
+        }
+      }
+    },
+    "accessibility_panel": {
+      "name": "Accessibilité",
+      "settings": {
+        "paragraph": {
+          "content": "Un bouton flottant ouvre un panneau où les visiteurs peuvent choisir la taille du texte, un contraste élevé, des liens soulignés, une police lisible, des animations réduites, un contour de focus plus épais et un curseur plus grand. Il modifie seulement la présentation du thème pour ce visiteur et ne remplace pas un contenu accessible."
+        },
+        "accessibility_panel": {
+          "label": "Afficher le bouton des préférences d’accessibilité",
+          "info": "Les choix des visiteurs sont enregistrés dans leur navigateur."
+        },
+        "accessibility_panel_position": {
+          "label": "Position du bouton",
+          "options__bottom_left": {
+            "label": "En bas à gauche"
+          },
+          "options__bottom_right": {
+            "label": "En bas à droite"
+          }
+        },
+        "accessibility_panel_offset": {
+          "label": "Distance du bord de l’écran"
+        },
+        "accessibility_panel_mobile": {
+          "label": "Afficher sur mobile"
+        }
+      }
+    },
+    "favicon": {
+      "name": "Favicon",
+      "settings": {
+        "favicon": {
+          "label": "Image du favicon",
+          "info": "64 x 64px recommandé"
+        }
+      }
+    },
+    "cart": {
+      "name": "Panier",
+      "settings": {
+        "cart_type": {
+          "label": "Type de panier",
+          "options__drawer": {
+            "label": "Tiroir"
+          },
+          "options__page": {
+            "label": "Page"
+          }
+        },
+        "cart_drawer_note": {
+          "label": "Afficher la note de commande dans le tiroir"
+        },
+        "header__free_shipping": {
+          "content": "Barre de livraison gratuite"
+        },
+        "free_shipping_enable": {
+          "label": "Afficher la progression vers la livraison gratuite"
+        },
+        "free_shipping_threshold": {
+          "label": "Minimum pour la livraison gratuite",
+          "info": "Montant dans la devise par défaut de votre boutique, converti pour les autres devises. Configurez le tarif de livraison gratuite correspondant dans Paramètres > Expédition et livraison."
+        },
+        "header__gift_wrap": {
+          "content": "Emballage cadeau"
+        },
+        "gift_wrap_product": {
+          "label": "Produit emballage cadeau",
+          "info": "Les clients l'ajoutent avec une case à cocher dans le panier. Créez un produit pour l'emballage et sélectionnez-le ici."
+        },
+        "header__empty": {
+          "content": "Panier vide"
+        },
+        "cart_empty_button_label": {
+          "label": "Texte du bouton du panier vide",
+          "info": "Laissez vide pour « Continuer les achats »."
+        },
+        "cart_empty_button_link": {
+          "label": "Lien du bouton du panier vide",
+          "info": "Laissez vide pour renvoyer vers tous les produits."
+        },
+        "header__terms": {
+          "content": "Case des conditions"
+        },
+        "cart_terms": {
+          "label": "Demander d'accepter les conditions avant le paiement",
+          "info": "Affiche une case obligatoire au-dessus du bouton de paiement sur la page panier et dans le tiroir panier. Les boutons de paiement accéléré (Shop Pay et autres) l'ignorent."
+        },
+        "cart_terms_text": {
+          "label": "Texte de la case"
+        },
+        "cart_discount_field": {
+          "label": "Afficher le champ code de réduction",
+          "info": "Dans le panier coulissant et sur la page panier. Les codes peuvent aussi être saisis au paiement."
+        },
+        "header__recommendations": {
+          "content": "Recommandations du panier"
+        },
+        "cart_drawer_recommendations": {
+          "label": "Afficher des recommandations dans le tiroir du panier",
+          "info": "Produits issus de Search & Discovery : d’abord les produits complémentaires, puis les produits similaires à l’article ajouté en dernier. Les produits déjà dans le panier sont exclus."
+        },
+        "cart_drawer_recommendations_heading": {
+          "label": "Titre",
+          "info": "Laissez vide pour « Vous aimerez aussi »."
+        },
+        "cart_drawer_recommendations_count": {
+          "label": "Produits affichés"
+        }
+      }
+    },
+    "product_cards": {
+      "name": "Cartes de produit",
+      "settings": {
+        "card_image_ratio": {
+          "label": "Format d'image",
+          "options__portrait": {
+            "label": "Portrait (3:4)"
+          },
+          "options__square": {
+            "label": "Carré"
+          },
+          "options__natural": {
+            "label": "Naturel"
+          }
+        },
+        "card_hover_image": {
+          "label": "Afficher la deuxième image au survol"
+        },
+        "card_show_vendor": {
+          "label": "Afficher le fournisseur"
+        },
+        "header__quick_add": {
+          "content": "Ajout rapide"
+        },
+        "quick_add": {
+          "label": "Ajout rapide",
+          "info": "Tailles sur la carte : les boutons de taille ajoutent directement au panier. Les produits avec plus d'options ouvrent un tiroir d'ajout rapide.",
+          "options__sizes": {
+            "label": "Tailles sur la carte"
+          },
+          "options__button": {
+            "label": "Bouton"
+          },
+          "options__none": {
+            "label": "Désactivé"
+          }
+        },
+        "card_swatches": {
+          "label": "Afficher les pastilles de couleur"
+        },
+        "card_swatch_limit": {
+          "label": "Pastilles affichées avant « +N »"
+        },
+        "header__compare": {
+          "content": "Comparaison"
+        },
+        "enable_compare": {
+          "label": "Activer la comparaison de produits",
+          "info": "Les clients choisissent jusqu'à 4 produits et les comparent côte à côte. Enregistré dans le navigateur du client."
+        },
+        "card_quick_view": {
+          "label": "Afficher le bouton d'aperçu rapide",
+          "info": "Un bouton en forme d'œil sur chaque carte ouvre le produit dans un panneau : images, courte description, options et Ajouter au panier."
+        },
+        "quick_view_gallery_nav": {
+          "label": "Images de l’aperçu rapide",
+          "info": "S’applique lorsqu’un produit a plusieurs images.",
+          "options__dots": {
+            "label": "Points"
+          },
+          "options__scrollbar": {
+            "label": "Barre de défilement"
+          }
+        },
+        "header__collection_pages": {
+          "content": "Pages de collection"
+        },
+        "sold_out_last": {
+          "label": "Afficher les produits épuisés en dernier",
+          "info": "Les produits en stock passent en premier partout où une collection s'affiche : pages de collection (sur toutes les pages, avec pages numérotées, « Charger plus » et défilement infini), sections Collection en vedette et produits populaires de la recherche. Utilise le filtre Disponibilité de l'application Search and Discovery (laissez-le activé) ; les clients ne voient plus ce filtre."
+        },
+        "quick_add_max_sizes": {
+          "label": "Tailles affichées avant « plus »",
+          "info": "Les autres tailles apparaissent en « +3 de plus », qui ouvre l'ajout rapide avec toutes les options."
+        },
+        "swatch_shape": {
+          "label": "Forme des pastilles",
+          "info": "Pastilles de couleur sur les pages produit, les cartes et les filtres.",
+          "options__circle": {
+            "label": "Cercle"
+          },
+          "options__rounded": {
+            "label": "Carré arrondi"
+          },
+          "options__square": {
+            "label": "Carré"
+          }
+        },
+        "card_swatch_trigger": {
+          "label": "La pastille change l’image au",
+          "info": "Au survol, pointer une couleur avec la souris affiche son image ; les écrans tactiles et le clavier utilisent toujours un appui ou un clic.",
+          "options__click": {
+            "label": "Clic"
+          },
+          "options__hover": {
+            "label": "Survol"
+          }
+        },
+        "card_dim_sold_out": {
+          "label": "Atténuer les produits épuisés",
+          "info": "Estompe l’image d’un produit épuisé ; au survol ou au focus, elle s’affiche en entier. Le badge Épuisé reste."
+        }
+      }
+    },
+    "social": {
+      "name": "Réseaux sociaux",
+      "settings": {
+        "social_icon_style": {
+          "label": "Style des icônes",
+          "info": "S'applique aux liens vers les réseaux sociaux et aux liens de partage du blog.",
+          "options__brand": {
+            "label": "Couleurs des marques"
+          },
+          "options__mono": {
+            "label": "Monochrome"
+          }
+        },
+        "header": {
+          "content": "Comptes sociaux"
+        },
+        "social_instagram": {
+          "label": "Instagram",
+          "info": "https://instagram.com/shopify"
+        },
+        "social_facebook": {
+          "label": "Facebook",
+          "info": "https://facebook.com/shopify"
+        },
+        "social_tiktok": {
+          "label": "TikTok",
+          "info": "https://tiktok.com/@shopify"
+        },
+        "social_pinterest": {
+          "label": "Pinterest",
+          "info": "https://pinterest.com/shopify"
+        },
+        "social_youtube": {
+          "label": "YouTube",
+          "info": "https://youtube.com/@shopify"
+        },
+        "social_x": {
+          "label": "X",
+          "info": "https://x.com/shopify"
+        },
+        "social_threads": {
+          "label": "Threads",
+          "info": "https://threads.net/@shopify"
+        },
+        "social_snapchat": {
+          "label": "Snapchat",
+          "info": "https://snapchat.com/add/shopify"
+        },
+        "social_tumblr": {
+          "label": "Tumblr",
+          "info": "https://shopify.tumblr.com"
+        },
+        "social_vimeo": {
+          "label": "Vimeo",
+          "info": "https://vimeo.com/shopify"
+        }
+      }
+    },
+    "style": {
+      "name": "Style",
+      "settings": {
+        "button_style": {
+          "label": "Style des boutons",
+          "options__shadow": {
+            "label": "Ombre marquée"
+          },
+          "options__solid": {
+            "label": "Plein"
+          },
+          "options__outline": {
+            "label": "Contour"
+          }
+        },
+        "card_style": {
+          "label": "Style des cartes",
+          "options__bordered": {
+            "label": "Avec bordure"
+          },
+          "options__raised": {
+            "label": "Surélevé"
+          },
+          "options__plain": {
+            "label": "Simple"
+          }
+        },
+        "badge_style": {
+          "label": "Style des badges",
+          "options__sticker": {
+            "label": "Autocollant"
+          },
+          "options__pill": {
+            "label": "Pilule"
+          },
+          "options__square": {
+            "label": "Carré"
+          }
+        },
+        "border_width": {
+          "label": "Épaisseur des bordures"
+        }
+      }
+    },
+    "product_video": {
+      "name": "Vidéo produit",
+      "settings": {
+        "paragraph": {
+          "content": "Utilise les vidéos ajoutées à chaque produit dans l'administration Shopify. Les vidéos sont muettes, tournent en boucle, ne démarrent qu'à l'écran et ne se lancent jamais pour les visiteurs qui préfèrent réduire les animations ou économiser les données."
+        },
+        "card_video": {
+          "label": "Afficher la vidéo sur les cartes produit",
+          "info": "La première vidéo importée d'un produit est lue par-dessus sa première image. Les vidéos YouTube et Vimeo restent sur la page produit."
+        },
+        "product_video_first": {
+          "label": "Afficher la vidéo en premier sur la page produit",
+          "info": "La première vidéo d'un produit passe en tête de la galerie. Les vidéos importées sont lues sans le son, avec les commandes."
+        }
+      }
+    },
+    "badges": {
+      "name": "Badges",
+      "settings": {
+        "badge_limit": {
+          "label": "Badges par produit"
+        },
+        "header__sold_out": {
+          "content": "Épuisé"
+        },
+        "badge_sold_out_enable": {
+          "label": "Afficher le badge Épuisé",
+          "info": "Affiché sur les cartes et les pages produit lorsqu’aucune variante n’est disponible. Désactivé, les produits épuisés ne peuvent toujours pas être ajoutés au panier."
+        },
+        "background": {
+          "label": "Arrière-plan"
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "header__sale": {
+          "content": "Promotion"
+        },
+        "sale_badge": {
+          "label": "Badge de promotion",
+          "options__percent": {
+            "label": "Pourcentage de réduction"
+          },
+          "options__amount": {
+            "label": "Montant de réduction"
+          },
+          "options__text": {
+            "label": "Texte"
+          },
+          "options__none": {
+            "label": "Masqué"
+          }
+        },
+        "header__new": {
+          "content": "Nouveauté"
+        },
+        "badge_new_enable": {
+          "label": "Afficher le badge Nouveauté"
+        },
+        "badge_new_days": {
+          "label": "Nouveau pendant",
+          "info": "Produits publiés depuis ce nombre de jours ou portant la balise « new ». Définissez 0 pour n'utiliser que la balise."
+        },
+        "header__bestseller": {
+          "content": "Meilleure vente"
+        },
+        "badge_bestseller_enable": {
+          "label": "Afficher le badge Meilleure vente"
+        },
+        "badge_bestseller_collection": {
+          "label": "Collection des meilleures ventes",
+          "info": "Les produits de cette collection, ou portant la balise « bestseller », reçoivent le badge. Astuce : utilisez une collection automatisée triée par meilleures ventes."
+        },
+        "header__low_stock": {
+          "content": "Stock faible"
+        },
+        "badge_low_stock_enable": {
+          "label": "Afficher le badge Stock faible",
+          "info": "Utilise le stock réel : s'affiche lorsque le stock est inférieur ou égal au seuil."
+        },
+        "badge_low_stock_threshold": {
+          "label": "Seuil de stock faible"
+        },
+        "header__custom": {
+          "content": "Badges personnalisés"
+        },
+        "badge_custom_enable": {
+          "label": "Afficher les badges personnalisés",
+          "info": "Ajoutez la balise « badge:Édition limitée » à un produit pour afficher « Édition limitée »."
+        },
+        "header__preorder": {
+          "content": "Précommandes"
+        },
+        "preorder_enable": {
+          "label": "Afficher le badge et le bouton de précommande",
+          "info": "Pour le bouton Précommander : suivez le stock et cochez « Continuer à vendre en cas de rupture de stock » sur la variante (Produits > variante > Stock). Il s'affiche quand le stock est à 0 ou moins. Le métachamp custom.preorder_note définit seulement la note, il n'active pas la précommande."
+        },
+        "preorder_note": {
+          "label": "Note de précommande",
+          "info": "Affichée sous le bouton, par exemple la date d'expédition prévue."
+        },
+        "header__back_in_stock": {
+          "content": "Demandes de retour en stock"
+        },
+        "back_in_stock_enable": {
+          "label": "Afficher « Me prévenir du retour en stock » sur les variantes épuisées",
+          "info": "Les demandes vous parviennent par l'e-mail du formulaire de contact, avec le tag back-in-stock. Écrivez au client lors du retour."
+        }
+      }
+    },
+    "product_countdown": {
+      "name": "Compte à rebours produit",
+      "settings": {
+        "paragraph": {
+          "content": "Un compte à rebours sur la page produit jusqu'à une vraie heure de fin. L'heure de fin propre à un produit vient de son métachamp custom.countdown_end (type : date et heure) ; sinon chaque produit de la collection ci-dessous utilise la date définie ici. À zéro, il disparaît et ne redémarre jamais."
+        },
+        "enable": {
+          "label": "Afficher le compte à rebours sur les pages produit"
+        },
+        "header__timing": {
+          "content": "Heure de fin pour toute une collection"
+        },
+        "collection": {
+          "label": "Collection",
+          "info": "Les produits ayant leur propre métachamp custom.countdown_end l'utilisent à la place."
+        },
+        "end_date": {
+          "label": "Date de fin",
+          "info": "AAAA-MM-JJ, dans le fuseau horaire de votre boutique."
+        },
+        "end_time": {
+          "label": "Heure de fin",
+          "info": "HH:MM, format 24 h. Laissez vide pour 23:59."
+        },
+        "header__display": {
+          "content": "Affichage"
+        },
+        "position": {
+          "label": "Position",
+          "options__below_price": {
+            "label": "Sous le prix"
+          },
+          "options__below_buttons": {
+            "label": "Sous les boutons d'achat"
+          },
+          "options__on_image": {
+            "label": "Sur l'image principale"
+          },
+          "options__on_image_and_price": {
+            "label": "Sur l'image principale et sous le prix"
+          }
+        },
+        "heading": {
+          "label": "Titre"
+        },
+        "hide_sold_out": {
+          "label": "Masquer quand le produit est épuisé"
+        }
+      }
+    }
+  },
+  "sections": {
+    "contact_form": {
+      "name": "Formulaire de contact",
+      "settings": {
+        "heading": {
+          "label": "Titre"
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "show_phone": {
+          "label": "Afficher le champ téléphone"
+        },
+        "layout": {
+          "label": "Mise en page",
+          "info": "Le centre d’assistance centre la colonne et ajoute un onglet FAQ lorsque la section contient des blocs de questions.",
+          "options__standard": {
+            "label": "Standard"
+          },
+          "options__support_hub": {
+            "label": "Centre d’assistance"
+          }
+        },
+        "name_required": {
+          "label": "Nom obligatoire"
+        },
+        "show_order_number": {
+          "label": "Afficher le champ du numéro de commande"
+        },
+        "show_placeholders": {
+          "label": "Afficher le texte indicatif"
+        }
+      },
+      "presets": {
+        "name": "Formulaire de contact"
+      },
+      "blocks": {
+        "field": {
+          "settings": {
+            "label": {
+              "label": "Libellé"
+            },
+            "required": {
+              "label": "Obligatoire"
+            }
+          }
+        },
+        "text": {
+          "name": "Champ de texte"
+        },
+        "textarea": {
+          "name": "Champ de texte long"
+        },
+        "dropdown": {
+          "name": "Liste déroulante",
+          "settings": {
+            "choices": {
+              "label": "Choix",
+              "info": "Séparez les choix par des virgules."
+            }
+          }
+        },
+        "checkbox": {
+          "name": "Case à cocher"
+        },
+        "question": {
+          "settings": {
+            "paragraph": {
+              "content": "Affiché dans un onglet FAQ lorsque la mise en page est Centre d’assistance."
+            }
+          }
+        }
+      }
+    },
+    "cart_drawer": {
+      "name": "Tiroir du panier"
+    },
+    "all": {
+      "color_scheme": {
+        "label": "Schéma de couleurs"
+      },
+      "heading": {
+        "label": "Titre"
+      },
+      "padding": {
+        "label": "Marge intérieure"
+      },
+      "description": {
+        "label": "Description"
+      },
+      "heading_size": {
+        "label": "Taille du titre",
+        "options__small": {
+          "label": "Petite"
+        },
+        "options__medium": {
+          "label": "Moyenne"
+        },
+        "options__large": {
+          "label": "Grande"
+        }
+      },
+      "heading_alignment": {
+        "label": "Alignement du titre"
+      },
+      "alignment": {
+        "options__start": {
+          "label": "Début"
+        },
+        "options__center": {
+          "label": "Centre"
+        }
+      },
+      "header__layout": {
+        "content": "Mise en page"
+      },
+      "header__spacing": {
+        "content": "Espacement"
+      },
+      "padding_top": {
+        "label": "Marge intérieure supérieure"
+      },
+      "padding_bottom": {
+        "label": "Marge intérieure inférieure"
+      },
+      "button_style": {
+        "label": "Style du bouton",
+        "options__primary": {
+          "label": "Plein"
+        },
+        "options__secondary": {
+          "label": "Contour"
+        }
+      },
+      "header__product_cards": {
+        "content": "Cartes de produit",
+        "info": "Uniquement pour cette section. Les autres sections utilisent toujours Paramètres du thème > Cartes de produit."
+      },
+      "card_override": {
+        "options__theme": {
+          "label": "Comme dans les paramètres du thème"
+        },
+        "options__show": {
+          "label": "Afficher"
+        },
+        "options__hide": {
+          "label": "Masquer"
+        }
+      },
+      "card_quick_view": {
+        "label": "Bouton d'aperçu rapide"
+      },
+      "card_hover_image": {
+        "label": "Deuxième image au survol"
+      },
+      "hide_sold_out": {
+        "label": "Masquer les produits épuisés",
+        "info": "Seuls les produits en stock s'affichent ici."
+      }
+    },
+    "header": {
+      "name": "En-tête",
+      "settings": {
+        "logo": {
+          "label": "Logo"
+        },
+        "logo_width": {
+          "label": "Largeur du logo"
+        },
+        "desktop_layout": {
+          "label": "Disposition sur ordinateur",
+          "info": "Sur mobile, le logo est toujours centré et le menu dans un tiroir. Un menu partagé convient à 6 liens courts au maximum.",
+          "options__logo_left": {
+            "label": "Logo à gauche"
+          },
+          "options__center_menu_left": {
+            "label": "Logo centré, menu à gauche"
+          },
+          "options__center_split": {
+            "label": "Logo centré, menu de part et d’autre"
+          },
+          "options__center_below": {
+            "label": "Logo centré, menu en dessous"
+          },
+          "options__rail": {
+            "label": "Rail (barre latérale sur grand écran)"
+          }
+        },
+        "menu": {
+          "label": "Menu"
+        },
+        "show_previews": {
+          "label": "Afficher des aperçus d'images dans les menus",
+          "info": "Utilise l'image de chaque collection ou produit lié."
+        },
+        "mobile_cards": {
+          "label": "Afficher les cartes du menu dans le menu mobile",
+          "info": "Les cartes apparaissent dans une rangée à faire défiler, sous les liens de l'élément de menu."
+        },
+        "customer_account_menu": {
+          "label": "Menu du compte client"
+        },
+        "sticky": {
+          "label": "Garder l'en-tête visible au défilement"
+        },
+        "header__search": {
+          "content": "Recherche"
+        },
+        "search_menu": {
+          "label": "Menu des recherches tendances",
+          "info": "Liens affichés sous forme de puces avant que le client ne tape, par exemple « Pantalon cargo » lié à une recherche ou une collection."
+        },
+        "search_collection": {
+          "label": "Produits populaires",
+          "info": "Utilise tous les produits si vide."
+        },
+        "search_color_scheme": {
+          "label": "Schéma de couleurs de la recherche"
+        },
+        "header__layout": {
+          "content": "Mise en page"
+        },
+        "show_localization": {
+          "label": "Afficher les sélecteurs de pays et de langue",
+          "info": "Affichés lorsque vous vendez dans plusieurs pays ou langues. Ajoutez-les dans Paramètres > Marchés et Paramètres > Langues."
+        },
+        "header__icons": {
+          "content": "Icônes"
+        },
+        "show_search": {
+          "label": "Afficher l'icône de recherche",
+          "info": "Si désactivée, un lien de recherche reste dans le menu mobile. Ajoutez la recherche à vos menus pour que les clients sur ordinateur la trouvent."
+        },
+        "show_account": {
+          "label": "Afficher l'icône du compte",
+          "info": "Affichée lorsque les comptes clients sont activés dans Paramètres > Comptes clients."
+        },
+        "cart_icon": {
+          "label": "Icône du panier",
+          "options__bag": {
+            "label": "Sac"
+          },
+          "options__cart": {
+            "label": "Chariot"
+          }
+        },
+        "mark_current": {
+          "label": "Souligner la page actuelle dans le menu"
+        },
+        "show_shop_all": {
+          "label": "Afficher les liens « Tout voir » dans les menus",
+          "info": "Un lien vers l'élément parent à la fin de chaque menu déroulant et dans le menu mobile."
+        },
+        "shop_all_label": {
+          "label": "Texte du lien « Tout voir »",
+          "info": "Laissez vide pour « Tout voir [title] ». Utilisez [title] pour le nom de l'élément, par exemple « Voir tout [title] »."
+        },
+        "hide_on_scroll": {
+          "label": "Masquer en faisant défiler vers le bas",
+          "info": "En-tête fixe uniquement. Il réapparaît dès que le client remonte."
+        },
+        "transparent_home": {
+          "label": "Transparent sur la première section de la page d'accueil",
+          "info": "Texte blanc sur un dégradé sombre au-dessus du visuel principal ou du diaporama ; redevient opaque après défilement ou à l'ouverture d'un menu."
+        },
+        "transparent_logo": {
+          "label": "Logo pour l'en-tête transparent",
+          "info": "Version claire facultative du logo. Même largeur que le logo principal."
+        },
+        "highlight_item": {
+          "label": "Élément de menu mis en avant",
+          "info": "Saisissez le nom d'un élément du menu principal, par exemple Soldes."
+        },
+        "highlight_style": {
+          "label": "Style de mise en avant",
+          "options__pill": {
+            "label": "Pastille aux couleurs du badge promo"
+          },
+          "options__bold": {
+            "label": "Gras et souligné"
+          }
+        },
+        "search_trending_heading": {
+          "label": "Titre des recherches tendance"
+        },
+        "search_heading_default": {
+          "info": "Laissez vide pour le titre par défaut."
+        },
+        "search_popular_show": {
+          "label": "Afficher les produits populaires",
+          "info": "Produits affichés avant que l'acheteur ne tape."
+        },
+        "search_popular_heading": {
+          "label": "Titre des produits populaires"
+        },
+        "search_popular_count": {
+          "label": "Nombre de produits populaires"
+        },
+        "search_popular_hide_sold_out": {
+          "label": "Masquer les produits épuisés"
+        },
+        "search_popular_show_price": {
+          "label": "Afficher le prix"
+        },
+        "search_results_count": {
+          "label": "Produits pendant la saisie",
+          "info": "Nombre de produits dans les résultats en direct (jusqu'à 10)."
+        },
+        "search_show_suggestions": {
+          "label": "Afficher les suggestions pendant la saisie"
+        },
+        "search_show_pages": {
+          "label": "Afficher les pages pendant la saisie"
+        },
+        "search_show_collections": {
+          "label": "Afficher les collections pendant la saisie"
+        },
+        "search_show_articles": {
+          "label": "Afficher les articles de blog pendant la saisie"
+        },
+        "search_layout": {
+          "label": "Mise en page de la recherche",
+          "info": "Demi-écran ouvre un panneau depuis le haut, la page est assombrie en dessous. Les téléphones utilisent toujours le plein écran.",
+          "options__full": {
+            "label": "Plein écran"
+          },
+          "options__half": {
+            "label": "Demi-écran"
+          }
+        },
+        "menu_open_on": {
+          "label": "Ouvrir les menus au",
+          "info": "Le survol fonctionne avec une souris. Sur écran tactile ou au clavier, les menus s’ouvrent toujours d’un appui ou avec Entrée.",
+          "options__click": {
+            "label": "Clic"
+          },
+          "options__hover": {
+            "label": "Survol"
+          }
+        }
+      },
+      "blocks": {
+        "menu_promo": {
+          "name": "Promo de menu",
+          "settings": {
+            "menu_item": {
+              "label": "Élément de menu",
+              "info": "Le titre d'un élément du menu principal. La promo remplace les aperçus d'images dans son panneau. Ajoutez jusqu'à quatre blocs avec le même élément de menu pour afficher des cartes côte à côte."
+            },
+            "image": {
+              "label": "Image"
+            },
+            "link_label": {
+              "label": "Texte du lien"
+            },
+            "link": {
+              "label": "Lien"
+            },
+            "image_ratio": {
+              "label": "Format de l'image",
+              "options__portrait": {
+                "label": "Portrait"
+              },
+              "options__square": {
+                "label": "Carré"
+              },
+              "options__landscape": {
+                "label": "Paysage"
+              }
+            },
+            "card_style": {
+              "label": "Style de carte",
+              "options__classic": {
+                "label": "Image avec texte en dessous"
+              },
+              "options__overlay_bar": {
+                "label": "Image avec barre de libellé"
+              }
+            },
+            "bar_style": {
+              "label": "Barre de libellé",
+              "options__dark": {
+                "label": "Sombre translucide"
+              },
+              "options__scheme": {
+                "label": "Schéma de couleurs"
+              }
+            },
+            "heading": {
+              "info": "Avec le style barre de libellé, le titre sert de libellé à la carte."
+            },
+            "cards_only": {
+              "label": "Afficher uniquement des cartes dans ce menu",
+              "info": "Masque les colonnes de liens. Un élément de menu sans liens enfants ouvre alors un panneau avec ses cartes."
+            }
+          }
+        }
+      }
+    },
+    "announcement_bar": {
+      "name": "Barre d'annonces",
+      "blocks": {
+        "message": {
+          "name": "Message",
+          "settings": {
+            "text": {
+              "label": "Texte"
+            },
+            "link": {
+              "label": "Lien"
+            }
+          }
+        },
+        "countdown": {
+          "name": "Compte à rebours",
+          "settings": {
+            "end_date": {
+              "label": "Date de fin",
+              "info": "Format : AAAA-MM-JJ. Le message se masque après cette date."
+            },
+            "end_time": {
+              "label": "Heure de fin",
+              "info": "Format : HH:MM, 24 h, dans le fuseau horaire de votre boutique. Par défaut 23:59."
+            }
+          }
+        }
+      },
+      "settings": {
+        "layout": {
+          "label": "Mise en page",
+          "options__static": {
+            "label": "Statique"
+          },
+          "options__scroll": {
+            "label": "Défilante"
+          }
+        },
+        "duration": {
+          "label": "Vitesse de défilement",
+          "info": "Durée d'une boucle complète. Les visiteurs peuvent la mettre en pause, et elle reste fixe pour ceux qui préfèrent réduire les animations."
+        }
+      }
+    },
+    "footer": {
+      "name": "Pied de page",
+      "settings": {
+        "show_payment_icons": {
+          "label": "Afficher les icônes de paiement"
+        },
+        "enable_follow_on_shop": {
+          "label": "Afficher Suivre sur Shop",
+          "info": "Les clients peuvent suivre votre boutique dans l'application Shop. Shop Pay doit être activé."
+        },
+        "show_policies": {
+          "label": "Afficher les liens vers les politiques"
+        },
+        "copyright_text": {
+          "label": "Texte du copyright",
+          "info": "Laissez vide pour « © [year], nom de la boutique ». Utilisez [year] pour l'année en cours."
+        },
+        "show_powered_by": {
+          "label": "Afficher « Propulsé par Shopify »"
+        },
+        "desktop_columns": {
+          "label": "Colonnes sur ordinateur",
+          "info": "La première colonne est un peu plus large. Les colonnes en plus passent à la ligne.",
+          "options__3": {
+            "label": "3 colonnes"
+          },
+          "options__4": {
+            "label": "4 colonnes"
+          }
+        },
+        "menu_style": {
+          "label": "Style des liens du menu",
+          "options__default": {
+            "label": "Par défaut"
+          },
+          "options__uppercase": {
+            "label": "Majuscules"
+          }
+        }
+      },
+      "blocks": {
+        "menu": {
+          "name": "Menu",
+          "settings": {
+            "heading": {
+              "label": "Titre"
+            },
+            "menu": {
+              "label": "Menu"
+            }
+          }
+        },
+        "text": {
+          "name": "Texte",
+          "settings": {
+            "heading": {
+              "label": "Titre"
+            },
+            "text": {
+              "label": "Texte"
+            }
+          }
+        },
+        "newsletter": {
+          "name": "Inscription à la newsletter",
+          "settings": {
+            "heading": {
+              "label": "Titre"
+            },
+            "paragraph": {
+              "content": "Les abonnés sont ajoutés à votre liste de clients avec la balise « newsletter »."
+            },
+            "heading_style": {
+              "label": "Style du titre",
+              "options__heading": {
+                "label": "Titre"
+              },
+              "options__label": {
+                "label": "Petite étiquette"
+              }
+            },
+            "button_style": {
+              "label": "Style du bouton",
+              "options__solid": {
+                "label": "Plein"
+              },
+              "options__outline": {
+                "label": "Contour"
+              }
+            },
+            "show_localization": {
+              "label": "Afficher les sélecteurs de pays et de langue",
+              "info": "Les place sous le formulaire d'inscription au lieu de la ligne du bas."
+            }
+          }
+        },
+        "social": {
+          "name": "Réseaux sociaux",
+          "settings": {
+            "paragraph": {
+              "content": "Ajoutez vos comptes dans Paramètres du thème > Réseaux sociaux."
+            },
+            "alignment": {
+              "label": "Alignement",
+              "options__start": {
+                "label": "Gauche"
+              },
+              "options__center": {
+                "label": "Centre"
+              },
+              "options__end": {
+                "label": "Droite"
+              }
+            },
+            "vertical_position": {
+              "label": "Position verticale",
+              "options__top": {
+                "label": "En haut"
+              },
+              "options__middle": {
+                "label": "Au milieu"
+              },
+              "options__bottom": {
+                "label": "En bas"
+              }
+            },
+            "icon_style": {
+              "label": "Style des icônes",
+              "options__theme": {
+                "label": "Paramètre du thème"
+              },
+              "options__mono": {
+                "label": "Monochrome"
+              },
+              "options__brand": {
+                "label": "Couleurs des marques"
+              }
+            }
+          }
+        },
+        "logo": {
+          "name": "Logo",
+          "settings": {
+            "logo": {
+              "info": "Laissez vide pour afficher le nom de la boutique."
+            }
+          }
+        },
+        "layout": {
+          "header": {
+            "content": "Mise en page"
+          },
+          "stack_with_previous": {
+            "label": "Empiler sous le bloc précédent",
+            "info": "Place ce bloc dans la même colonne que le bloc précédent. Faites glisser les blocs pour changer l'ordre."
+          },
+          "column_width": {
+            "label": "Largeur de colonne",
+            "info": "Définie sur le premier bloc d'une colonne. Auto et 1 colonne occupent une colonne de la grille, 2 colonnes en occupent deux.",
+            "options__auto": {
+              "label": "Auto"
+            },
+            "options__1": {
+              "label": "1 colonne"
+            },
+            "options__2": {
+              "label": "2 colonnes"
+            }
+          }
+        }
+      }
+    },
+    "hero": {
+      "name": "Bannière principale",
+      "settings": {
+        "image": {
+          "label": "Image",
+          "info": "Utilisez une image au format paysage d'au moins 2400 px de large."
+        },
+        "mobile_image": {
+          "label": "Image sur mobile"
+        },
+        "height": {
+          "label": "Hauteur",
+          "options__small": {
+            "label": "Petite"
+          },
+          "options__medium": {
+            "label": "Moyenne"
+          },
+          "options__large": {
+            "label": "Grande"
+          },
+          "options__full": {
+            "label": "Plein écran"
+          }
+        },
+        "position": {
+          "label": "Position du contenu",
+          "options__bottom_start": {
+            "label": "En bas au début"
+          },
+          "options__center": {
+            "label": "Centre"
+          },
+          "options__bottom_center": {
+            "label": "En bas au centre"
+          }
+        },
+        "overlay": {
+          "label": "Superposition sur l'image"
+        },
+        "color_scheme": {
+          "info": "Choisissez un schéma dont la couleur du texte reste lisible sur votre image."
+        },
+        "header__video": {
+          "content": "Vidéo d'arrière-plan"
+        },
+        "video": {
+          "label": "Vidéo",
+          "info": "Importez-la dans Contenu > Fichiers. Elle est lue en boucle et sans son derrière le texte, une fois la page chargée. L'image ci-dessus s'affiche d'abord et reste visible pour les visiteurs qui préfèrent réduire les animations. Privilégiez une vidéo courte (moins de 20 s) et légère (moins de 10 Mo)."
+        }
+      },
+      "blocks": {
+        "heading": {
+          "name": "Titre",
+          "settings": {
+            "size": {
+              "label": "Taille",
+              "options__medium": {
+                "label": "Moyenne"
+              },
+              "options__large": {
+                "label": "Grande"
+              },
+              "options__extra_large": {
+                "label": "Très grande"
+              }
+            }
+          }
+        },
+        "text": {
+          "name": "Texte",
+          "settings": {
+            "text": {
+              "label": "Texte"
+            }
+          }
+        },
+        "buttons": {
+          "name": "Boutons",
+          "settings": {
+            "label_1": {
+              "label": "Texte du premier bouton"
+            },
+            "link_1": {
+              "label": "Lien du premier bouton"
+            },
+            "label_2": {
+              "label": "Texte du deuxième bouton"
+            },
+            "link_2": {
+              "label": "Lien du deuxième bouton"
+            }
+          }
+        }
+      }
+    },
+    "featured_collection": {
+      "name": "Collection en vedette",
+      "settings": {
+        "collection": {
+          "label": "Collection",
+          "info": "Affiche tous les produits si vide."
+        },
+        "products_to_show": {
+          "label": "Produits à afficher"
+        },
+        "columns": {
+          "label": "Colonnes sur ordinateur"
+        },
+        "layout": {
+          "label": "Mise en page",
+          "options__grid": {
+            "label": "Grille"
+          },
+          "options__row": {
+            "label": "Ligne à faire défiler"
+          }
+        },
+        "show_view_all": {
+          "label": "Afficher le lien « Tout afficher »"
+        },
+        "columns_mobile": {
+          "label": "Colonnes sur mobile",
+          "options__1": {
+            "label": "1"
+          },
+          "options__2": {
+            "label": "2"
+          }
+        }
+      }
+    },
+    "collection_list": {
+      "name": "Liste des collections",
+      "settings": {
+        "layout": {
+          "label": "Mise en page",
+          "options__grid": {
+            "label": "Grille"
+          },
+          "options__row": {
+            "label": "Carrousel"
+          }
+        },
+        "columns": {
+          "label": "Colonnes sur ordinateur",
+          "info": "Jusqu'à 8 pour les cercles ; les vignettes rendent mieux avec 6 ou moins."
+        },
+        "columns_mobile": {
+          "label": "Colonnes sur mobile",
+          "options__3": {
+            "label": "3"
+          },
+          "options__4": {
+            "label": "4"
+          }
+        },
+        "image_ratio": {
+          "label": "Format d'image",
+          "options__portrait": {
+            "label": "Portrait (4:5)"
+          },
+          "options__tall": {
+            "label": "Haut (2:3)"
+          },
+          "options__square": {
+            "label": "Carré"
+          },
+          "options__landscape": {
+            "label": "Paysage (4:3)"
+          },
+          "options__circle": {
+            "label": "Cercle"
+          },
+          "info": "Avec le cercle, le titre est toujours sous l'image."
+        },
+        "title_position": {
+          "label": "Position du titre",
+          "options__below": {
+            "label": "Sous l'image"
+          },
+          "options__overlay": {
+            "label": "Sur l'image"
+          }
+        },
+        "show_count": {
+          "label": "Afficher le nombre de produits"
+        }
+      },
+      "blocks": {
+        "collection": {
+          "name": "Collection",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            },
+            "image": {
+              "label": "Image personnalisée",
+              "info": "Remplace l'image de la collection."
+            },
+            "title": {
+              "label": "Titre personnalisé",
+              "info": "Remplace le titre de la collection."
+            },
+            "subtitle": {
+              "label": "Sous-titre"
+            },
+            "link": {
+              "label": "Lien personnalisé",
+              "info": "Par défaut, la page de la collection."
+            },
+            "fallback_title": {
+              "label": "Titre en l'absence de collection"
+            },
+            "color_scheme": {
+              "label": "Schéma de couleurs du titre",
+              "info": "Avec la forme cercle, colore le cercle derrière l'image."
+            },
+            "header__circle": {
+              "content": "Forme cercle"
+            },
+            "image_fit": {
+              "label": "Ajustement de l'image",
+              "options__cover": {
+                "label": "Remplir le cercle"
+              },
+              "options__contain": {
+                "label": "Ajuster dans le cercle"
+              },
+              "info": "Utilisez Ajuster pour les produits détourés sur fond transparent."
+            },
+            "badge": {
+              "label": "Badge",
+              "info": "Texte court dans le cercle, par exemple Livraison gratuite."
+            },
+            "circle_text": {
+              "label": "Texte du cercle",
+              "info": "Affiché en grand dans le cercle s'il n'y a pas d'image, par exemple Moins de 50 €. Par défaut, le titre."
+            }
+          }
+        }
+      },
+      "presets": {
+        "circles": {
+          "name": "Cercles de catégories"
+        }
+      }
+    },
+    "image_with_text": {
+      "name": "Image avec texte",
+      "settings": {
+        "image": {
+          "label": "Image"
+        },
+        "image_position": {
+          "label": "Position de l'image",
+          "options__start": {
+            "label": "En premier"
+          },
+          "options__end": {
+            "label": "En second"
+          }
+        },
+        "subheading": {
+          "label": "Sous-titre"
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "button_label": {
+          "label": "Texte du bouton"
+        },
+        "button_link": {
+          "label": "Lien du bouton"
+        },
+        "image_ratio": {
+          "label": "Format d'image",
+          "options__adapt": {
+            "label": "Adapter à l'image"
+          },
+          "options__portrait": {
+            "label": "Portrait"
+          },
+          "options__square": {
+            "label": "Carré"
+          },
+          "options__landscape": {
+            "label": "Paysage"
+          }
+        },
+        "image_2": {
+          "label": "Deuxième image",
+          "info": "Facultatif. Crée un collage : une image plus petite qui chevauche la première côté texte."
+        },
+        "image_2_ratio": {
+          "label": "Format de la deuxième image",
+          "options__square": {
+            "label": "Carré"
+          },
+          "options__portrait": {
+            "label": "Portrait"
+          },
+          "options__landscape": {
+            "label": "Paysage"
+          }
+        }
+      }
+    },
+    "scrolling_text": {
+      "name": "Texte défilant",
+      "settings": {
+        "size": {
+          "label": "Taille du texte",
+          "options__small": {
+            "label": "Petite"
+          },
+          "options__medium": {
+            "label": "Moyenne"
+          },
+          "options__large": {
+            "label": "Grande"
+          }
+        },
+        "duration": {
+          "label": "Durée d'une boucle"
+        },
+        "direction": {
+          "label": "Sens",
+          "options__forward": {
+            "label": "Normal"
+          },
+          "options__reverse": {
+            "label": "Inversé"
+          }
+        }
+      },
+      "blocks": {
+        "text": {
+          "name": "Texte",
+          "settings": {
+            "text": {
+              "label": "Texte"
+            }
+          }
+        }
+      }
+    },
+    "newsletter": {
+      "name": "Inscription à la newsletter",
+      "settings": {
+        "text": {
+          "label": "Texte"
+        },
+        "paragraph": {
+          "content": "Les abonnés sont ajoutés à votre liste de clients avec la balise « newsletter »."
+        }
+      }
+    },
+    "rich_text": {
+      "name": "Texte enrichi",
+      "settings": {
+        "text": {
+          "label": "Texte"
+        },
+        "button_label": {
+          "label": "Texte du bouton"
+        },
+        "button_link": {
+          "label": "Lien du bouton"
+        },
+        "alignment": {
+          "label": "Alignement"
+        }
+      }
+    },
+    "testimonials": {
+      "name": "Témoignages",
+      "settings": {
+        "subheading": {
+          "label": "Sous-titre"
+        },
+        "layout": {
+          "label": "Mise en page",
+          "options__grid": {
+            "label": "Grille"
+          },
+          "options__row": {
+            "label": "Ligne à faire défiler"
+          }
+        },
+        "columns": {
+          "label": "Colonnes sur ordinateur"
+        }
+      },
+      "blocks": {
+        "testimonial": {
+          "name": "Témoignage",
+          "settings": {
+            "quote": {
+              "label": "Citation"
+            },
+            "author": {
+              "label": "Nom du client"
+            },
+            "detail": {
+              "label": "Détail"
+            },
+            "rating": {
+              "label": "Note en étoiles",
+              "info": "Utilisez la note d'un véritable avis. Définissez 0 pour masquer les étoiles."
+            },
+            "image": {
+              "label": "Photo du client"
+            },
+            "product": {
+              "label": "Produit acheté"
+            }
+          }
+        }
+      }
+    },
+    "collection": {
+      "name": "Collection",
+      "settings": {
+        "show_image": {
+          "label": "Afficher l'image de la collection"
+        },
+        "show_description": {
+          "label": "Afficher la description de la collection"
+        },
+        "products_per_page": {
+          "label": "Produits par page",
+          "info": "Une tuile promo ou look affichée sur chaque page compte dans ce nombre, pour que chaque page se termine sur une rangée complète."
+        },
+        "columns": {
+          "label": "Colonnes sur ordinateur"
+        },
+        "header__filters": {
+          "content": "Filtrage et tri"
+        },
+        "enable_filtering": {
+          "label": "Activer le filtrage",
+          "info": "Configurez les filtres dans l'application Search and Discovery."
+        },
+        "filter_layout": {
+          "label": "Disposition des filtres",
+          "options__sidebar": {
+            "label": "Barre latérale"
+          },
+          "options__drawer": {
+            "label": "Tiroir"
+          },
+          "options__horizontal": {
+            "label": "Barre horizontale"
+          }
+        },
+        "enable_sorting": {
+          "label": "Activer le tri"
+        },
+        "pagination_style": {
+          "label": "Pagination",
+          "info": "Le défilement infini charge automatiquement jusqu'à 3 pages, puis affiche le bouton Afficher plus pour que le pied de page reste accessible.",
+          "options__numbered": {
+            "label": "Pages numérotées"
+          },
+          "options__load_more": {
+            "label": "Bouton Afficher plus"
+          },
+          "options__infinite": {
+            "label": "Défilement infini"
+          }
+        },
+        "nav_menu": {
+          "label": "Menu de navigation des collections",
+          "info": "Affiché au-dessus des produits sous forme de liens ou de vignettes illustrées. Si la collection actuelle a des liens imbriqués dans ce menu, ce sont eux qui s’affichent ; sur la page d’un lien imbriqué, ce lien et ceux de même niveau s’affichent."
+        },
+        "nav_style": {
+          "label": "Style de navigation",
+          "options__links": {
+            "label": "Liens"
+          },
+          "options__tiles": {
+            "label": "Vignettes illustrées"
+          }
+        },
+        "nav_tiles_ratio": {
+          "label": "Format de l’image des vignettes",
+          "options__square": {
+            "label": "Carré"
+          },
+          "options__portrait": {
+            "label": "Portrait"
+          },
+          "options__landscape": {
+            "label": "Paysage"
+          }
+        },
+        "nav_tiles_label": {
+          "label": "Libellé des vignettes",
+          "options__below": {
+            "label": "Bandeau sous l’image"
+          },
+          "options__overlay": {
+            "label": "Bandeau sur l’image"
+          }
+        },
+        "nav_tiles_color_scheme": {
+          "label": "Palette de couleurs du libellé"
+        },
+        "nav_tiles_columns": {
+          "label": "Tuiles visibles sur ordinateur",
+          "info": "Sur mobile et tablette, les tuiles défilent horizontalement. Dans la grille, s’il y a moins de tuiles, elles sont centrées."
+        },
+        "grid_layout": {
+          "label": "Disposition des produits",
+          "info": "La mosaïque garde chaque image produit à sa hauteur d'origine : mosaïque native si le navigateur la prend en charge, grille décalée sinon. La liste affiche l'image à côté des détails avec une courte description.",
+          "options__grid": {
+            "label": "Grille"
+          },
+          "options__masonry": {
+            "label": "Mosaïque"
+          },
+          "options__list": {
+            "label": "Liste"
+          }
+        },
+        "layout_switch": {
+          "label": "Laisser les clients changer la disposition",
+          "info": "Boutons grille, grand format et liste à côté du tri. Le choix est mémorisé dans le navigateur du client."
+        },
+        "header__seo": {
+          "content": "Contenu SEO",
+          "info": "Affiché sur la première page de la collection. Pour un texte différent par collection, reliez ces champs à un métachamp de collection (texte enrichi) avec le bouton de source dynamique."
+        },
+        "seo_above": {
+          "label": "Au-dessus de la grille de produits",
+          "info": "Une courte introduction sous le titre de la collection."
+        },
+        "seo_below": {
+          "label": "Sous la grille de produits",
+          "info": "Un texte plus long pour les moteurs de recherche et les clients : guides d’achat, matières, coupe, entretien."
+        },
+        "seo_below_collapse": {
+          "label": "Afficher seulement le premier paragraphe sous la grille, avec Lire la suite"
+        },
+        "banner_style": {
+          "label": "Style de la bannière",
+          "options__stacked": {
+            "label": "Image au-dessus du texte"
+          },
+          "options__overlay": {
+            "label": "Texte sur l'image"
+          },
+          "options__split": {
+            "label": "Image à côté du texte"
+          },
+          "options__text": {
+            "label": "Texte seul"
+          }
+        },
+        "banner_height": {
+          "label": "Hauteur de la bannière",
+          "options__small": {
+            "label": "Petite"
+          },
+          "options__medium": {
+            "label": "Moyenne"
+          },
+          "options__large": {
+            "label": "Grande"
+          }
+        },
+        "banner_alignment": {
+          "label": "Alignement du texte de la bannière"
+        },
+        "banner_overlay": {
+          "label": "Voile sur l'image",
+          "info": "Assombrit l'image sous le texte (Texte sur l'image). Gardez-le assez fort pour que le texte reste lisible."
+        },
+        "sticky_toolbar": {
+          "label": "Garder la barre de filtres et de tri visible sur mobile",
+          "info": "Reste sous l'en-tête pendant que les clients font défiler les produits."
+        },
+        "nav_tiles_layout": {
+          "label": "Disposition des tuiles",
+          "info": "Carrousel : une seule rangée avec des flèches sur ordinateur quand il y a plus de tuiles que de place. Grille : les tuiles passent sur plusieurs rangées.",
+          "options__slider": {
+            "label": "Carrousel"
+          },
+          "options__grid": {
+            "label": "Grille"
+          }
+        }
+      },
+      "blocks": {
+        "promo": {
+          "name": "Vignette promotionnelle",
+          "settings": {
+            "paragraph": {
+              "content": "Affichée sur la première page de la collection, avant le produit à la position choisie."
+            },
+            "position": {
+              "label": "Position dans la grille"
+            },
+            "width": {
+              "label": "Largeur",
+              "options__1": {
+                "label": "Une colonne"
+              },
+              "options__2": {
+                "label": "Deux colonnes"
+              },
+              "options__full": {
+                "label": "Toute la ligne"
+              }
+            },
+            "image": {
+              "label": "Image"
+            },
+            "text": {
+              "label": "Texte"
+            },
+            "button_label": {
+              "label": "Texte du bouton"
+            },
+            "link": {
+              "label": "Lien"
+            },
+            "every_page": {
+              "label": "Afficher sur chaque page",
+              "info": "La position compte alors depuis le haut de chaque page, y compris les pages ajoutées par « Charger plus » ou le défilement infini."
+            }
+          }
+        },
+        "look": {
+          "name": "Tuile look",
+          "settings": {
+            "paragraph": {
+              "content": "Une photo de tenue dans la grille de produits, avec ses pièces listées dessous."
+            },
+            "products": {
+              "label": "Pièces"
+            }
+          }
+        }
+      }
+    },
+    "search": {
+      "name": "Résultats de recherche",
+      "settings": {
+        "results_per_page": {
+          "label": "Résultats par page"
+        },
+        "header__empty": {
+          "content": "Aucun résultat",
+          "info": "Affiché quand une recherche ne trouve rien, pour proposer une suite aux clients."
+        },
+        "empty_menu": {
+          "label": "Menu des recherches populaires",
+          "info": "Affiché sous forme de boutons. Peut être le même menu que les recherches tendances de l’en-tête."
+        },
+        "empty_menu_heading": {
+          "label": "Titre des recherches populaires",
+          "info": "Laissez vide pour « Tendances »."
+        },
+        "empty_collection": {
+          "label": "Collection de produits"
+        },
+        "empty_heading": {
+          "label": "Titre des produits",
+          "info": "Laissez vide pour « Vous aimerez peut-être »."
+        },
+        "empty_products_count": {
+          "label": "Produits affichés"
+        }
+      }
+    },
+    "product": {
+      "name": "Informations produit",
+      "settings": {
+        "gallery_layout": {
+          "label": "Disposition de la galerie",
+          "info": "Les dispositions avec miniatures affichent une image à la fois ; sur téléphone, les miniatures sont en dessous.",
+          "options__magazine": {
+            "label": "Magazine"
+          },
+          "options__thumbnails_below": {
+            "label": "Miniatures en dessous"
+          },
+          "options__thumbnails_side": {
+            "label": "Miniatures à côté"
+          },
+          "options__slider": {
+            "label": "Carrousel (flèches et compteur)"
+          },
+          "options__stacked": {
+            "label": "Empilé (une colonne)"
+          }
+        },
+        "sticky_info": {
+          "label": "Garder les détails visibles au défilement"
+        },
+        "filter_media_by_color": {
+          "label": "Afficher uniquement les médias de la couleur sélectionnée",
+          "info": "Une image est associée à une couleur lorsqu'il s'agit de l'image de cette variante ou que son texte alternatif mentionne la couleur. Les images qui ne mentionnent aucune couleur sont toujours affichées."
+        },
+        "update_url": {
+          "label": "Mettre à jour l'adresse de la page lors de la sélection d'une variante"
+        },
+        "sticky_add_to_cart": {
+          "label": "Afficher une barre d'ajout au panier fixe",
+          "info": "Apparaît en bas de l'écran lorsque le bouton Ajouter au panier n'est plus visible. Nécessite le bloc Boutons d'achat."
+        },
+        "sticky_color_scheme": {
+          "label": "Schéma de couleurs de la barre fixe"
+        },
+        "hover_zoom": {
+          "label": "Zoomer les images au survol",
+          "info": "Sur les ordinateurs avec une souris. Un clic sur l'image ouvre toujours le zoom en plein écran."
+        },
+        "accordion_single_open": {
+          "label": "Ouvrir un onglet à la fois",
+          "info": "Ouvrir un onglet referme celui déjà ouvert."
+        }
+      },
+      "blocks": {
+        "vendor": {
+          "name": "Fournisseur"
+        },
+        "title": {
+          "name": "Titre"
+        },
+        "price": {
+          "name": "Prix"
+        },
+        "sku": {
+          "name": "SKU"
+        },
+        "variant_picker": {
+          "name": "Sélecteur de variante"
+        },
+        "fit": {
+          "name": "Coupe et guide des tailles",
+          "settings": {
+            "fit_note": {
+              "label": "Note sur la coupe",
+              "info": "Par exemple « Taille petit, prenez la taille au-dessus ». Associez un métachamp de produit pour la définir par produit."
+            },
+            "size_chart": {
+              "label": "Page du guide des tailles"
+            }
+          }
+        },
+        "inventory": {
+          "name": "État du stock",
+          "settings": {
+            "low_stock_threshold": {
+              "label": "Afficher le stock faible en dessous de"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Boutons d'achat",
+          "settings": {
+            "show_quantity": {
+              "label": "Afficher le sélecteur de quantité"
+            },
+            "show_dynamic_checkout": {
+              "label": "Afficher les boutons de paiement dynamique",
+              "info": "Affiche les moyens de paiement disponibles dans votre boutique, comme Shop Pay ou Apple Pay."
+            }
+          }
+        },
+        "description": {
+          "name": "Description"
+        },
+        "collapsible": {
+          "name": "Onglet réductible",
+          "settings": {
+            "content": {
+              "label": "Contenu"
+            },
+            "page": {
+              "label": "Contenu d'une page"
+            },
+            "open": {
+              "label": "Ouvert par défaut"
+            }
+          }
+        },
+        "text": {
+          "name": "Texte",
+          "settings": {
+            "text": {
+              "label": "Texte"
+            }
+          }
+        },
+        "share": {
+          "name": "Partager"
+        },
+        "worn_with": {
+          "name": "Porté avec",
+          "settings": {
+            "paragraph": {
+              "content": "Affiche les produits complémentaires définis pour ce produit dans l'application Search and Discovery. Masqué si aucun n'est défini."
+            },
+            "limit": {
+              "label": "Produits à afficher"
+            }
+          }
+        },
+        "custom_liquid": {
+          "name": "Liquid personnalisé",
+          "settings": {
+            "custom_liquid": {
+              "label": "Code Liquid"
+            }
+          }
+        },
+        "trust": {
+          "name": "Badges de confiance",
+          "settings": {
+            "text": {
+              "label": "Texte"
+            },
+            "layout": {
+              "label": "Mise en page",
+              "options__row": {
+                "label": "Rangée"
+              },
+              "options__stack": {
+                "label": "Empilée"
+              }
+            }
+          }
+        },
+        "quick_order": {
+          "name": "Liste de commande rapide",
+          "settings": {
+            "paragraph": {
+              "content": "Affiche chaque variante avec un champ de quantité, pour les acheteurs en gros qui commandent plusieurs articles à la fois. Masquée pour les produits à une seule variante."
+            }
+          }
+        },
+        "siblings": {
+          "name": "Produits frères",
+          "settings": {
+            "paragraph": {
+              "content": "Relie les déclinaisons de couleur qui sont des produits distincts. Ajoutez un métachamp produit custom.siblings (liste de produits) avec chaque version, y compris celle-ci. Facultatif : custom.sibling_color (couleur) pour la pastille et custom.sibling_label (texte) pour son nom."
+            }
+          }
+        }
+      }
+    },
+    "product_recommendations": {
+      "name": "Recommandations de produits",
+      "settings": {
+        "paragraph": {
+          "content": "Les recommandations proviennent de l'application Search and Discovery de Shopify."
+        },
+        "limit": {
+          "label": "Produits à afficher"
+        }
+      }
+    },
+    "quick_add": {
+      "name": "Ajout rapide"
+    },
+    "cart": {
+      "name": "Panier",
+      "settings": {
+        "show_note": {
+          "label": "Afficher la note de commande"
+        },
+        "show_accelerated_checkout": {
+          "label": "Afficher les boutons de paiement accéléré"
+        },
+        "show_complete_the_look": {
+          "label": "Afficher « Complétez le look »",
+          "info": "Produits complémentaires du premier article, issus de l'application Search and Discovery."
+        },
+        "show_shipping_estimator": {
+          "label": "Afficher l'estimation de livraison",
+          "info": "Les clients saisissent un pays et un code postal pour voir vos tarifs de livraison pour ce panier."
+        },
+        "header__empty": {
+          "content": "Panier vide"
+        },
+        "empty_alignment": {
+          "label": "Alignement",
+          "options__start": {
+            "label": "Gauche"
+          },
+          "options__center": {
+            "label": "Centré"
+          }
+        },
+        "empty_collection": {
+          "label": "Produits à afficher",
+          "info": "Affichés sous un panier vide, par exemple vos meilleures ventes. Laissez vide pour n’en afficher aucun."
+        },
+        "empty_heading": {
+          "label": "Titre",
+          "info": "Laissez vide pour « Vous aimerez peut-être »."
+        },
+        "empty_products_count": {
+          "label": "Nombre de produits"
+        },
+        "empty_layout": {
+          "label": "Mise en page",
+          "options__grid": {
+            "label": "Grille"
+          },
+          "options__row": {
+            "label": "Carrousel"
+          }
+        }
+      }
+    },
+    "collections": {
+      "settings": {
+        "per_page": {
+          "label": "Collections par page"
+        },
+        "columns": {
+          "label": "Colonnes sur ordinateur"
+        },
+        "columns_mobile": {
+          "label": "Colonnes sur mobile",
+          "options__1": {
+            "label": "1"
+          },
+          "options__2": {
+            "label": "2"
+          }
+        },
+        "image_ratio": {
+          "label": "Format d'image",
+          "options__portrait": {
+            "label": "Portrait"
+          },
+          "options__square": {
+            "label": "Carré"
+          },
+          "options__tall": {
+            "label": "Haut"
+          }
+        },
+        "show_count": {
+          "label": "Afficher le nombre de produits"
+        }
+      }
+    },
+    "blog": {
+      "settings": {
+        "layout": {
+          "label": "Mise en page",
+          "options__grid": {
+            "label": "Grille"
+          },
+          "options__list": {
+            "label": "Liste"
+          },
+          "options__featured": {
+            "label": "Le plus récent en avant"
+          }
+        },
+        "per_page": {
+          "label": "Articles par page"
+        },
+        "columns": {
+          "label": "Colonnes sur ordinateur"
+        },
+        "show_tags": {
+          "label": "Afficher le filtre par thème"
+        },
+        "show_image": {
+          "label": "Afficher l'image vedette"
+        },
+        "image_ratio": {
+          "label": "Format d'image",
+          "options__landscape": {
+            "label": "Paysage"
+          },
+          "options__square": {
+            "label": "Carré"
+          },
+          "options__portrait": {
+            "label": "Portrait"
+          }
+        },
+        "show_date": {
+          "label": "Afficher la date"
+        },
+        "show_author": {
+          "label": "Afficher l'auteur"
+        },
+        "show_excerpt": {
+          "label": "Afficher l'extrait"
+        }
+      }
+    },
+    "article": {
+      "settings": {
+        "layout": {
+          "label": "Mise en page",
+          "info": "Un article sans image principale utilise toujours Classique.",
+          "options__classic": {
+            "label": "Classique"
+          },
+          "options__overlay": {
+            "label": "Titre sur image pleine largeur"
+          },
+          "options__split": {
+            "label": "Image à côté du titre"
+          }
+        },
+        "content_width": {
+          "label": "Largeur du texte",
+          "options__narrow": {
+            "label": "Étroite"
+          },
+          "options__wide": {
+            "label": "Large"
+          }
+        },
+        "show_image": {
+          "label": "Afficher l'image vedette"
+        },
+        "show_date": {
+          "label": "Afficher la date"
+        },
+        "show_author": {
+          "label": "Afficher l'auteur"
+        },
+        "show_share": {
+          "label": "Afficher les liens de partage"
+        },
+        "show_prev_next": {
+          "label": "Afficher les articles précédent et suivant"
+        }
+      }
+    },
+    "page": {
+      "settings": {
+        "content_width": {
+          "label": "Largeur du contenu",
+          "options__narrow": {
+            "label": "Étroite"
+          },
+          "options__wide": {
+            "label": "Large"
+          }
+        },
+        "show_title": {
+          "label": "Afficher le titre",
+          "info": "À désactiver si une bannière au-dessus nomme déjà la page. Les lecteurs d’écran reçoivent toujours le titre."
+        }
+      }
+    },
+    "password": {
+      "settings": {
+        "logo": {
+          "label": "Logo"
+        },
+        "logo_width": {
+          "label": "Largeur du logo"
+        },
+        "show_newsletter": {
+          "label": "Afficher l'inscription à la newsletter"
+        },
+        "newsletter_text": {
+          "label": "Texte de l'inscription à la newsletter"
+        },
+        "image": {
+          "label": "Image d'arrière-plan",
+          "info": "Le texte s'affiche sur un panneau dans le schéma de couleurs de la section."
+        },
+        "header__countdown": {
+          "content": "Compte à rebours de lancement"
+        },
+        "show_countdown": {
+          "label": "Afficher le compte à rebours"
+        },
+        "launch_date": {
+          "label": "Date de lancement",
+          "info": "AAAA-MM-JJ, dans le fuseau horaire de votre boutique. À zéro, l'horloge disparaît et la page se recharge une fois, pour que les visiteurs entrent dès que vous retirez le mot de passe. Elle ne redémarre jamais."
+        },
+        "launch_time": {
+          "label": "Heure de lancement",
+          "info": "HH:MM, format 24 h. Laissez vide pour minuit."
+        },
+        "countdown_heading": {
+          "label": "Titre du compte à rebours"
+        },
+        "header__background": {
+          "content": "Arrière-plan"
+        }
+      }
+    },
+    "featured_product": {
+      "name": "Produit en vedette",
+      "settings": {
+        "product": {
+          "label": "Produit"
+        },
+        "heading": {
+          "label": "Surtitre"
+        },
+        "show_description": {
+          "label": "Afficher la description"
+        },
+        "media_position": {
+          "label": "Position de l'image sur ordinateur",
+          "options__start": {
+            "label": "En premier"
+          },
+          "options__end": {
+            "label": "En second"
+          }
+        }
+      }
+    },
+    "custom_liquid": {
+      "name": "Liquid personnalisé",
+      "settings": {
+        "custom_liquid": {
+          "label": "Code Liquid",
+          "info": "Ajoutez des extraits d'application ou d'autre code pour créer des personnalisations avancées."
+        },
+        "full_width": {
+          "label": "Utiliser toute la largeur de la page"
+        }
+      }
+    },
+    "apps": {
+      "name": "Applications",
+      "settings": {
+        "include_margins": {
+          "label": "Garder le contenu dans la largeur de la page"
+        }
+      }
+    },
+    "icons_row": {
+      "name": "Rangée d'icônes",
+      "settings": {
+        "icon": {
+          "label": "Icône",
+          "options__none": {
+            "label": "Aucune"
+          },
+          "options__truck": {
+            "label": "Camion de livraison"
+          },
+          "options__return": {
+            "label": "Flèche de retour"
+          },
+          "options__lock": {
+            "label": "Cadenas"
+          },
+          "options__leaf": {
+            "label": "Feuille"
+          },
+          "options__heart": {
+            "label": "Cœur"
+          },
+          "options__chat": {
+            "label": "Bulle de discussion"
+          },
+          "options__star": {
+            "label": "Étoile"
+          },
+          "options__gift": {
+            "label": "Cadeau"
+          }
+        },
+        "columns": {
+          "label": "Colonnes sur ordinateur"
+        },
+        "alignment": {
+          "label": "Alignement"
+        },
+        "item_style": {
+          "label": "Style des éléments",
+          "options__plain": {
+            "label": "Simple"
+          },
+          "options__bordered": {
+            "label": "Avec bordure"
+          },
+          "options__filled": {
+            "label": "Rempli"
+          }
+        },
+        "hover_effect": {
+          "label": "Effet au survol",
+          "info": "Sur les appareils avec souris. L'élévation est désactivée pour les visiteurs qui préfèrent moins d'animations.",
+          "options__none": {
+            "label": "Aucun"
+          },
+          "options__lift": {
+            "label": "Élévation"
+          },
+          "options__outline": {
+            "label": "Contour"
+          },
+          "options__invert": {
+            "label": "Inverser les couleurs"
+          }
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Icône",
+          "settings": {
+            "text": {
+              "label": "Texte"
+            },
+            "link": {
+              "label": "Lien",
+              "info": "Facultatif. Tout l'élément devient cliquable."
+            }
+          }
+        }
+      }
+    },
+    "recently_viewed": {
+      "name": "Consultés récemment",
+      "card_name": "Carte consultée récemment",
+      "settings": {
+        "paragraph": {
+          "content": "Affiche les produits que ce client a déjà consultés, enregistrés dans son navigateur. La section reste masquée tant qu'il n'a consulté aucun produit."
+        },
+        "products_to_show": {
+          "label": "Produits à afficher"
+        },
+        "columns": {
+          "label": "Colonnes sur ordinateur"
+        },
+        "layout": {
+          "label": "Mise en page",
+          "options__grid": {
+            "label": "Grille"
+          },
+          "options__row": {
+            "label": "Rangée à faire défiler"
+          }
+        }
+      }
+    },
+    "promo_popup": {
+      "name": "Pop-up promotionnelle",
+      "settings": {
+        "enable": {
+          "label": "Afficher la pop-up",
+          "info": "Affichée une fois après le délai, puis plus pendant le nombre de jours choisi. Désactivée sur la page de mot de passe."
+        },
+        "style": {
+          "label": "Style du pop-up",
+          "info": "Roue de la chance : les clients s’inscrivent avec leur e-mail, puis font tourner la roue une fois pour gagner un lot. Ajoutez de 2 à 8 lots sous forme de blocs. Les codes de réduction sont visibles dans le code source de la page : utilisez des codes de faible valeur, limités à une utilisation par client.",
+          "options__standard": {
+            "label": "Standard"
+          },
+          "options__spin": {
+            "label": "Roue de la chance"
+          }
+        },
+        "image": {
+          "label": "Image"
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "show_newsletter": {
+          "label": "Afficher l'inscription par e-mail"
+        },
+        "button_label": {
+          "label": "Texte du bouton"
+        },
+        "link": {
+          "label": "Lien du bouton"
+        },
+        "signup_label": {
+          "label": "Texte du bouton d’inscription",
+          "info": "Laissez vide pour afficher « Inscrivez-vous pour jouer »."
+        },
+        "delay": {
+          "label": "Délai avant l'affichage"
+        },
+        "frequency": {
+          "label": "Afficher à nouveau après",
+          "info": "Compté à partir du moment où le client la ferme ou s'inscrit."
+        },
+        "position": {
+          "label": "Position à l'écran",
+          "options__top": {
+            "label": "En haut"
+          },
+          "options__center": {
+            "label": "Au centre"
+          },
+          "options__bottom": {
+            "label": "En bas"
+          }
+        },
+        "trigger": {
+          "label": "Afficher la fenêtre",
+          "info": "« À la sortie » l’ouvre quand la souris quitte la fenêtre par le haut ; les écrans tactiles utilisent la profondeur de défilement.",
+          "options__delay": {
+            "label": "Après un délai"
+          },
+          "options__scroll": {
+            "label": "Après défilement"
+          },
+          "options__exit": {
+            "label": "À la sortie"
+          }
+        },
+        "scroll_percent": {
+          "label": "Profondeur de défilement"
+        },
+        "once_per_session": {
+          "label": "Afficher une fois par session",
+          "info": "Plus affichée jusqu’à la fermeture de l’onglet, en plus des jours ci-dessous."
+        },
+        "mobile_style": {
+          "label": "Style sur mobile",
+          "options__sheet": {
+            "label": "Panneau en bas"
+          },
+          "options__center": {
+            "label": "Fenêtre centrée"
+          }
+        }
+      },
+      "blocks": {
+        "prize": {
+          "name": "Lot",
+          "settings": {
+            "label": {
+              "label": "Libellé",
+              "info": "Affiché sur la roue. Environ 12 caractères."
+            },
+            "code": {
+              "label": "Code de réduction",
+              "info": "Créez d’abord le code dans Réductions et limitez-le à une utilisation par client. Les codes sont visibles dans le code source de la page : gardez une valeur faible. Laissez vide pour une part sans lot."
+            },
+            "weight": {
+              "label": "Chance",
+              "info": "Par rapport aux autres lots : 40 gagne deux fois plus souvent que 20. 0 ne gagne jamais."
+            },
+            "color_scheme": {
+              "label": "Palette de couleurs de la part",
+              "info": "Couleur de fond et de texte de la part."
+            }
+          }
+        }
+      }
+    },
+    "promo_banner": {
+      "name": "Bannière promotionnelle",
+      "settings": {
+        "image": {
+          "label": "Image d'arrière-plan"
+        },
+        "overlay": {
+          "label": "Opacité de la superposition d'image"
+        },
+        "subheading": {
+          "label": "Sous-titre"
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "button_label": {
+          "label": "Texte du bouton"
+        },
+        "button_link": {
+          "label": "Lien du bouton"
+        },
+        "alignment": {
+          "label": "Mise en page",
+          "options__split": {
+            "label": "Texte et bouton côte à côte"
+          },
+          "options__center": {
+            "label": "Centrée"
+          }
+        },
+        "full_width": {
+          "label": "Utiliser toute la largeur de la page"
+        }
+      }
+    },
+    "press": {
+      "name": "Presse",
+      "settings": {
+        "layout": {
+          "label": "Mise en page",
+          "options__quotes": {
+            "label": "Logos avec citations"
+          },
+          "options__logos": {
+            "label": "Logos uniquement"
+          }
+        },
+        "logo_height": {
+          "label": "Hauteur du logo"
+        }
+      },
+      "blocks": {
+        "publication": {
+          "name": "Publication",
+          "settings": {
+            "logo": {
+              "label": "Logo",
+              "info": "Sans logo, le nom de la publication s’affiche à la place."
+            },
+            "name": {
+              "label": "Nom de la publication"
+            },
+            "quote": {
+              "label": "Citation"
+            },
+            "link": {
+              "label": "Lien vers l'article"
+            }
+          }
+        }
+      }
+    },
+    "faq": {
+      "name": "FAQ",
+      "settings": {
+        "text": {
+          "label": "Texte d'introduction"
+        },
+        "button_label": {
+          "label": "Texte du bouton"
+        },
+        "button_link": {
+          "label": "Lien du bouton"
+        },
+        "layout": {
+          "label": "Mise en page",
+          "options__stacked": {
+            "label": "Titre au-dessus des questions"
+          },
+          "options__side": {
+            "label": "Titre à côté des questions"
+          }
+        },
+        "single_open": {
+          "label": "Ouvrir une question à la fois",
+          "info": "Ouvrir une question ferme celle déjà ouverte dans cette section. Les autres sections FAQ de la page ne sont pas concernées."
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Question",
+          "settings": {
+            "question": {
+              "label": "Question"
+            },
+            "answer": {
+              "label": "Réponse"
+            },
+            "open": {
+              "label": "Ouverte par défaut"
+            }
+          }
+        }
+      }
+    },
+    "not_found": {
+      "settings": {
+        "blank_note": {
+          "content": "Un texte laissé vide utilise la formulation de la langue de la boutique, pour que chaque langue reste traduite."
+        },
+        "show_subheading": {
+          "label": "Afficher un petit libellé au-dessus du titre"
+        },
+        "subheading": {
+          "label": "Petit libellé"
+        },
+        "heading": {
+          "placeholder": "Page introuvable"
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "header__search": {
+          "content": "Recherche"
+        },
+        "show_search": {
+          "label": "Afficher le champ de recherche"
+        },
+        "search_placeholder": {
+          "label": "Texte indicatif de la recherche",
+          "placeholder": "Rechercher des articles, pages ou produits"
+        },
+        "header__button": {
+          "content": "Bouton"
+        },
+        "show_button": {
+          "label": "Afficher le bouton"
+        },
+        "button_label": {
+          "label": "Libellé du bouton",
+          "placeholder": "Retour à la boutique"
+        },
+        "button_link": {
+          "label": "Lien du bouton",
+          "info": "Vide = tous les produits."
+        }
+      }
+    },
+    "countdown": {
+      "name": "Compte à rebours",
+      "settings": {
+        "end_date": {
+          "label": "Date de fin",
+          "info": "Format : AAAA-MM-JJ. La section se masque après cette date."
+        },
+        "end_time": {
+          "label": "Heure de fin",
+          "info": "Format : HH:MM, 24 h, dans le fuseau horaire de votre boutique. Par défaut 23:59."
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "button_label": {
+          "label": "Texte du bouton"
+        },
+        "button_link": {
+          "label": "Lien du bouton"
+        },
+        "layout": {
+          "label": "Mise en page",
+          "options__row": {
+            "label": "Texte à côté du minuteur"
+          },
+          "options__center": {
+            "label": "Centrée"
+          }
+        },
+        "start_date": {
+          "label": "Date de début",
+          "info": "Facultatif. Format : AAAA-MM-JJ. Avant cette date, la section reste masquée, puis s'affiche d'elle-même."
+        },
+        "start_time": {
+          "label": "Heure de début",
+          "info": "Format : HH:MM, 24 h, dans le fuseau horaire de votre boutique. Par défaut 00:00."
+        }
+      }
+    },
+    "blog_posts": {
+      "name": "Articles de blog",
+      "settings": {
+        "blog": {
+          "label": "Blog"
+        },
+        "post_count": {
+          "label": "Articles à afficher"
+        },
+        "show_view_all": {
+          "label": "Afficher le lien vers le blog"
+        }
+      }
+    },
+    "age_verifier": {
+      "name": "Vérification de l'âge",
+      "settings": {
+        "enable": {
+          "label": "Demander aux visiteurs de confirmer leur âge"
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "confirm_label": {
+          "label": "Texte du bouton de confirmation"
+        },
+        "decline_label": {
+          "label": "Texte du bouton de refus"
+        },
+        "declined_text": {
+          "label": "Message après un refus"
+        },
+        "remember_days": {
+          "label": "Mémoriser la réponse pendant"
+        }
+      }
+    },
+    "before_after": {
+      "name": "Curseur avant/après",
+      "settings": {
+        "before_image": {
+          "label": "Image avant"
+        },
+        "before_label": {
+          "label": "Libellé avant"
+        },
+        "after_image": {
+          "label": "Image après",
+          "info": "Utilisez la même taille que l'image avant."
+        },
+        "after_label": {
+          "label": "Libellé après"
+        },
+        "start": {
+          "label": "Position de départ"
+        },
+        "before_link": {
+          "label": "Lien avant",
+          "info": "Chaque côté peut renvoyer vers son produit ou une page. Le lien se place dans son coin, au-dessus de la poignée."
+        },
+        "after_link": {
+          "label": "Lien après"
+        },
+        "link_label": {
+          "label": "Texte du lien",
+          "info": "Laissez vide pour « Voir le produit »."
+        },
+        "caption_style": {
+          "label": "Style de légende",
+          "options__pill": {
+            "label": "Étiquette"
+          },
+          "options__text": {
+            "label": "Texte sur l’image"
+          }
+        },
+        "caption_color": {
+          "label": "Couleur de la légende",
+          "options__dark": {
+            "label": "Foncé"
+          },
+          "options__light": {
+            "label": "Clair"
+          }
+        }
+      }
+    },
+    "image_gallery": {
+      "name": "Galerie d'images",
+      "settings": {
+        "layout": {
+          "label": "Mise en page",
+          "options__grid": {
+            "label": "Grille"
+          },
+          "options__masonry": {
+            "label": "Mosaïque"
+          }
+        },
+        "columns": {
+          "label": "Colonnes sur ordinateur"
+        },
+        "lightbox": {
+          "label": "Ouvrir les images en plein écran",
+          "info": "Les images avec un lien ouvrent ce lien à la place."
+        }
+      },
+      "blocks": {
+        "image": {
+          "name": "Image",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "caption": {
+              "label": "Légende"
+            },
+            "link": {
+              "label": "Lien"
+            }
+          }
+        }
+      }
+    },
+    "lookbook": {
+      "name": "Lookbook",
+      "settings": {
+        "layout": {
+          "label": "Mise en page",
+          "info": "Le carrousel affiche un look à la fois. Avec un seul look, il est affiché empilé.",
+          "options__slider": {
+            "label": "Carrousel"
+          },
+          "options__stacked": {
+            "label": "Empilé"
+          }
+        },
+        "alternate": {
+          "label": "Alterner le côté de l'image (empilé)"
+        }
+      },
+      "blocks": {
+        "look": {
+          "name": "Look",
+          "settings": {
+            "paragraph": {
+              "content": "Commence un look. Ajoutez ensuite des blocs Point produit : ils appartiennent à ce look jusqu'au suivant."
+            },
+            "link_label": {
+              "label": "Texte du lien"
+            },
+            "link": {
+              "label": "Lien"
+            }
+          }
+        }
+      }
+    },
+    "shop_the_look": {
+      "name": "Acheter le look",
+      "settings": {
+        "image": {
+          "label": "Image"
+        },
+        "image_position": {
+          "label": "Position de l'image sur ordinateur",
+          "options__start": {
+            "label": "Première"
+          },
+          "options__end": {
+            "label": "Seconde"
+          }
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "show_add_all": {
+          "label": "Afficher « Ajouter tout le look »",
+          "info": "Les clients choisissent une taille pour chaque pièce et les ajoutent toutes en une fois. Les pièces épuisées sont exclues."
+        },
+        "image_width": {
+          "label": "Largeur de l'image",
+          "info": "Sur ordinateur. Les produits se partagent le reste."
+        },
+        "products_per_row": {
+          "label": "Produits par rangée",
+          "info": "Sur ordinateur. Les téléphones en affichent toujours deux."
+        }
+      },
+      "blocks": {
+        "hotspot": {
+          "name": "Point produit",
+          "settings": {
+            "product": {
+              "label": "Produit"
+            },
+            "x": {
+              "label": "Position horizontale"
+            },
+            "y": {
+              "label": "Position verticale"
+            }
+          }
+        }
+      }
+    },
+    "slideshow": {
+      "name": "Diaporama",
+      "settings": {
+        "label": {
+          "label": "Libellé pour les lecteurs d’écran",
+          "info": "Décrit le diaporama, par exemple « Nouvelle saison »."
+        },
+        "height": {
+          "label": "Hauteur"
+        },
+        "autoplay": {
+          "label": "Changer les diapositives automatiquement",
+          "info": "Il se met en pause au survol et au focus, a un bouton pause et reste immobile pour les visiteurs qui préfèrent réduire les animations."
+        },
+        "speed": {
+          "label": "Durée par diapositive"
+        }
+      },
+      "blocks": {
+        "slide": {
+          "name": "Diapositive",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "mobile_image": {
+              "label": "Image mobile"
+            },
+            "position": {
+              "label": "Position du contenu",
+              "options__bottom_start": {
+                "label": "En bas au début"
+              },
+              "options__center": {
+                "label": "Centre"
+              },
+              "options__middle_start": {
+                "label": "Au milieu au début"
+              }
+            }
+          }
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Multicolonne",
+      "settings": {
+        "columns": {
+          "label": "Colonnes sur ordinateur"
+        },
+        "image_ratio": {
+          "label": "Forme de l'image",
+          "options__landscape": {
+            "label": "Paysage"
+          }
+        },
+        "show_placeholders": {
+          "label": "Afficher un espace réservé quand une colonne n'a pas d'image"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Colonne"
+        }
+      }
+    },
+    "divider": {
+      "name": "Séparateur / espace",
+      "settings": {
+        "style": {
+          "label": "Style",
+          "options__line": {
+            "label": "Ligne"
+          },
+          "options__space": {
+            "label": "Espace seulement"
+          }
+        },
+        "thickness": {
+          "label": "Épaisseur de la ligne"
+        },
+        "full_width": {
+          "label": "Ligne pleine largeur"
+        }
+      }
+    },
+    "collection_tabs": {
+      "name": "Onglets de collections",
+      "settings": {
+        "tab_alignment": {
+          "label": "Alignement des onglets"
+        },
+        "full_rows": {
+          "label": "Afficher uniquement des rangées complètes",
+          "info": "Si une collection ne remplit pas la dernière rangée sur ordinateur, elle s’arrête à la rangée précédente ; « Tout voir » montre le reste."
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Onglet",
+          "settings": {
+            "label": {
+              "label": "Libellé de l'onglet",
+              "info": "Laissez vide pour utiliser le titre de la collection."
+            }
+          }
+        }
+      }
+    },
+    "store_locations": {
+      "name": "Nos boutiques",
+      "blocks": {
+        "location": {
+          "name": "Boutique",
+          "settings": {
+            "name": {
+              "label": "Nom"
+            },
+            "address": {
+              "label": "Adresse"
+            },
+            "hours": {
+              "label": "Horaires d'ouverture"
+            },
+            "phone": {
+              "label": "Téléphone"
+            },
+            "email": {
+              "label": "E-mail"
+            }
+          }
+        }
+      }
+    },
+    "cart_recommendations": {
+      "name": "Recommandations du panier"
+    },
+    "video": {
+      "name": "Vidéo",
+      "settings": {
+        "video": {
+          "label": "Vidéo",
+          "info": "Importez une vidéo ou utilisez un lien YouTube ou Vimeo ci-dessous. Elle ne se charge que lorsque le client appuie sur Lecture."
+        },
+        "video_url": {
+          "label": "Lien YouTube ou Vimeo",
+          "info": "Utilisé si aucune vidéo n’est importée."
+        },
+        "cover": {
+          "label": "Image de couverture",
+          "info": "Affichée jusqu’à la lecture. Une vidéo importée utilise sa propre image d’aperçu si aucune n’est choisie."
+        },
+        "description": {
+          "label": "Description de la vidéo",
+          "info": "Nomme la vidéo pour les lecteurs d’écran. Par défaut, le titre."
+        },
+        "text": {
+          "label": "Texte"
+        },
+        "full_width": {
+          "label": "Pleine largeur"
+        }
+      }
+    }
+  }
+}

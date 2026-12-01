@@ -1,0 +1,106 @@
+{% comment %}
+  Collection list page (/collections): every collection as a tile, using the
+  same tile styles as the Collection list section, with numbered pagination.
+{% endcomment %}
+
+{{ 'section-collection-list.css' | asset_url | stylesheet_tag }}
+{{ 'component-pagination.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign columns = section.settings.columns
+  assign columns_mobile = section.settings.columns_mobile
+  assign card_vw = 100 | divided_by: columns
+  assign card_vw_mobile = 100 | divided_by: columns_mobile
+  capture sizes
+    echo '(min-width: 990px) ' | append: card_vw | append: 'vw, ' | append: card_vw_mobile | append: 'vw'
+  endcapture
+  case section.settings.image_ratio
+    when 'square'
+      assign ratio = '1 / 1'
+    when 'tall'
+      assign ratio = '2 / 3'
+    else
+      assign ratio = '4 / 5'
+  endcase
+-%}
+
+<div class="section collection-list-section color-{{ section.settings.color_scheme }} full-width">
+  <div class="page-width stack collection-list collection-list--grid collection-list--title-below" style="--columns: {{ columns }}; --columns-mobile: {{ columns_mobile }}; --tile-ratio: {{ ratio }}">
+    <h1 class="h1">{{ 'collections.title' | t }}</h1>
+
+    {%- paginate collections by section.settings.per_page -%}
+      <ul class="collection-list__grid" role="list">
+        {%- for collection in collections -%}
+          <li class="collection-tile">
+            <a class="collection-tile__link" href="{% render 'collection-url', url: collection.url, type: 'collection_link' %}">
+              <div class="collection-tile__media media">
+                {%- if collection.featured_image -%}
+                  {%- liquid
+                    if forloop.index <= columns and paginate.current_page == 1
+                      assign loading = 'eager'
+                    else
+                      assign loading = 'lazy'
+                    endif
+                  -%}
+                  {{
+                    collection.featured_image
+                    | image_url: width: 1200
+                    | image_tag: widths: '360, 540, 720, 900, 1200', sizes: sizes, loading: loading, alt: ''
+                  }}
+                {%- else -%}
+                  {%- capture placeholder -%}collection-apparel-{{ forloop.index | modulo: 4 | plus: 1 }}{%- endcapture -%}
+                  {% render 'placeholder-svg', name: placeholder, class: 'collection-tile__placeholder' %}
+                {%- endif -%}
+              </div>
+              <span class="collection-tile__text">
+                <span class="collection-tile__title h4">
+                  {{- collection.title | escape -}}
+                  {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+                </span>
+                {%- if section.settings.show_count -%}
+                  <span class="collection-tile__count text-small text-muted">{{ 'collections.product_count' | t: count: collection.products_count }}</span>
+                {%- endif -%}
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.collections_grid",
+  "class": "section-collections",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "t:sections.collections.settings.per_page.label", "min": 6, "max": 48, "step": 6, "default": 24 },
+    { "type": "range", "id": "columns", "label": "t:sections.collections.settings.columns.label", "min": 2, "max": 5, "step": 1, "default": 4 },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:sections.collections.settings.columns_mobile.label",
+      "options": [
+        { "value": "1", "label": "t:sections.collections.settings.columns_mobile.options__1.label" },
+        { "value": "2", "label": "t:sections.collections.settings.columns_mobile.options__2.label" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:sections.collections.settings.image_ratio.label",
+      "options": [
+        { "value": "portrait", "label": "t:sections.collections.settings.image_ratio.options__portrait.label" },
+        { "value": "square", "label": "t:sections.collections.settings.image_ratio.options__square.label" },
+        { "value": "tall", "label": "t:sections.collections.settings.image_ratio.options__tall.label" }
+      ],
+      "default": "portrait"
+    },
+    { "type": "checkbox", "id": "show_count", "label": "t:sections.collections.settings.show_count.label", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,57 @@
+/* Video grid (sections/video-grid.liquid). Player and play button styles
+   come from section-video.css. */
+.video-grid {
+  --stack-gap: 1.75rem;
+}
+
+.video-grid__intro {
+  --stack-gap: 0.75rem;
+  max-inline-size: 44rem;
+}
+
+.video-grid__intro > * {
+  margin: 0;
+}
+
+.video-grid__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 750px) {
+  .video-grid__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 990px) {
+  .video-grid__list {
+    grid-template-columns: repeat(var(--video-columns, 3), minmax(0, 1fr));
+  }
+}
+
+.video-grid__item {
+  --stack-gap: 0.5rem;
+}
+
+.video-grid__player {
+  aspect-ratio: var(--video-ratio, 0.8);
+}
+
+.video-grid__play {
+  inline-size: 4rem;
+  block-size: 4rem;
+}
+
+.video-grid__title,
+.video-grid__caption {
+  margin: 0;
+}
+
+.video-grid__title {
+  font-weight: var(--font-body-weight-bold);
+}

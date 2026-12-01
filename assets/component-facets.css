@@ -1,0 +1,466 @@
+/* Filters (collection and search): sidebar on wide screens, popover drawer
+   on small screens or when the layout is "drawer". */
+
+.facets {
+  position: fixed;
+  inset: 0 auto 0 0;
+  inline-size: min(24rem, 90vw);
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline-end: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  overflow: hidden;
+}
+
+[dir='rtl'] .facets {
+  inset: 0 0 0 auto;
+}
+
+.facets:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.facets::backdrop {
+  background-color: rgb(0 0 0 / 0.4);
+}
+
+html:has(.facets:popover-open) {
+  overflow: hidden;
+}
+
+.facets__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.facets__close {
+  margin-inline-end: -0.75rem;
+}
+
+.facets__form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.facets__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0 1.5rem;
+}
+
+.facets__footer {
+  padding: 1rem 1.5rem 1.5rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+/* Sidebar on wide screens: the popover is shown in place. */
+@media (min-width: 990px) {
+  .collection__layout--sidebar .facets {
+    position: static;
+    display: block;
+    inline-size: auto;
+    block-size: auto;
+    max-block-size: none;
+    border: 0;
+    overflow: visible;
+    background: none;
+  }
+
+  .collection__layout--sidebar .facets__header {
+    padding-inline: 0;
+    padding-block-start: 0;
+  }
+
+  .collection__layout--sidebar .facets__close {
+    display: none;
+  }
+
+  .collection__layout--sidebar .facets__body {
+    overflow: visible;
+    padding: 0;
+  }
+
+  .collection__layout--sidebar .facets__footer {
+    padding-inline: 0;
+    border: 0;
+  }
+
+  /* With JavaScript, filters apply on change; Apply is only a fallback. */
+  .js .collection__layout--sidebar .facets__footer {
+    display: none;
+  }
+}
+
+.facets__group {
+  border-block-end: 1px solid var(--color-border);
+}
+
+.facets__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 3.25rem;
+  font-family: var(--font-accent-family);
+  font-weight: var(--font-accent-weight);
+  font-size: 0.8125rem;
+  text-transform: var(--font-accent-case);
+  letter-spacing: var(--font-accent-letter-spacing);
+  list-style: none;
+  cursor: pointer;
+}
+
+.facets__summary::-webkit-details-marker {
+  display: none;
+}
+
+.facets__summary svg {
+  margin-inline-start: auto;
+  transition: transform 0.2s ease;
+}
+
+.facets__group[open] > .facets__summary svg {
+  transform: rotate(180deg);
+}
+
+.facets__fieldset {
+  margin: 0;
+  padding: 0 0 1rem;
+  border: 0;
+}
+
+.facets__values {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facets__values > li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.facets__checkbox {
+  flex: 0 0 auto;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin: 0;
+  accent-color: var(--color-foreground);
+}
+
+.facets__label {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.25rem;
+  cursor: pointer;
+}
+
+.facets__checkbox:disabled + .facets__label {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.facets__count {
+  margin-inline-start: auto;
+  font-size: 0.8125rem;
+}
+
+/* Swatch filters */
+.facets__values--swatch {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.facets__values--swatch .facets__label {
+  flex-direction: column;
+  gap: 0.25rem;
+  min-inline-size: 3.25rem;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.facets__values--swatch .facets__count {
+  margin: 0;
+}
+
+/* .swatch itself is in base.css (product page, cards and filters share it). */
+
+.facets__checkbox:checked + .facets__label .swatch {
+  box-shadow:
+    0 0 0 2px var(--color-background),
+    0 0 0 3px var(--color-foreground);
+}
+
+.facets__checkbox:focus-visible + .facets__label {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+.facets__price {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* Room for a full price ("12,500.00") in each field. */
+.facets__price .input {
+  min-inline-size: 0;
+  padding-inline: 0.75rem;
+}
+
+/* Active filter chips */
+.active-filters {
+  --cluster-gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.active-filters__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 2rem;
+  color: inherit;
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.active-filters__chip svg {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+.active-filters__chip:hover {
+  border-color: var(--color-foreground);
+}
+
+.active-filters__clear {
+  font-size: 0.8125rem;
+  color: inherit;
+}
+
+/* Load more and infinite scroll */
+.load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: 3rem;
+  text-align: center;
+}
+
+.load-more__progress {
+  margin: 0;
+}
+
+.load-more__bar {
+  inline-size: min(16rem, 100%);
+  block-size: 0.25rem;
+  border: 0;
+  border-radius: 1rem;
+  background-color: rgb(var(--color-foreground-rgb) / 0.12);
+  appearance: none;
+}
+
+.load-more__bar::-webkit-progress-bar {
+  background-color: rgb(var(--color-foreground-rgb) / 0.12);
+  border-radius: 1rem;
+}
+
+.load-more__bar::-webkit-progress-value {
+  background-color: var(--color-foreground);
+  border-radius: 1rem;
+}
+
+.load-more__bar::-moz-progress-bar {
+  background-color: var(--color-foreground);
+}
+
+.load-more [aria-busy='true'] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Horizontal bar on wide screens: the filter groups become a row of
+   dropdown buttons above the products (one open at a time, closed by a
+   click outside or Escape in facets.js). Small screens keep the drawer. */
+@media (min-width: 990px) {
+  .collection__layout--horizontal:not(.collection__layout--no-filters) {
+    grid-template-areas:
+      'filters'
+      'toolbar'
+      'results';
+  }
+
+  .collection__layout--horizontal .facets {
+    grid-area: filters;
+    position: static;
+    display: block;
+    inline-size: auto;
+    block-size: auto;
+    max-block-size: none;
+    border: 0;
+    overflow: visible;
+    background: none;
+  }
+
+  .collection__layout--horizontal .facets__header,
+  .collection__layout--horizontal .collection__filter-toggle {
+    display: none;
+  }
+
+  .collection__layout--horizontal .facets__body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .collection__layout--horizontal .facets__group {
+    position: relative;
+    border: 0;
+  }
+
+  .collection__layout--horizontal .facets__summary {
+    min-block-size: 2.75rem;
+    padding-inline: 1rem 0.75rem;
+    border: var(--border-width, 1px) solid var(--color-border);
+    border-radius: var(--radius-input);
+  }
+
+  .collection__layout--horizontal .facets__group[open] > .facets__summary {
+    border-color: currentColor;
+  }
+
+  .collection__layout--horizontal .facets__group > :not(summary) {
+    position: absolute;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline-start: 0;
+    z-index: 10;
+    min-inline-size: 16rem;
+    max-block-size: min(28rem, 70vh);
+    margin: 0;
+    padding: 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: var(--border-width, 1px) solid var(--color-border);
+    border-radius: var(--radius-media);
+    /* Scroll shadows: a shade at the top or bottom edge while more options
+       are hidden there, covered by the background once scrolled to the end. */
+    background:
+      linear-gradient(var(--color-background) 30%, rgb(var(--color-background-rgb) / 0)) top / 100% 2.5rem no-repeat local,
+      linear-gradient(rgb(var(--color-background-rgb) / 0), var(--color-background) 70%) bottom / 100% 2.5rem no-repeat local,
+      radial-gradient(farthest-side at 50% 0, rgb(var(--color-foreground-rgb) / 0.25), transparent) top / 100% 0.875rem no-repeat scroll,
+      radial-gradient(farthest-side at 50% 100%, rgb(var(--color-foreground-rgb) / 0.25), transparent) bottom / 100% 0.875rem no-repeat scroll,
+      var(--color-background);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.12);
+  }
+
+  /* Colors: five swatches a row, so a typical palette fits without scrolling. */
+  .collection__layout--horizontal .facets__group > :has(.facets__values--swatch) {
+    min-inline-size: 21rem;
+  }
+
+  .collection__layout--horizontal .facets__footer {
+    padding: 0;
+    border: 0;
+  }
+
+  .collection__layout--horizontal .facets__group > .facets__price {
+    min-inline-size: 20rem;
+  }
+
+  .js .collection__layout--horizontal .facets__footer {
+    display: none;
+  }
+}
+
+/* Price slider: two range inputs over one track. The track ignores the
+   pointer so each thumb stays draggable; keyboard arrows work on each. */
+.price-slider {
+  position: relative;
+  grid-column: 1 / -1;
+  block-size: 1.75rem;
+  margin-block-end: 0.5rem;
+}
+
+.price-slider::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  block-size: 0.25rem;
+  border-radius: 1rem;
+  background-color: rgb(var(--color-foreground-rgb) / 0.15);
+  transform: translateY(-50%);
+}
+
+.price-slider__range {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+}
+
+.price-slider__range::-webkit-slider-thumb {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border: 2px solid var(--color-background);
+  border-radius: 50%;
+  background-color: var(--color-foreground);
+  pointer-events: auto;
+  cursor: grab;
+  appearance: none;
+}
+
+.price-slider__range::-moz-range-thumb {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border: 2px solid var(--color-background);
+  border-radius: 50%;
+  background-color: var(--color-foreground);
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.price-slider__range::-webkit-slider-runnable-track {
+  background: none;
+}
+
+.price-slider__range::-moz-range-track {
+  background: none;
+}
+
+.price-slider__range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+.price-slider__range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}

@@ -1,0 +1,65 @@
+{% comment %}
+  "You may also like" in the cart drawer. Never placed on a page: the
+  drawer's <cart-recommendations> (assets/cart.js) asks for it through
+  Shopify's recommendations endpoint with section_id=cart-recommendations,
+  for the product added last, then drops what's already in the cart and
+  keeps the first few. A single-variant product gets an Add button; any
+  other opens quick view (or its product page without it).
+{% endcomment %}
+
+{%- if recommendations.performed and recommendations.products_count > 0 -%}
+  <ul class="cart-recs__list" role="list" data-cart-recs-list>
+    {%- for item in recommendations.products -%}
+      {%- unless item.available -%}{%- continue -%}{%- endunless -%}
+      {%- assign single = false -%}
+      {%- if item.has_only_default_variant or item.variants.size == 1 -%}
+        {%- assign single = true -%}
+      {%- endif -%}
+      <li class="cart-recs__item" data-product-id="{{ item.id }}">
+        <a class="cart-recs__media media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+          {%- if item.featured_media -%}
+            {{
+              item.featured_media.preview_image
+              | image_url: width: 200
+              | image_tag: widths: '100, 200', sizes: '72px', loading: 'lazy', alt: ''
+            }}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </a>
+        <div class="cart-recs__info">
+          <a class="cart-recs__title" href="{{ item.url }}">{{ item.title | escape }}</a>
+          {% render 'price', product: item, show_range: true %}
+        </div>
+        {%- if single -%}
+          <form action="{{ routes.cart_add_url }}" method="post" class="cart-recs__form" data-cart-recs-form>
+            <input type="hidden" name="id" value="{{ item.selected_or_first_available_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="cart-recs__button" aria-label="{{ 'cart.recommendations_add' | t: product: item.title | escape }}">
+              {{- 'icon-cart.svg' | inline_asset_content -}}
+            </button>
+          </form>
+        {%- else -%}
+          <a
+            class="cart-recs__button"
+            href="{{ item.url }}"
+            {% if settings.quick_add != 'none' or settings.card_quick_view %}
+              data-quick-add-open="{{ item.url }}"
+              aria-haspopup="dialog"
+            {% endif %}
+            aria-label="{{ 'cart.recommendations_choose' | t: product: item.title | escape }}"
+          >
+            {{- 'icon-cart.svg' | inline_asset_content -}}
+          </a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.cart_recommendations.name",
+  "settings": []
+}
+{% endschema %}

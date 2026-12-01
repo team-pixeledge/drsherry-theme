@@ -1,0 +1,29 @@
+{% doc %}
+  Outputs a collection link. With "Show sold-out products last" on (theme
+  settings), links into a collection open its in-stock products first:
+  the URL carries Shopify's availability filter, and the collection
+  section continues with the sold-out products after the last in-stock
+  page (see sections/collection.liquid). Other links pass through.
+
+  @param {string} url - The link URL
+  @param {string} [type] - The link's type (link.type); 'collection_link' or 'catalog_link' get the filter
+
+  @example
+  <a href="{% render 'collection-url', url: link.url, type: link.type %}">
+{% enddoc %}
+
+{%- liquid
+  assign result = url
+  if settings.sold_out_last
+    if type == 'collection_link' or type == 'catalog_link'
+      unless result contains 'filter.v.availability'
+        if result contains '?'
+          assign result = result | append: '&filter.v.availability=1'
+        else
+          assign result = result | append: '?filter.v.availability=1'
+        endif
+      endunless
+    endif
+  endif
+  echo result
+-%}

@@ -1,0 +1,125 @@
+{% comment %}
+  Cart drawer (mini cart). Rendered once in layout/theme.liquid with
+  {% section 'cart-drawer' %} when the cart type is "Drawer", and re-rendered
+  through the Section Rendering API (id "cart-drawer") after every change.
+  Settings live in theme settings > Cart (the editor also lists them in this
+  section's panel), so both renders always match.
+{% endcomment %}
+
+{{ 'section-cart-drawer.css' | asset_url | stylesheet_tag: media: 'print', onload: "this.media='all'" }}
+{{ 'component-free-shipping.css' | asset_url | stylesheet_tag: media: 'print', onload: "this.media='all'" }}
+{{ 'component-quantity.css' | asset_url | stylesheet_tag: media: 'print', onload: "this.media='all'" }}
+<noscript>
+  {{ 'section-cart-drawer.css' | asset_url | stylesheet_tag }}
+  {{ 'component-quantity.css' | asset_url | stylesheet_tag }}
+  {{ 'component-free-shipping.css' | asset_url | stylesheet_tag }}
+</noscript>
+<script src="{{ 'cart.js' | asset_url }}" defer></script>
+
+<cart-drawer>
+  <dialog
+    class="cart-drawer"
+    aria-labelledby="CartDrawer-Title"
+    data-scroll-lock
+  >
+    <p class="visually-hidden" role="status" aria-live="polite" data-cart-status></p>
+
+    <div class="cart-drawer__inner" data-cart-content data-item-count="{{ cart.item_count }}">
+      <div class="cart-drawer__header">
+        <h2 class="h4" id="CartDrawer-Title">
+          {{ 'cart.title' | t }}
+          {%- if cart.item_count > 0 %}
+            <span class="text-small text-muted">({{ 'cart.item_count' | t: count: cart.item_count }})</span>
+          {%- endif -%}
+        </h2>
+        <button type="button" class="cart-drawer__close" data-cart-drawer-close aria-label="{{ 'cart.close' | t }}">
+          {{- 'icon-close.svg' | inline_asset_content -}}
+        </button>
+      </div>
+
+      {%- if cart.item_count > 0 -%}
+        {% render 'free-shipping-bar' %}
+
+        <div class="cart-drawer__body">
+          <ul class="cart-drawer__items" role="list" aria-label="{{ 'cart.title' | t }}">
+            {%- for item in cart.items -%}
+              {% render 'cart-line-item', item: item, index: forloop.index %}
+            {%- endfor -%}
+          </ul>
+
+          {%- if settings.cart_drawer_recommendations -%}
+            {%- liquid
+              # The product added last leads (cart.items lists it first). Products
+              # already in the cart are dropped from the suggestions in cart.js.
+              assign in_cart = cart.items | map: 'product_id' | uniq | join: ','
+              assign recs_heading = 'cart.recommendations' | t
+              if settings.cart_drawer_recommendations_heading != blank
+                assign recs_heading = settings.cart_drawer_recommendations_heading
+              endif
+            -%}
+            <cart-recommendations
+              class="cart-recs"
+              data-url="{{ routes.product_recommendations_url }}?product_id={{ cart.items.first.product_id }}&limit=10&section_id=cart-recommendations"
+              data-exclude="{{ in_cart }}"
+              data-limit="{{ settings.cart_drawer_recommendations_count }}"
+              hidden
+            >
+              <h3 class="cart-recs__heading">{{ recs_heading | escape }}</h3>
+              <div data-cart-recs-slot></div>
+            </cart-recommendations>
+          {%- endif -%}
+        </div>
+
+        <form action="{{ routes.cart_url }}" method="post" class="cart-drawer__footer" id="CartDrawer-Form">
+          {%- if settings.cart_drawer_note -%}
+            <details class="cart-drawer__note">
+              <summary>{{ 'cart.note' | t }}</summary>
+              <label class="visually-hidden" for="CartDrawer-Note">{{ 'cart.note_label' | t }}</label>
+              <textarea class="textarea" id="CartDrawer-Note" name="note" data-cart-note>{{ cart.note }}</textarea>
+            </details>
+          {%- endif -%}
+
+          {% render 'cart-gift-wrap', id: 'CartDrawer' %}
+          {% render 'cart-discount', id: 'CartDrawer' %}
+
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <p class="cart-drawer__row text-small">
+              <span>{{ discount.title }}</span>
+              <span>-{{ discount.total_allocated_amount | money }}</span>
+            </p>
+          {%- endfor -%}
+
+          <p class="cart-drawer__row cart-drawer__subtotal">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money_with_currency }}</span>
+          </p>
+
+          <p class="text-small text-muted">
+            {%- if cart.taxes_included -%}
+              {{ 'cart.taxes_included' | t }}
+            {%- else -%}
+              {{ 'cart.taxes_excluded' | t }}
+            {%- endif -%}
+          </p>
+
+          {% render 'cart-terms', id: 'CartDrawer' %}
+          <button type="submit" name="checkout" class="button button--full">{{ 'cart.checkout' | t }}</button>
+          <a class="button button--secondary button--full" href="{{ routes.cart_url }}">{{ 'cart.view_cart' | t }}</a>
+        </form>
+      {%- else -%}
+        <div class="cart-drawer__empty stack">
+          <p class="h3">{{ 'cart.empty' | t }}</p>
+          {%- assign empty_label = 'cart.continue_shopping' | t -%}
+          <a class="button" href="{{ settings.cart_empty_button_link | default: routes.all_products_collection_url }}">{{ settings.cart_empty_button_label | default: empty_label | escape }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </dialog>
+</cart-drawer>
+
+{% schema %}
+{
+  "name": "t:sections.cart_drawer.name",
+  "settings": []
+}
+{% endschema %}

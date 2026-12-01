@@ -1,0 +1,123 @@
+{% comment %}
+  Video: a cover image with a play button; the video loads only when the
+  shopper presses play (assets/deferred-video.js), so nothing heavy loads
+  with the page. Plays a video uploaded to Shopify, else a YouTube or
+  Vimeo link (YouTube's privacy-enhanced domain). Without JavaScript the
+  uploaded video shows with its own controls, or the button links out.
+{% endcomment %}
+
+{% render 'section-stylesheet', file: 'section-video.css', index: section.index, location: section.location %}
+<script src="{{ 'deferred-video.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign video = section.settings.video
+  assign external = section.settings.video_url
+  assign cover = section.settings.cover | default: video.preview_image
+  assign description = section.settings.description | default: section.settings.heading | default: video.alt
+  assign ratio = 1.7778
+  if video and video.aspect_ratio
+    assign ratio = video.aspect_ratio
+  endif
+  assign has_video = false
+  if video or external != blank
+    assign has_video = true
+  endif
+  assign external_href = ''
+  if external.type == 'youtube'
+    assign external_src = 'https://www.youtube-nocookie.com/embed/' | append: external.id | append: '?autoplay=1&rel=0&playsinline=1'
+    assign external_href = 'https://www.youtube.com/watch?v=' | append: external.id
+  elsif external.type == 'vimeo'
+    assign external_src = 'https://player.vimeo.com/video/' | append: external.id | append: '?autoplay=1&dnt=1'
+    assign external_href = 'https://vimeo.com/' | append: external.id
+  endif
+-%}
+
+<div class="section color-{{ section.settings.color_scheme }} full-width" style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="{% unless section.settings.full_width %}page-width {% endunless %}video-section stack">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="video-section__intro stack{% if section.settings.full_width %} page-width{% endif %}">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="rte text-muted">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <deferred-video class="video-section__player media{% if section.settings.full_width %} video-section__player--full{% endif %}" style="--video-ratio: {{ ratio }}">
+      <div class="video-section__cover" data-video-cover>
+        {%- if cover -%}
+          {{
+            cover
+            | image_url: width: 2000
+            | image_tag: widths: '600, 900, 1200, 1600, 2000', sizes: '(min-width: 1200px) 1200px, 100vw', loading: 'lazy', alt: ''
+          }}
+        {%- else -%}
+          {% render 'placeholder-svg', name: 'lifestyle-2', class: 'video-section__placeholder' %}
+        {%- endif -%}
+
+        {%- if has_video -%}
+          {%- capture play_label -%}{{ 'sections.video.play' | t: title: description }}{%- endcapture -%}
+          {%- if video -%}
+            <button type="button" class="video-section__play" data-video-play aria-label="{{ play_label | strip | escape }}">
+              {{- 'icon-play.svg' | inline_asset_content -}}
+            </button>
+          {%- else -%}
+            <a class="video-section__play" href="{{ external_href }}" data-video-play aria-label="{{ play_label | strip | escape }}">
+              {{- 'icon-play.svg' | inline_asset_content -}}
+            </a>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+
+      {%- if video -%}
+        <template data-video-template>
+          {{ video | video_tag: controls: true, autoplay: true, playsinline: true, image_size: '1600x', title: description }}
+        </template>
+        <noscript>
+          {{ video | video_tag: controls: true, playsinline: true, image_size: '1600x', class: 'video-section__noscript' }}
+        </noscript>
+      {%- elsif external_src -%}
+        <template data-video-template>
+          <iframe
+            src="{{ external_src }}"
+            title="{{ description | escape }}"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen
+          ></iframe>
+        </template>
+      {%- endif -%}
+    </deferred-video>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.video.name",
+  "class": "section-video",
+  "settings": [
+    { "type": "video", "id": "video", "label": "t:sections.video.settings.video.label", "info": "t:sections.video.settings.video.info" },
+    { "type": "video_url", "id": "video_url", "label": "t:sections.video.settings.video_url.label", "info": "t:sections.video.settings.video_url.info", "accept": ["youtube", "vimeo"] },
+    { "type": "image_picker", "id": "cover", "label": "t:sections.video.settings.cover.label", "info": "t:sections.video.settings.cover.info" },
+    { "type": "text", "id": "description", "label": "t:sections.video.settings.description.label", "info": "t:sections.video.settings.description.info" },
+    { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "See it in motion" },
+    { "type": "richtext", "id": "text", "label": "t:sections.video.settings.text.label" },
+    {
+      "type": "select", "id": "heading_size", "label": "t:sections.all.heading_size.label",
+      "options": [
+        { "value": "h3", "label": "t:sections.all.heading_size.options__small.label" },
+        { "value": "h2", "label": "t:sections.all.heading_size.options__medium.label" },
+        { "value": "h1", "label": "t:sections.all.heading_size.options__large.label" }
+      ],
+      "default": "h2"
+    },
+    { "type": "checkbox", "id": "full_width", "label": "t:sections.video.settings.full_width.label", "default": false },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" },
+    { "type": "header", "content": "t:sections.all.header__spacing.content" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.all.padding_top.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.all.padding_bottom.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 }
+  ],
+  "presets": [{ "name": "t:sections.video.name" }]
+}
+{% endschema %}

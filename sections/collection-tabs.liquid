@@ -1,0 +1,219 @@
+{% comment %}
+  Collection tabs: one tab per collection, each showing that collection's
+  products as a grid of the theme's product cards (quick add works). Tabs
+  follow the WAI-ARIA pattern (assets/collection-tabs.js); each panel ends
+  with a link to the full collection.
+{% endcomment %}
+
+{% render 'section-stylesheet', file: 'component-product-card.css', index: section.index, location: section.location %}
+{% render 'product-card-assets', quick_add: section.settings.card_quick_add, quick_view: section.settings.card_quick_view %}
+{% render 'section-stylesheet', file: 'section-featured-collection.css', index: section.index, location: section.location %}
+{% render 'section-stylesheet', file: 'section-collection-tabs.css', index: section.index, location: section.location %}
+{% render 'product-card-script' %}
+<script src="{{ 'collection-tabs.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign limit = section.settings.products_to_show
+  assign placeholder_tab = 'sections.collection_tabs.placeholder_tab' | t
+  assign columns = section.settings.columns
+  assign card_vw = 100 | divided_by: columns
+  capture sizes
+    echo '(min-width: 990px) ' | append: card_vw | append: 'vw, (min-width: 750px) 33vw, 50vw'
+  endcapture
+-%}
+
+<div class="section color-{{ section.settings.color_scheme }} full-width" style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <collection-tabs class="page-width stack featured-collection collection-tabs collection-tabs--{{ section.settings.tab_alignment }}" style="--columns: {{ columns }}; --columns-mobile: {{ section.settings.columns_mobile }}">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="{{ section.settings.heading_size }} collection-tabs__heading" id="TabsHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    <div
+      class="collection-tabs__list"
+      role="tablist"
+      {% if section.settings.heading != blank %}
+        aria-labelledby="TabsHeading-{{ section.id }}"
+      {% endif %}
+    >
+      {%- for block in section.blocks -%}
+        {%- assign tab_collection = block.settings.collection -%}
+        <button
+          type="button"
+          class="collection-tabs__tab"
+          role="tab"
+          id="Tab-{{ section.id }}-{{ block.id }}"
+          aria-controls="TabPanel-{{ section.id }}-{{ block.id }}"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+          {{- block.settings.label | default: tab_collection.title | default: placeholder_tab | escape -}}
+        </button>
+      {%- endfor -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- assign tab_collection = block.settings.collection -%}
+      <div
+        class="collection-tabs__panel stack"
+        role="tabpanel"
+        id="TabPanel-{{ section.id }}-{{ block.id }}"
+        aria-labelledby="Tab-{{ section.id }}-{{ block.id }}"
+        tabindex="0"
+        {% unless forloop.first %}
+          hidden
+        {% endunless %}
+      >
+        <ul class="featured-collection__list featured-collection__list--grid" role="list">
+          {%- if tab_collection != blank and tab_collection.products_count > 0 -%}
+            {%- liquid
+              assign products = tab_collection.products
+              if settings.sold_out_last
+                assign in_stock = tab_collection.products | where: 'available'
+                assign sold_out = tab_collection.products | where: 'available', false
+                assign products = in_stock | concat: sold_out
+              endif
+              # "Show full rows only": a collection with fewer products than
+              # the limit stops at its last full desktop row (6 products in 4
+              # columns show 4), so no half-empty row; View all has the rest.
+              assign tab_limit = limit | at_most: tab_collection.products_count
+              if section.settings.full_rows and tab_limit > section.settings.columns
+                assign spare = tab_limit | modulo: section.settings.columns
+                assign tab_limit = tab_limit | minus: spare
+              endif
+            -%}
+            {%- for product in products limit: tab_limit -%}
+              <li class="featured-collection__item">
+                {% render 'product-card', product: product, sizes: sizes, image_ratio: section.settings.card_image_ratio, quick_add: section.settings.card_quick_add, quick_view: section.settings.card_quick_view, hover_image: section.settings.card_hover_image %}
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..limit) -%}
+              <li class="featured-collection__item">{% render 'product-card', image_ratio: section.settings.card_image_ratio, quick_add: section.settings.card_quick_add, quick_view: section.settings.card_quick_view, hover_image: section.settings.card_hover_image %}</li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+        {%- liquid
+          assign shown = limit
+          if tab_collection != blank
+            assign shown = limit | at_most: tab_collection.products_count
+            if section.settings.full_rows and shown > section.settings.columns
+              assign spare = shown | modulo: section.settings.columns
+              assign shown = shown | minus: spare
+            endif
+          endif
+        -%}
+        {%- if section.settings.show_view_all and tab_collection != blank and tab_collection.products_count > shown -%}
+          <a class="button button--secondary collection-tabs__view-all" href="{% render 'collection-url', url: tab_collection.url, type: 'collection_link' %}">
+            {{- 'sections.featured_collection.view_all' | t -}}
+            <span class="visually-hidden">{{ tab_collection.title }}</span>
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </collection-tabs>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.collection_tabs.name",
+  "class": "section-collection-tabs",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "Shop by category" },
+    {
+      "type": "select", "id": "heading_size", "label": "t:sections.all.heading_size.label",
+      "options": [
+        { "value": "h3", "label": "t:sections.all.heading_size.options__small.label" },
+        { "value": "h2", "label": "t:sections.all.heading_size.options__medium.label" },
+        { "value": "h1", "label": "t:sections.all.heading_size.options__large.label" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select", "id": "tab_alignment", "label": "t:sections.collection_tabs.settings.tab_alignment.label",
+      "options": [
+        { "value": "start", "label": "t:sections.all.alignment.options__start.label" },
+        { "value": "center", "label": "t:sections.all.alignment.options__center.label" }
+      ],
+      "default": "start"
+    },
+    { "type": "checkbox", "id": "full_rows", "label": "t:sections.collection_tabs.settings.full_rows.label", "info": "t:sections.collection_tabs.settings.full_rows.info", "default": true },
+    { "type": "range", "id": "products_to_show", "label": "t:sections.featured_collection.settings.products_to_show.label", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns", "label": "t:sections.featured_collection.settings.columns.label", "min": 2, "max": 5, "step": 1, "default": 4 },
+    {
+      "type": "select", "id": "columns_mobile", "label": "t:sections.featured_collection.settings.columns_mobile.label",
+      "options": [
+        { "value": "1", "label": "t:sections.featured_collection.settings.columns_mobile.options__1.label" },
+        { "value": "2", "label": "t:sections.featured_collection.settings.columns_mobile.options__2.label" }
+      ],
+      "default": "2"
+    },
+    { "type": "checkbox", "id": "show_view_all", "label": "t:sections.featured_collection.settings.show_view_all.label", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" },
+    { "type": "header", "content": "t:sections.all.header__product_cards.content", "info": "t:sections.all.header__product_cards.info" },
+    {
+      "type": "select", "id": "card_image_ratio", "label": "t:settings_schema.product_cards.settings.card_image_ratio.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "portrait", "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__portrait.label" },
+        { "value": "square", "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__square.label" },
+        { "value": "natural", "label": "t:settings_schema.product_cards.settings.card_image_ratio.options__natural.label" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select", "id": "card_quick_add", "label": "t:settings_schema.product_cards.settings.quick_add.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "sizes", "label": "t:settings_schema.product_cards.settings.quick_add.options__sizes.label" },
+        { "value": "button", "label": "t:settings_schema.product_cards.settings.quick_add.options__button.label" },
+        { "value": "none", "label": "t:settings_schema.product_cards.settings.quick_add.options__none.label" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select", "id": "card_quick_view", "label": "t:sections.all.card_quick_view.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "show", "label": "t:sections.all.card_override.options__show.label" },
+        { "value": "hide", "label": "t:sections.all.card_override.options__hide.label" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "select", "id": "card_hover_image", "label": "t:sections.all.card_hover_image.label",
+      "options": [
+        { "value": "theme", "label": "t:sections.all.card_override.options__theme.label" },
+        { "value": "show", "label": "t:sections.all.card_override.options__show.label" },
+        { "value": "hide", "label": "t:sections.all.card_override.options__hide.label" }
+      ],
+      "default": "theme"
+    },
+    { "type": "header", "content": "t:sections.all.header__spacing.content" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.all.padding_top.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.all.padding_bottom.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "t:sections.collection_tabs.blocks.tab.name",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "t:sections.featured_collection.settings.collection.label" },
+        { "type": "text", "id": "label", "label": "t:sections.collection_tabs.blocks.tab.settings.label.label", "info": "t:sections.collection_tabs.blocks.tab.settings.label.info" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.collection_tabs.name",
+      "blocks": [
+        { "type": "tab", "settings": { "label": "New in" } },
+        { "type": "tab", "settings": { "label": "Best sellers" } },
+        { "type": "tab", "settings": { "label": "Sale" } }
+      ]
+    }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

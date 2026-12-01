@@ -1,0 +1,154 @@
+/*
+ * Visitor accessibility preferences (snippets/accessibility-panel.liquid).
+ * Each rule applies only while its attribute is on <html>, set before first
+ * paint by snippets/accessibility-head.liquid and live by
+ * assets/accessibility-panel.js. The file loads only for visitors who have
+ * chosen a preference, or once the panel is opened.
+ */
+
+/* ---------- Text size ---------- */
+html[data-a11y-text='lg'] {
+  font-size: calc(var(--font-body-scale) * 112.5%);
+}
+
+html[data-a11y-text='xl'] {
+  font-size: calc(var(--font-body-scale) * 125%);
+}
+
+/* A menu that wraps onto a second row keeps it compact. */
+html:is([data-a11y-text='lg'], [data-a11y-text='xl']) .header__link {
+  min-block-size: 3rem;
+}
+
+html:is([data-a11y-text='lg'], [data-a11y-text='xl']) .header__menu {
+  row-gap: 0;
+  padding-block: 0.375rem;
+}
+
+html:is([data-a11y-text='lg'], [data-a11y-text='xl']) .header__link:focus-visible::before {
+  inset-block: 0.5rem;
+}
+
+/* ---------- High contrast ----------
+   Every color scheme becomes pure black on white or white on black, from
+   the scheme's own lightness (snippets/css-variables.liquid). */
+html[data-a11y-contrast='high'],
+html[data-a11y-contrast='high'] [class*='color-scheme-'] {
+  --color-background: rgb(var(--color-hc-background-rgb));
+  --color-background-rgb: var(--color-hc-background-rgb);
+  --color-foreground: rgb(var(--color-hc-foreground-rgb));
+  --color-foreground-rgb: var(--color-hc-foreground-rgb);
+  --color-heading: var(--color-foreground);
+  --color-muted: var(--color-foreground);
+  --color-border: var(--color-foreground);
+  --color-link: var(--color-foreground);
+  --color-button: var(--color-foreground);
+  --color-button-label: var(--color-background);
+  --color-secondary-button: var(--color-background);
+  --color-secondary-button-label: var(--color-foreground);
+}
+
+html[data-a11y-contrast='high'] :is(.input, .select, .textarea, .button, .icon-button) {
+  border-color: currentColor;
+}
+
+html[data-a11y-contrast='high'] .button:hover {
+  opacity: 1;
+}
+
+html[data-a11y-contrast='high'] .scrolling-text__item::after,
+html[data-a11y-contrast='high'] .input::placeholder,
+html[data-a11y-contrast='high'] .textarea::placeholder {
+  opacity: 1;
+}
+
+/* ---------- Underline links ---------- */
+html[data-a11y-links='underline'] a:not(.button, .skip-link),
+html[data-a11y-links='underline'] .button-link {
+  text-decoration-line: underline;
+  text-decoration-thickness: max(1px, 0.08em);
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Readable font (WCAG 1.4.12 text spacing) ---------- */
+html[data-a11y-font='readable'] {
+  --font-body-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-body-style: normal;
+  --font-heading-family: var(--font-body-family);
+  --font-heading-style: normal;
+  --font-heading-case: none;
+  --font-heading-letter-spacing: 0.12em;
+  --font-accent-family: var(--font-body-family);
+  --font-accent-style: normal;
+  --font-accent-case: none;
+  --font-accent-letter-spacing: 0.12em;
+}
+
+html[data-a11y-font='readable'] body {
+  letter-spacing: 0.12em;
+  word-spacing: 0.16em;
+  line-height: 1.6;
+}
+
+html[data-a11y-font='readable'] :is(h1, h2, h3, h4, .h0, .h1, .h2, .h3, .h4) {
+  line-height: 1.3;
+}
+
+html[data-a11y-font='readable'] .rte p + p {
+  margin-block-start: 2em;
+}
+
+/* ---------- Reduce motion ----------
+   Same as the prefers-reduced-motion rules in base.css and the sections;
+   the scripts (slideshow, videos, spin wheel, smooth scrolling) check the
+   attribute too. */
+html[data-a11y-motion='reduce'],
+html[data-a11y-motion='reduce'] *,
+html[data-a11y-motion='reduce'] *::before,
+html[data-a11y-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-a11y-motion='reduce'] .scrolling-text__track,
+html[data-a11y-motion='reduce'].reveal-on-scroll [data-reveal] {
+  animation: none;
+}
+
+html[data-a11y-motion='reduce'] :is(.scrolling-text__pause, [data-slide-pause]) {
+  display: none;
+}
+
+/* ---------- Bigger focus outline ----------
+   A thick ring with a halo in the background color, so it shows on any
+   surface. Elements that draw their focus on a parent (cards, the search
+   field, header links) get the same ring there. */
+html[data-a11y-focus='lg'] :focus-visible:not([data-quiet-focus], .header__link, .product-card__link, .search-overlay__input),
+html[data-a11y-focus='lg'] .product-card:has(.product-card__link:focus-visible),
+html[data-a11y-focus='lg'] .search-overlay__form:has(:focus-visible) {
+  outline: 4px solid var(--color-foreground) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 7px var(--color-background) !important;
+}
+
+html[data-a11y-focus='lg'] .header__link:focus-visible::before {
+  border-width: 4px;
+  box-shadow: 0 0 0 3px var(--color-background);
+}
+
+/* ---------- Larger cursor ---------- */
+html[data-a11y-cursor='lg'],
+html[data-a11y-cursor='lg'] * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 32 32'%3E%3Cpath d='M5 2v24l6.5-6 4.2 9.5 4.3-1.9-4.1-9.3H25z' fill='%23000' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3, auto;
+}
+
+html[data-a11y-cursor='lg'] :is(a, button, summary, label, select, [role='button'], [role='switch'], input:is([type='checkbox'], [type='radio'], [type='submit'], [type='button'])),
+html[data-a11y-cursor='lg'] :is(a, button, summary, label) * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 32 32'%3E%3Cpath d='M11 4a2 2 0 0 1 4 0v9a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v6.5c0 4.7-3.8 8.5-8.5 8.5h-2c-2.6 0-4.9-1.3-6.3-3.4l-4.5-6.8a2 2 0 0 1 3.3-2.3L11 20z' fill='%23000' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 13 2, pointer;
+}
+
+html[data-a11y-cursor='lg'] :is(input:not([type='checkbox'], [type='radio'], [type='submit'], [type='button'], [type='range']), textarea, [contenteditable='true']) {
+  cursor: text;
+}

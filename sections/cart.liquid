@@ -1,0 +1,228 @@
+{% comment %}
+  Cart page: free shipping progress, line items (image, options, selling
+  plan, properties, unit price, discounts, quantity, remove, total), order
+  note, order discounts, subtotal, tax note, checkout and accelerated
+  checkout, and "Complete the look" recommendations. An empty cart can be
+  centred and show products from a chosen collection (grid or slider). Quantity changes
+  re-render this section in place (assets/cart.js); without JavaScript the
+  Update button submits the form.
+{% endcomment %}
+
+{{ 'section-cart-drawer.css' | asset_url | stylesheet_tag }}
+{{ 'component-quantity.css' | asset_url | stylesheet_tag }}
+{{ 'component-free-shipping.css' | asset_url | stylesheet_tag }}
+{{ 'section-cart.css' | asset_url | stylesheet_tag }}
+{% render 'product-card-script' %}
+<script src="{{ 'cart.js' | asset_url }}" defer></script>
+{%- liquid
+  assign empty_products = section.settings.empty_collection
+  assign empty_count = section.settings.empty_products_count | default: 4
+-%}
+{%- if empty_products != blank -%}
+  {{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+  {% render 'product-card-assets' %}
+  {%- if section.settings.empty_layout == 'row' -%}
+    {{ 'component-scroll-row.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'scroll-row.js' | asset_url }}" defer></script>
+  {%- endif -%}
+{%- endif -%}
+
+<cart-page
+  class="section cart-page cart-page--empty-{{ section.settings.empty_alignment | default: 'center' }} color-{{ section.settings.color_scheme }} full-width"
+  data-section-id="{{ section.id }}"
+>
+  <p class="visually-hidden" role="status" data-cart-status></p>
+
+  <div class="page-width" data-cart-content data-item-count="{{ cart.item_count }}">
+    <div class="cart-page__header">
+      <h1 class="h1">{{ 'cart.title' | t }}</h1>
+      {%- if cart.item_count > 0 -%}
+        <p class="text-muted">{{ 'cart.item_count' | t: count: cart.item_count }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" class="cart-page__layout" novalidate>
+        <div class="cart-page__items">
+          {% render 'free-shipping-bar' %}
+
+          <ul class="cart-page__list" role="list" aria-label="{{ 'cart.title' | t }}">
+            {%- for item in cart.items -%}
+              {% render 'cart-line-item', item: item, index: forloop.index %}
+            {%- endfor -%}
+          </ul>
+
+          <p class="cart-page__update">
+            <button type="submit" name="update" class="button button--secondary button--small">{{ 'cart.update' | t }}</button>
+          </p>
+        </div>
+
+        <aside class="cart-page__summary" aria-labelledby="CartSummaryTitle">
+          <h2 class="h4" id="CartSummaryTitle">{{ 'cart.summary' | t }}</h2>
+
+          {%- if section.settings.show_note -%}
+            {%- comment -%} Collapsed until wanted (open when a note exists), so Checkout stays near the top on phones. {%- endcomment -%}
+            <details class="cart-page__note"{% if cart.note != blank %} open{% endif %}>
+              <summary>{{ 'cart.note' | t }}</summary>
+              <div class="field">
+                <label class="visually-hidden" for="CartPageNote">{{ 'cart.note_label' | t }}</label>
+                <textarea class="textarea" id="CartPageNote" name="note" data-cart-note>{{ cart.note }}</textarea>
+              </div>
+            </details>
+          {%- endif -%}
+
+          {% render 'cart-gift-wrap', id: 'CartPage' %}
+
+          {%- if section.settings.show_shipping_estimator -%}
+            {% render 'shipping-estimator' %}
+          {%- endif -%}
+
+          {% render 'cart-discount', id: 'CartPage' %}
+
+          {%- if cart.cart_level_discount_applications.size > 0 -%}
+            <ul class="cart-page__discounts" role="list" aria-label="{{ 'cart.discounts' | t }}">
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <li class="cart-drawer__row text-small">
+                  <span>{{ discount.title }}</span>
+                  <span>-{{ discount.total_allocated_amount | money }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          <p class="cart-drawer__row cart-drawer__subtotal">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money_with_currency }}</span>
+          </p>
+
+          <p class="text-small text-muted">
+            {%- if cart.taxes_included -%}
+              {{ 'cart.taxes_included' | t }}
+            {%- else -%}
+              {{ 'cart.taxes_excluded' | t }}
+            {%- endif -%}
+          </p>
+
+          {% render 'cart-terms', id: 'CartPage' %}
+          <button type="submit" name="checkout" class="button button--full">{{ 'cart.checkout' | t }}</button>
+
+          {%- if additional_checkout_buttons and section.settings.show_accelerated_checkout -%}
+            <div class="cart-page__wallets">{{ content_for_additional_checkout_buttons }}</div>
+          {%- endif -%}
+        </aside>
+      </form>
+    {%- else -%}
+      <div class="cart-page__empty stack">
+        <p class="h3">{{ 'cart.empty' | t }}</p>
+        <p class="text-muted">{{ 'cart.empty_hint' | t }}</p>
+        {%- assign empty_label = 'cart.continue_shopping' | t -%}
+        <p><a class="button" href="{{ settings.cart_empty_button_link | default: routes.all_products_collection_url }}">{{ settings.cart_empty_button_label | default: empty_label | escape }}</a></p>
+        {%- if shop.customer_accounts_enabled and customer == nil -%}
+          <p class="text-small">{{ 'cart.login_html' | t: link: routes.account_login_url }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if empty_products != blank and empty_products.products_count > 0 -%}
+        {%- liquid
+          assign empty_heading = section.settings.empty_heading | strip
+          if empty_heading == blank
+            assign empty_heading = 'cart.empty_products' | t
+          endif
+          assign empty_vw = 100 | divided_by: empty_count
+          if empty_vw < 25
+            assign empty_vw = 25
+          endif
+          capture empty_sizes
+            echo '(min-width: 990px) ' | append: empty_vw | append: 'vw, (min-width: 750px) 33vw, 50vw'
+          endcapture
+        -%}
+        <div class="cart-page__suggestions stack" style="--columns: {{ empty_count | at_most: 4 }}">
+          <h2 class="h3">{{ empty_heading | escape }}</h2>
+          {%- if section.settings.empty_layout == 'row' -%}<scroll-row class="scroll-row cart-page__suggestions-scroll">{%- endif -%}
+          <ul
+            class="cart-page__suggestions-list cart-page__suggestions-list--{{ section.settings.empty_layout | default: 'grid' }}"
+            role="list"
+            {% if section.settings.empty_layout == 'row' %}
+              data-scroll-row-list
+              tabindex="0"
+              aria-label="{{ empty_heading | escape }}"
+            {% endif %}
+          >
+            {%- for product in empty_products.products limit: empty_count -%}
+              <li>{% render 'product-card', product: product, sizes: empty_sizes %}</li>
+            {%- endfor -%}
+          </ul>
+          {%- if section.settings.empty_layout == 'row' -%}
+              <button type="button" class="scroll-row__button scroll-row__button--prev" data-scroll-row-prev hidden aria-label="{{ 'general.scroll_row.previous' | t }}">
+                {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+              </button>
+              <button type="button" class="scroll-row__button scroll-row__button--next" data-scroll-row-next hidden aria-label="{{ 'general.scroll_row.next' | t }}">
+                {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+              </button>
+            </scroll-row>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.show_complete_the_look and cart.item_count > 0 -%}
+    {%- assign first_product = cart.items.first.product -%}
+    <div
+      class="cart-page__look"
+      data-related-url="{{ routes.product_recommendations_url }}?product_id={{ first_product.id }}&amp;limit=4&amp;intent=complementary&amp;section_id=product-recommendations"
+      data-cart-look
+    ></div>
+    <script>
+      (() => {
+        const el = document.querySelector('[data-cart-look]');
+        if (!el) return;
+        fetch(el.dataset.relatedUrl)
+          .then((response) => response.text())
+          .then((html) => {
+            const list = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-recommendations-list]');
+            if (!list || !list.children.length) return;
+            const heading = document.createElement('h2');
+            heading.className = 'h3';
+            heading.textContent = {{ 'cart.complete_the_look' | t | json }};
+            el.replaceChildren(heading, list);
+          })
+          .catch(() => {});
+      })();
+    </script>
+  {%- endif -%}
+</cart-page>
+
+{% schema %}
+{
+  "name": "t:sections.cart.name",
+  "class": "section-cart",
+  "settings": [
+    { "type": "checkbox", "id": "show_note", "label": "t:sections.cart.settings.show_note.label", "default": true },
+    { "type": "checkbox", "id": "show_shipping_estimator", "label": "t:sections.cart.settings.show_shipping_estimator.label", "info": "t:sections.cart.settings.show_shipping_estimator.info", "default": false },
+    { "type": "checkbox", "id": "show_accelerated_checkout", "label": "t:sections.cart.settings.show_accelerated_checkout.label", "default": true },
+    { "type": "checkbox", "id": "show_complete_the_look", "label": "t:sections.cart.settings.show_complete_the_look.label", "info": "t:sections.cart.settings.show_complete_the_look.info", "default": true },
+    { "type": "header", "content": "t:sections.cart.settings.header__empty.content" },
+    {
+      "type": "select", "id": "empty_alignment", "label": "t:sections.cart.settings.empty_alignment.label",
+      "options": [
+        { "value": "start", "label": "t:sections.cart.settings.empty_alignment.options__start.label" },
+        { "value": "center", "label": "t:sections.cart.settings.empty_alignment.options__center.label" }
+      ],
+      "default": "center"
+    },
+    { "type": "collection", "id": "empty_collection", "label": "t:sections.cart.settings.empty_collection.label", "info": "t:sections.cart.settings.empty_collection.info" },
+    { "type": "text", "id": "empty_heading", "label": "t:sections.cart.settings.empty_heading.label", "info": "t:sections.cart.settings.empty_heading.info" },
+    { "type": "range", "id": "empty_products_count", "label": "t:sections.cart.settings.empty_products_count.label", "min": 2, "max": 12, "step": 1, "default": 4 },
+    {
+      "type": "select", "id": "empty_layout", "label": "t:sections.cart.settings.empty_layout.label",
+      "options": [
+        { "value": "grid", "label": "t:sections.cart.settings.empty_layout.options__grid.label" },
+        { "value": "row", "label": "t:sections.cart.settings.empty_layout.options__row.label" }
+      ],
+      "default": "grid"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

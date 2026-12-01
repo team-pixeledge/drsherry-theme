@@ -1,0 +1,178 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": "Dr Sherry",
+  "presets": {
+    "Dr Sherry": {
+      "type_heading_font": "playfair_display_n4",
+      "type_body_font": "dm_sans_n4",
+      "type_accent_font": "dm_sans_n6",
+      "heading_letter_spacing": 0,
+      "heading_scale": 105,
+      "button_radius": 40,
+      "input_radius": 10,
+      "media_radius": 20,
+      "button_style": "solid",
+      "card_style": "plain",
+      "badge_style": "pill",
+      "border_width": 1,
+      "card_image_ratio": "square",
+      "section_spacing": 72,
+      "quick_add": "button",
+      "page_width": "1440px",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FBF8F5",
+            "foreground": "#1E2A3B",
+            "heading": "#0C3A6B",
+            "muted": "#596273",
+            "border": "#E4DAD5",
+            "link": "#0C3A6B",
+            "button": "#0C3A6B",
+            "button_label": "#FFFFFF",
+            "secondary_button": "#FBF8F5",
+            "secondary_button_label": "#0C3A6B"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#FFFFFF",
+            "foreground": "#1E2A3B",
+            "heading": "#0C3A6B",
+            "muted": "#596273",
+            "border": "#E6E1DE",
+            "link": "#0C3A6B",
+            "button": "#0C3A6B",
+            "button_label": "#FFFFFF",
+            "secondary_button": "#FFFFFF",
+            "secondary_button_label": "#0C3A6B"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#F4E4E3",
+            "foreground": "#1E2A3B",
+            "heading": "#0C3A6B",
+            "muted": "#5A4F56",
+            "border": "#E2C9C8",
+            "link": "#8E2F52",
+            "button": "#0C3A6B",
+            "button_label": "#FFFFFF",
+            "secondary_button": "#F4E4E3",
+            "secondary_button_label": "#0C3A6B"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#0C3A6B",
+            "foreground": "#FFFFFF",
+            "heading": "#FFFFFF",
+            "muted": "#C9D6E6",
+            "border": "#2D5A88",
+            "link": "#F7D2D0",
+            "button": "#F7D2D0",
+            "button_label": "#0C3A6B",
+            "secondary_button": "#0C3A6B",
+            "secondary_button_label": "#FFFFFF"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#8E2F52",
+            "foreground": "#FFFFFF",
+            "heading": "#FFFFFF",
+            "muted": "#F3D9E2",
+            "border": "#B05A79",
+            "link": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#8E2F52",
+            "secondary_button": "#8E2F52",
+            "secondary_button_label": "#FFFFFF"
+          }
+        },
+        "scheme-6": {
+          "settings": {
+            "background": "#F1EDE7",
+            "foreground": "#1E2A3B",
+            "heading": "#0C3A6B",
+            "muted": "#595F69",
+            "border": "#DDD4C8",
+            "link": "#0C3A6B",
+            "button": "#0C3A6B",
+            "button_label": "#FFFFFF",
+            "secondary_button": "#F1EDE7",
+            "secondary_button_label": "#0C3A6B"
+          }
+        },
+        "scheme-7": {
+          "settings": {
+            "background": "#FBE3A6",
+            "foreground": "#1E2A3B",
+            "heading": "#0C3A6B",
+            "muted": "#5B4A1E",
+            "border": "#E8C66E",
+            "link": "#0C3A6B",
+            "button": "#0C3A6B",
+            "button_label": "#FFFFFF",
+            "secondary_button": "#FBE3A6",
+            "secondary_button_label": "#0C3A6B"
+          }
+        },
+        "scheme-8": {
+          "settings": {
+            "background": "#E3EDE7",
+            "foreground": "#1E2A3B",
+            "heading": "#1F4D3A",
+            "muted": "#4C5E55",
+            "border": "#C4D6CB",
+            "link": "#1F4D3A",
+            "button": "#1F4D3A",
+            "button_label": "#FFFFFF",
+            "secondary_button": "#E3EDE7",
+            "secondary_button_label": "#1F4D3A"
+          }
+        },
+        "scheme-9": {
+          "settings": {
+            "background": "#ECE8F5",
+            "foreground": "#1E2A3B",
+            "heading": "#3E2F6B",
+            "muted": "#56506A",
+            "border": "#D3CCE6",
+            "link": "#3E2F6B",
+            "button": "#3E2F6B",
+            "button_label": "#FFFFFF",
+            "secondary_button": "#ECE8F5",
+            "secondary_button_label": "#3E2F6B"
+          }
+        },
+        "scheme-10": {
+          "settings": {
+            "background": "#14202E",
+            "foreground": "#F4EFEA",
+            "heading": "#F7D2D0",
+            "muted": "#B8C0CB",
+            "border": "#33414F",
+            "link": "#F7D2D0",
+            "button": "#F7D2D0",
+            "button_label": "#14202E",
+            "secondary_button": "#14202E",
+            "secondary_button_label": "#F4EFEA"
+          }
+        }
+      },
+      "social_instagram": "https://www.instagram.com/drsherryr",
+      "social_facebook": "https://www.facebook.com/DrSherryR",
+      "social_youtube": "https://www.youtube.com/channel/UCEz1JO9ZhowmqBPD2cEuNVA",
+      "social_linkedin": "https://www.linkedin.com/in/drsherry"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{% doc %}
+  Numbered pagination for "Show sold-out products last": one run of page
+  numbers across the in-stock part (pages 1 to in_pages) and the sold-out
+  part after it. Each number links to its part's own filtered page. Shows
+  the first and last page, the pages around the current one, and an
+  ellipsis for the gaps (like Shopify's paginate.parts).
+
+  A plain link's first page (current: 0) isn't a page of that list: it
+  shows the collection's first products, in-stock first. No number is
+  current, and "1" and Next both go to the in-stock part's first page, so
+  no in-stock product is skipped (a few the plain page showed repeat).
+
+  @param {number} current - This page's number in the whole list; 0 on a plain link's first page
+  @param {number} total - Pages in the whole list
+  @param {number} in_pages - Pages in the in-stock part
+  @param {string} in_url - Collection URL with the in-stock filter
+  @param {string} out_url - Collection URL with the sold-out filter
+
+  @example
+  {% render 'pagination-stock', current: 3, total: 8, in_pages: 5, in_url: in_url, out_url: out_url %}
+{% enddoc %}
+
+{%- if total > 1 -%}
+  {%- liquid
+    assign previous = current | minus: 1
+    assign next = current | plus: 1
+    assign window_start = current | minus: 1
+    assign window_end = current | plus: 1
+  -%}
+  <nav class="pagination" aria-label="{{ 'general.pagination.label' | t }}">
+    <ul class="pagination__list" role="list">
+      {%- if current > 1 -%}
+        {%- liquid
+          if previous > in_pages
+            assign part_page = previous | minus: in_pages
+            assign href = out_url | append: '&page=' | append: part_page
+          else
+            assign href = in_url | append: '&page=' | append: previous
+          endif
+        -%}
+        <li>
+          <a class="pagination__item" href="{{ href }}" aria-label="{{ 'general.pagination.previous' | t }}" data-facets-link>
+            <span class="pagination__arrow pagination__arrow--prev" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>
+          </a>
+        </li>
+      {%- endif -%}
+
+      {%- assign gap = false -%}
+      {%- for page_number in (1..total) -%}
+        {%- if page_number == 1 or page_number == total or page_number >= window_start and page_number <= window_end -%}
+          {%- assign gap = false -%}
+          <li>
+            {%- if page_number == current -%}
+              <span class="pagination__item pagination__item--current" aria-current="page" aria-label="{{ 'general.pagination.page' | t: number: page_number }}">{{ page_number }}</span>
+            {%- else -%}
+              {%- liquid
+                if page_number > in_pages
+                  assign part_page = page_number | minus: in_pages
+                  assign href = out_url | append: '&page=' | append: part_page
+                else
+                  assign href = in_url | append: '&page=' | append: page_number
+                endif
+              -%}
+              <a class="pagination__item" href="{{ href }}" aria-label="{{ 'general.pagination.page' | t: number: page_number }}" data-facets-link>{{ page_number }}</a>
+            {%- endif -%}
+          </li>
+        {%- elsif gap == false -%}
+          {%- assign gap = true -%}
+          <li><span class="pagination__item">&hellip;</span></li>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if current < total -%}
+        {%- liquid
+          if next > in_pages
+            assign part_page = next | minus: in_pages
+            assign href = out_url | append: '&page=' | append: part_page
+          else
+            assign href = in_url | append: '&page=' | append: next
+          endif
+        -%}
+        <li>
+          <a class="pagination__item" href="{{ href }}" aria-label="{{ 'general.pagination.next' | t }}" data-facets-link>
+            <span class="pagination__arrow" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>
+          </a>
+        </li>
+      {%- endif -%}
+    </ul>
+  </nav>
+{%- endif -%}

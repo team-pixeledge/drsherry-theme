@@ -1,0 +1,78 @@
+{% comment %}
+  Age verifier: asks visitors to confirm their age before browsing. Off by
+  default. Opens straight away (small inline script, before the rest of the
+  page's scripts) over an opaque backdrop; the answer is remembered in the
+  visitor's browser for the chosen number of days. Declining shows a
+  message instead of the store. Not shown in the editor unless selected.
+  Rendered from layout/theme.liquid.
+{% endcomment %}
+
+{%- if section.settings.enable or request.design_mode -%}
+  {{ 'component-age-verifier.css' | asset_url | stylesheet_tag }}
+  <dialog
+    class="age-verifier color-{{ section.settings.color_scheme }}"
+    id="AgeVerifier"
+    aria-labelledby="AgeVerifier-title"
+    aria-describedby="AgeVerifier-text"
+    data-days="{{ section.settings.remember_days }}"
+    data-enabled="{{ section.settings.enable }}"
+    data-section-id="{{ section.id }}"
+    data-scroll-lock
+  >
+    <h2 class="h3" id="AgeVerifier-title">{{ section.settings.heading | escape }}</h2>
+    <div class="rte" id="AgeVerifier-text">{{ section.settings.text }}</div>
+    <div class="age-verifier__actions" data-age-actions>
+      <button type="button" class="button" data-age-confirm>{{ section.settings.confirm_label | escape }}</button>
+      <button type="button" class="button button--secondary" data-age-decline>{{ section.settings.decline_label | escape }}</button>
+    </div>
+    <p class="age-verifier__declined" role="alert" data-age-declined hidden>{{ section.settings.declined_text | escape }}</p>
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.getElementById('AgeVerifier');
+      const key = 'drs:age-verified';
+      const days = Number(dialog.dataset.days) || 30;
+      let verified = false;
+      try {
+        verified = Date.now() - Number(localStorage.getItem(key) || 0) < days * 86400000;
+      } catch (error) {}
+      // Escape must not dismiss it without an answer.
+      dialog.addEventListener('cancel', (event) => event.preventDefault());
+      dialog.querySelector('[data-age-confirm]').addEventListener('click', () => {
+        try {
+          localStorage.setItem(key, String(Date.now()));
+        } catch (error) {}
+        dialog.close();
+      });
+      dialog.querySelector('[data-age-decline]').addEventListener('click', () => {
+        dialog.querySelector('[data-age-actions]').hidden = true;
+        dialog.querySelector('[data-age-declined]').hidden = false;
+      });
+      if (window.Shopify && window.Shopify.designMode) {
+        document.addEventListener('shopify:section:select', (event) => {
+          if (event.detail.sectionId === dialog.dataset.sectionId && !dialog.open) dialog.showModal();
+        });
+        document.addEventListener('shopify:section:deselect', () => dialog.close());
+        return;
+      }
+      if (dialog.dataset.enabled === 'true' && !verified) dialog.showModal();
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.age_verifier.name",
+  "class": "section-age-verifier",
+  "settings": [
+    { "type": "checkbox", "id": "enable", "label": "t:sections.age_verifier.settings.enable.label", "default": false },
+    { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "Are you of legal age?" },
+    { "type": "richtext", "id": "text", "label": "t:sections.age_verifier.settings.text.label", "default": "<p>You must be of legal age in your country to visit this store.</p>" },
+    { "type": "text", "id": "confirm_label", "label": "t:sections.age_verifier.settings.confirm_label.label", "default": "Yes, enter" },
+    { "type": "text", "id": "decline_label", "label": "t:sections.age_verifier.settings.decline_label.label", "default": "No" },
+    { "type": "text", "id": "declined_text", "label": "t:sections.age_verifier.settings.declined_text.label", "default": "Sorry, you can't visit this store." },
+    { "type": "range", "id": "remember_days", "label": "t:sections.age_verifier.settings.remember_days.label", "min": 1, "max": 90, "step": 1, "unit": "d", "default": 30 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

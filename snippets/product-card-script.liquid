@@ -1,0 +1,22 @@
+{% doc %}
+  Loads assets/product-card.js (quick add, swatches, quick view) on pages
+  that show product cards, and nowhere else. Rendered by every section that
+  renders cards, or whose container gets cards later (recommendations,
+  recently viewed). A module script: the browser runs one URL once, so
+  several sections on a page share it and its listeners never double up.
+  The search overlay imports it when it opens. Also loads
+  assets/autoplay-video.js when card videos are on (Theme settings > Product
+  video).
+
+  @param {boolean} [force] - Load even when the theme settings have quick add, swatches and quick view off (a section override turned one on)
+
+  @example
+  {% render 'product-card-script' %}
+{% enddoc %}
+
+{%- if force or settings.quick_add != 'none' or settings.card_swatches or settings.card_quick_view -%}
+  <script src="{{ 'product-card.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+{%- if settings.card_video -%}
+  <script src="{{ 'autoplay-video.js' | asset_url }}" type="module"></script>
+{%- endif -%}

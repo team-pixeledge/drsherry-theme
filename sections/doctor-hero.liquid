@@ -1,0 +1,227 @@
+{% comment %}
+  Doctor intro hero: a portrait beside an eyebrow, a heading with an
+  optional script accent line, text, credential chips and up to four
+  buttons. Built for a practitioner-led brand: the person is the
+  first thing a visitor sees. The portrait is the page's LCP image when
+  this is the first section, so it loads eagerly with high priority.
+{% endcomment %}
+
+{% render 'section-stylesheet', file: 'section-doctor-hero.css', index: section.index, location: section.location %}
+
+{%- liquid
+  assign image = section.settings.image
+  assign is_first = false
+  if section.index == 1 and section.location == 'template'
+    assign is_first = true
+  endif
+  assign focal_style = ''
+  if image.presentation.focal_point
+    assign focal_style = 'object-position: ' | append: image.presentation.focal_point
+  endif
+  assign credentials = section.blocks | where: 'type', 'credential'
+  assign buttons = section.blocks | where: 'type', 'button'
+-%}
+
+<div class="section color-{{ section.settings.color_scheme }} full-width doctor-hero-section" style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width doctor-hero doctor-hero--image-{{ section.settings.image_position }}">
+    <div class="doctor-hero__visual">
+      {%- if section.settings.show_shape -%}
+        <span class="doctor-hero__shape" aria-hidden="true"></span>
+      {%- endif -%}
+      <div class="doctor-hero__media media">
+        {%- if image -%}
+          {%- liquid
+            if is_first
+              assign loading = 'eager'
+              assign priority = 'high'
+            else
+              assign loading = 'lazy'
+              assign priority = 'auto'
+            endif
+          -%}
+          {{
+            image
+            | image_url: width: 1400
+            | image_tag:
+              widths: '360, 480, 640, 800, 1000, 1200, 1400',
+              sizes: '(min-width: 990px) 42vw, 90vw',
+              loading: loading,
+              fetchpriority: priority,
+              style: focal_style
+          }}
+        {%- else -%}
+          {% render 'placeholder-svg', name: 'image', class: 'doctor-hero__placeholder' %}
+        {%- endif -%}
+      </div>
+      {%- if section.settings.badge_title != blank -%}
+        <div class="doctor-hero__badge color-{{ section.settings.badge_color_scheme }}">
+          <p class="doctor-hero__badge-title">{{ section.settings.badge_title | escape }}</p>
+          {%- if section.settings.badge_text != blank -%}
+            <p class="doctor-hero__badge-text">{{ section.settings.badge_text | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="doctor-hero__content stack">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="label doctor-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank or section.settings.heading_accent != blank -%}
+        {%- if is_first -%}<h1 class="doctor-hero__heading {{ section.settings.heading_size }}">{%- else -%}<h2 class="doctor-hero__heading {{ section.settings.heading_size }}">{%- endif -%}
+          {{- section.settings.heading | escape -}}
+          {%- if section.settings.heading_accent != blank -%}
+            <span class="doctor-hero__accent">{{ section.settings.heading_accent | escape }}</span>
+          {%- endif -%}
+        {%- if is_first -%}</h1>{%- else -%}</h2>{%- endif -%}
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="rte doctor-hero__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.signature != blank -%}
+        <p class="doctor-hero__signature">{{ section.settings.signature | escape }}</p>
+      {%- endif -%}
+
+      {%- if credentials.size > 0 -%}
+        <ul class="doctor-hero__credentials" role="list">
+          {%- for block in credentials -%}
+            <li class="doctor-hero__credential" {{ block.shopify_attributes }}>
+              {%- if block.settings.icon != 'none' -%}
+                {%- assign icon_file = 'icon-' | append: block.settings.icon | append: '.svg' -%}
+                <span class="doctor-hero__credential-icon">{{ icon_file | inline_asset_content }}</span>
+              {%- endif -%}
+              {{ block.settings.text | escape }}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if buttons.size > 0 -%}
+        <div class="doctor-hero__buttons">
+          {%- for block in buttons -%}
+            {%- if block.settings.label != blank -%}
+              {%- liquid
+                assign button_class = 'button'
+                case block.settings.style
+                  when 'secondary'
+                    assign button_class = 'button button--secondary'
+                  when 'link'
+                    assign button_class = 'button-link doctor-hero__link'
+                endcase
+              -%}
+              <a
+                class="{{ button_class }}"
+                href="{{ block.settings.link | default: routes.all_products_collection_url }}"
+                {% if block.settings.new_tab %}target="_blank" rel="noopener"{% endif %}
+                {{ block.shopify_attributes }}
+              >
+                {{- block.settings.label | escape -}}
+                {%- if block.settings.new_tab -%}
+                  <span class="visually-hidden"> {{ 'accessibility.opens_new_window' | t }}</span>
+                {%- endif -%}
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Doctor intro",
+  "class": "section-doctor-hero",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Portrait" },
+    {
+      "type": "select", "id": "image_position", "label": "Portrait position",
+      "options": [
+        { "value": "start", "label": "Left" },
+        { "value": "end", "label": "Right" }
+      ],
+      "default": "end"
+    },
+    { "type": "checkbox", "id": "show_shape", "label": "Show soft shape behind portrait", "default": true },
+    { "type": "header", "content": "Floating badge" },
+    { "type": "text", "id": "badge_title", "label": "Badge title", "default": "30+ years", "info": "Leave empty to hide the badge" },
+    { "type": "text", "id": "badge_text", "label": "Badge text", "default": "Board-certified OB/GYN" },
+    { "type": "color_scheme", "id": "badge_color_scheme", "label": "Badge color scheme", "default": "scheme-4" },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Support · Health · Wellness — for every age" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Let's continue" },
+    { "type": "text", "id": "heading_accent", "label": "Heading accent line", "default": "the conversation", "info": "Shown on its own line in italic" },
+    {
+      "type": "select", "id": "heading_size", "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Medium" },
+        { "value": "h1", "label": "Large" },
+        { "value": "h0", "label": "Extra large" }
+      ],
+      "default": "h0"
+    },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>I'm Dr. Sherry, an OB/GYN who has spent more than 30 years helping women feel informed, comfortable and confident about their health, from puberty to menopause.</p>" },
+    { "type": "text", "id": "signature", "label": "Signature", "default": "— Dr. Sherry Ross" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 72 }
+  ],
+  "blocks": [
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shop wellness products" },
+        { "type": "url", "id": "link", "label": "Link" },
+        {
+          "type": "select", "id": "style", "label": "Style",
+          "options": [
+            { "value": "primary", "label": "Primary" },
+            { "value": "secondary", "label": "Secondary" },
+            { "value": "link", "label": "Text link" }
+          ],
+          "default": "primary"
+        },
+        { "type": "checkbox", "id": "new_tab", "label": "Open in a new tab", "default": false }
+      ]
+    },
+    {
+      "type": "credential",
+      "name": "Credential",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Board-certified OB/GYN" },
+        {
+          "type": "select", "id": "icon", "label": "Icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "stethoscope", "label": "Doctor" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "star", "label": "Star" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "chat", "label": "Chat" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "package", "label": "Package" }
+          ],
+          "default": "stethoscope"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Doctor intro",
+      "blocks": [
+        { "type": "credential", "settings": { "text": "Board-certified OB/GYN", "icon": "stethoscope" } },
+        { "type": "credential", "settings": { "text": "Best-selling author", "icon": "star" } },
+        { "type": "button", "settings": { "label": "Shop wellness products", "style": "primary" } },
+        { "type": "button", "settings": { "label": "Meet Dr. Sherry", "style": "secondary" } }
+      ]
+    }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

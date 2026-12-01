@@ -1,0 +1,16 @@
+{% comment %}
+  One product card for the Recently viewed section, requested by
+  assets/recently-viewed.js as {product.url}?section_id=recently-viewed-card.
+  Not added from the editor.
+{% endcomment %}
+
+<li class="featured-collection__item" data-recent-card>
+  {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw' %}
+</li>
+
+{% schema %}
+{
+  "name": "t:sections.recently_viewed.card_name",
+  "settings": []
+}
+{% endschema %}

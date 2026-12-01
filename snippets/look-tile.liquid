@@ -1,0 +1,49 @@
+{% doc %}
+  Look tile inside the collection grid: an outfit photo with its pieces
+  listed under it (title and price, each a link), one or two columns wide,
+  and an optional link (for example to the lookbook). Styles live in
+  section-collection.css.
+
+  @param {object} block - The collection section's look block
+  @param {string} sizes - The grid's image sizes attribute
+
+  @example
+  {% render 'look-tile', block: block, sizes: sizes %}
+{% enddoc %}
+
+{%- liquid
+  assign image = block.settings.image
+  assign image_alt = image.alt | default: block.settings.heading | default: ''
+-%}
+
+<li class="product-grid__promo look-tile promo-tile--span-{{ block.settings.width }}" {{ block.shopify_attributes }}>
+  <div class="look-tile__media media" style="aspect-ratio: {{ image.aspect_ratio | default: 0.8 }}">
+    {%- if image -%}
+      {{
+        image
+        | image_url: width: 1400
+        | image_tag: widths: '360, 540, 720, 1000, 1400', sizes: sizes, loading: 'lazy', alt: image_alt
+      }}
+    {%- else -%}
+      {% render 'placeholder-svg', name: 'lifestyle-1', class: 'look-tile__placeholder' %}
+    {%- endif -%}
+  </div>
+  <div class="look-tile__content stack">
+    {%- if block.settings.heading != blank -%}
+      <p class="h4 look-tile__heading">{{ block.settings.heading | escape }}</p>
+    {%- endif -%}
+    {%- if block.settings.products.size > 0 -%}
+      <ul class="look-tile__pieces" role="list">
+        {%- for piece in block.settings.products -%}
+          <li class="look-tile__piece">
+            <a class="look-tile__piece-link" href="{{ piece.url }}">{{ piece.title | escape }}</a>
+            {% render 'price', product: piece %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if block.settings.link_label != blank and block.settings.link != blank -%}
+      <a class="link look-tile__link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</li>

@@ -1,0 +1,61 @@
+{% doc %}
+  Discount code field for the cart drawer and the cart page: apply a code,
+  see the codes applied (with Remove), and a message when a code doesn't
+  apply to this cart. Applied through /cart/update.js (assets/cart.js); the
+  input has no name, so pressing Enter never submits the checkout form.
+  Theme settings > Cart > Show discount code field.
+
+  @param {string} id - Unique id prefix
+
+  @example
+  {% render 'cart-discount', id: 'CartDrawer' %}
+{% enddoc %}
+
+{%- if settings.cart_discount_field -%}
+  <details class="cart-discount"{% if cart.cart_level_discount_applications.size > 0 %} open{% endif %} data-cart-discount>
+    <summary class="cart-discount__summary">{{ 'cart.discount_code' | t }}</summary>
+    <div class="cart-discount__body">
+      <div class="cart-discount__row">
+        <label class="visually-hidden" for="{{ id }}-Discount">{{ 'cart.discount_code' | t }}</label>
+        <input
+          class="input cart-discount__input"
+          id="{{ id }}-Discount"
+          type="text"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          placeholder="{{ 'cart.discount_placeholder' | t }}"
+          data-cart-discount-input
+        >
+        <button type="button" class="button button--secondary cart-discount__apply" data-cart-discount-apply>
+          {{- 'cart.discount_apply' | t -}}
+        </button>
+      </div>
+      <p class="cart-discount__error text-small" role="alert" data-cart-discount-error hidden>{{ 'cart.discount_invalid' | t }}</p>
+      {%- liquid
+        # Codes applied to the cart. cart.discount_codes is empty in Liquid
+        # (the cart JSON has it), so the applied code discounts are read
+        # from the discount applications: a code's title is the code.
+        assign applied_codes = ''
+        for application in cart.discount_applications
+          if application.type == 'discount_code'
+            assign applied_codes = applied_codes | append: application.title | append: '|'
+          endif
+        endfor
+        assign applied_codes = applied_codes | split: '|' | uniq
+      -%}
+      {%- if applied_codes.size > 0 -%}
+        <ul class="cart-discount__codes cluster" role="list">
+          {%- for discount_code in applied_codes -%}
+            <li class="cart-discount__code">
+              <span>{{ discount_code | escape }}</span>
+              <button type="button" class="cart-discount__remove" data-cart-discount-remove="{{ discount_code | escape }}" aria-label="{{ 'cart.discount_remove' | t: code: discount_code }}">
+                {{- 'icon-close.svg' | inline_asset_content -}}
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </details>
+{%- endif -%}

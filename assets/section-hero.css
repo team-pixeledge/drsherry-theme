@@ -1,0 +1,130 @@
+.hero {
+  position: relative;
+  display: grid;
+  grid-template: 'stack' / 1fr;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero--small {
+  min-block-size: 22rem;
+}
+
+.hero--medium {
+  min-block-size: 32rem;
+}
+
+.hero--large {
+  min-block-size: min(46rem, 85svh);
+}
+
+.hero--full {
+  min-block-size: calc(100svh - var(--header-height, 0px));
+}
+
+.hero__media {
+  grid-area: stack;
+  position: relative;
+  z-index: -1;
+}
+
+.hero__media :is(img, svg) {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.hero__placeholder {
+  fill: rgb(var(--color-foreground-rgb) / 0.25);
+  background-color: rgb(var(--color-foreground-rgb) / 0.06);
+}
+
+.hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgb(0 0 0 / var(--hero-overlay, 0));
+}
+
+.hero__content {
+  grid-area: stack;
+  display: flex;
+  padding-block: 3rem;
+  pointer-events: none;
+}
+
+.hero__box {
+  --stack-gap: 1.25rem;
+  max-inline-size: 40rem;
+  pointer-events: auto;
+}
+
+.hero--bottom-start .hero__content {
+  align-items: flex-end;
+}
+
+.hero--center .hero__content {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero--bottom-center .hero__content {
+  align-items: flex-end;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero--center .hero__buttons,
+.hero--bottom-center .hero__buttons {
+  justify-content: center;
+}
+
+.hero__text {
+  font-size: 1.125rem;
+}
+
+/* Hero headings sit on images: let them take the scheme's text color. */
+.hero :is(h1, h2) {
+  color: var(--color-foreground);
+}
+
+/* Background video sits over the poster image and fades in once playing. */
+.hero__video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.hero__video.is-playing {
+  opacity: 1;
+}
+
+.hero__video video {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.hero__video-toggle {
+  position: absolute;
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 2;
+  border-radius: 50%;
+  background-color: rgb(var(--color-background-rgb) / 0.85);
+  color: var(--color-foreground);
+}
+
+.hero__video-toggle svg {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+.hero__video-toggle[aria-pressed='false'] .hero__video-play,
+.hero__video-toggle[aria-pressed='true'] .hero__video-pause {
+  display: none;
+}

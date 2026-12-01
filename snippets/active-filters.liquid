@@ -1,0 +1,53 @@
+{% doc %}
+  Chips for the filters in use, each removing one value, plus "Clear all".
+
+  @param {object} results - The collection or search object
+  @param {string} clear_url - URL with every filter removed
+  @param {boolean} [manage_availability] - "Show sold-out products last" is on: the availability filter is the theme's, not the shopper's, so it gets no chip
+
+  @example
+  {% render 'active-filters', results: collection, clear_url: collection.url %}
+{% enddoc %}
+
+{%- liquid
+  assign any_active = false
+  for filter in results.filters
+    if manage_availability and filter.param_name == 'filter.v.availability'
+      continue
+    endif
+    if filter.active_values.size > 0 or filter.min_value.value != null or filter.max_value.value != null
+      assign any_active = true
+    endif
+  endfor
+-%}
+
+{%- if any_active -%}
+  <ul class="active-filters cluster" role="list" aria-label="{{ 'collections.filters.active' | t }}">
+    {%- for filter in results.filters -%}
+      {%- if manage_availability and filter.param_name == 'filter.v.availability' -%}{%- continue -%}{%- endif -%}
+      {%- for value in filter.active_values -%}
+        <li>
+          <a class="active-filters__chip" href="{{ value.url_to_remove }}" data-facets-link>
+            {{ filter.label | escape }}: {{ value.label | escape }}
+            {{- 'icon-close.svg' | inline_asset_content -}}
+            <span class="visually-hidden">{{ 'collections.filters.remove' | t }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+      {%- if filter.type == 'price_range' -%}
+        {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+          <li>
+            <a class="active-filters__chip" href="{{ filter.url_to_remove }}" data-facets-link>
+              {%- if filter.min_value.value != null -%}{{ filter.min_value.value | money }}{%- else -%}{{ 0 | money }}{%- endif -%}
+              –
+              {%- if filter.max_value.value != null -%}{{ filter.max_value.value | money }}{%- else -%}{{ filter.range_max | money }}{%- endif -%}
+              {{- 'icon-close.svg' | inline_asset_content -}}
+              <span class="visually-hidden">{{ 'collections.filters.remove' | t }}</span>
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    <li><a class="active-filters__clear" href="{{ clear_url }}" data-facets-link>{{ 'collections.filters.clear_all' | t }}</a></li>
+  </ul>
+{%- endif -%}

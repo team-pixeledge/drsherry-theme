@@ -1,0 +1,39 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "settings": {}
+    },
+    "lookbook": {
+      "type": "lookbook",
+      "blocks": {
+        "look1": { "type": "look", "settings": { "heading": "Look 1", "text": "<p>Describe the products and how to use them.</p>" } },
+        "spot1a": { "type": "hotspot", "settings": { "x": 45, "y": 28 } },
+        "spot1b": { "type": "hotspot", "settings": { "x": 52, "y": 62 } },
+        "look2": { "type": "look", "settings": { "heading": "Look 2", "text": "<p>Describe the products and how to use them.</p>" } },
+        "spot2a": { "type": "hotspot", "settings": { "x": 50, "y": 30 } },
+        "spot2b": { "type": "hotspot", "settings": { "x": 48, "y": 70 } },
+        "look3": { "type": "look", "settings": { "heading": "Look 3", "text": "<p>Describe the products and how to use them.</p>" } },
+        "spot3a": { "type": "hotspot", "settings": { "x": 46, "y": 35 } },
+        "spot3b": { "type": "hotspot", "settings": { "x": 54, "y": 75 } }
+      },
+      "block_order": ["look1", "spot1a", "spot1b", "look2", "spot2a", "spot2b", "look3", "spot3a", "spot3b"],
+      "settings": {
+        "heading": "",
+        "layout": "stacked",
+        "alternate": true,
+        "padding_top": 0
+      }
+    }
+  },
+  "order": ["main", "lookbook"]
+}

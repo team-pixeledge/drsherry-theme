@@ -1,0 +1,70 @@
+{% doc %}
+  Progress toward free shipping, shown in the cart drawer and on the cart page.
+
+  The threshold is set in the store's default currency. When the shopper's
+  cart is in that currency, the message and bar are fully rendered here. For
+  other currencies the element starts hidden and assets/cart.js converts the
+  threshold with Shopify's current exchange rate, then shows it.
+
+  Display only: the actual free shipping rate is configured by the merchant
+  in Settings > Shipping and delivery.
+
+  @example
+  {% render 'free-shipping-bar' %}
+{% enddoc %}
+
+{%- liquid
+  assign show_bar = false
+  if settings.free_shipping_enable and settings.free_shipping_threshold > 0 and cart.item_count > 0
+    assign show_bar = true
+  endif
+-%}
+
+{%- if show_bar -%}
+  {%- liquid
+    assign threshold = settings.free_shipping_threshold | times: 100 | round
+    assign same_currency = false
+    if cart.currency.iso_code == shop.currency
+      assign same_currency = true
+    endif
+    assign remaining = threshold | minus: cart.total_price
+    assign remaining_money = remaining | money
+    assign progress = cart.total_price
+    if progress > threshold
+      assign progress = threshold
+    endif
+    assign template = 'cart.free_shipping.remaining_html' | t: amount: '[amount]'
+  -%}
+  <div
+    class="free-shipping"
+    data-free-shipping
+    data-threshold="{{ threshold }}"
+    data-total="{{ cart.total_price }}"
+    data-template="{{ template | escape }}"
+    data-reached="{{ 'cart.free_shipping.reached' | t | escape }}"
+    {% unless same_currency %}
+      hidden
+    {% endunless %}
+  >
+    <div class="free-shipping__row">
+      {%- comment -%} Decorative: the SVG is aria-hidden, the message carries the meaning. {%- endcomment -%}
+      <span class="free-shipping__icon">{{ 'icon-truck.svg' | inline_asset_content }}</span>
+      <p class="free-shipping__message text-small" data-free-shipping-message>
+        {%- if same_currency -%}
+          {%- if remaining > 0 -%}
+            {{ 'cart.free_shipping.remaining_html' | t: amount: remaining_money }}
+          {%- else -%}
+            {{ 'cart.free_shipping.reached' | t }}
+          {%- endif -%}
+        {%- endif -%}
+      </p>
+    </div>
+    <progress
+      class="free-shipping__bar"
+      max="{{ threshold }}"
+      value="{{ progress }}"
+      aria-label="{{ 'cart.free_shipping.label' | t }}"
+      data-free-shipping-bar
+    ></progress>
+  </div>
+{%- endif -%}

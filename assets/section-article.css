@@ -1,0 +1,286 @@
+/* Article page: narrow reading column, comments and comment form. */
+.article__inner {
+  --stack-gap: 2rem;
+  max-inline-size: 72rem;
+}
+
+.article__header,
+.article__content,
+.article__footer,
+.article__comments {
+  inline-size: 100%;
+  max-inline-size: 44rem;
+  margin-inline: auto;
+}
+
+.article__header {
+  --stack-gap: 0.75rem;
+  text-align: center;
+  align-items: center;
+}
+
+.article__header p {
+  margin: 0;
+}
+
+.article__meta {
+  color: var(--color-muted);
+}
+
+/* Text width: narrow (default) or wide reading column. */
+.article--text-wide :is(.article__content, .article__footer, .article__comments) {
+  max-inline-size: 60rem;
+}
+
+/* Layout: title over a full-width image. A dark gradient under the text
+   keeps white text readable on any photo. */
+/* The image starts right under the header. */
+.article--overlay {
+  padding-block-start: 0;
+}
+
+.article__hero--overlay {
+  position: relative;
+  display: grid;
+  margin-block-end: 2.5rem;
+}
+
+.article__hero--overlay > * {
+  grid-area: 1 / 1;
+}
+
+.article__hero--overlay .article__media {
+  block-size: clamp(22rem, 70vh, 46rem);
+  border-radius: 0;
+}
+
+.article__hero--overlay .article__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.35) 55%, rgb(0 0 0 / 0.15));
+}
+
+.article__hero--overlay .article__media img {
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.article__hero-text {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  inline-size: 100%;
+  padding-block-end: 2.5rem;
+  color: #fff;
+}
+
+.article__hero--overlay .article__header {
+  max-inline-size: 52rem;
+}
+
+.article__hero--overlay :is(.article__meta, .article__back, h1) {
+  color: #fff;
+}
+
+/* Layout: image beside the title on desktop, under it on phones. */
+.article__hero--split {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.article__hero--split .article__header {
+  text-align: start;
+  align-items: flex-start;
+  max-inline-size: none;
+  margin: 0;
+}
+
+@media (min-width: 990px) {
+  .article__hero--split {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+.article__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2.75rem;
+  color: inherit;
+}
+
+.article__back-icon svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .article__back-icon svg {
+  transform: none;
+}
+
+.article__media img {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.article__content {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.article__footer {
+  justify-content: space-between;
+  padding-block-start: 1.5rem;
+  border-block-start: var(--border-width, 1px) solid var(--color-border);
+}
+
+.article__tags {
+  --cluster-gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article__tags a,
+.article__share a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  color: inherit;
+}
+
+.article__share {
+  margin: 0;
+}
+
+.article__share a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* Network icon beside each share link: a brand badge, or the text color
+   in the monochrome icon style. */
+.article__share-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+}
+
+.article__share-icon svg {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+.social-icons--brand .article__share-icon:hover {
+  transform: none;
+}
+
+.article__comments {
+  --stack-gap: 1.5rem;
+  padding-block-start: 2rem;
+  border-block-start: var(--border-width, 1px) solid var(--color-border);
+}
+
+.article__comment-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article__comment {
+  --stack-gap: 0.5rem;
+  padding-block: 1.25rem;
+  border-block-end: var(--border-width, 1px) solid var(--color-border);
+}
+
+.article__comment p {
+  margin: 0;
+}
+
+.article__comment-form {
+  --stack-gap: 1rem;
+}
+
+.article__form-row {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 750px) {
+  .article__form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.article__form-message {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: var(--border-width, 1px) solid currentColor;
+  border-radius: var(--radius-input);
+}
+
+.article__form-message ul {
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+
+/* Previous / next post (Article section > Show previous and next posts). */
+.article__pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-block-start: 1.5rem;
+  border-block-start: var(--border-width, 1px) solid var(--color-border);
+}
+
+.article__pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.article__pager-link--next {
+  grid-column: 2;
+  align-items: flex-end;
+  text-align: end;
+}
+
+.article__pager-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgb(var(--color-foreground-rgb) / 0.75);
+}
+
+.article__pager-arrow svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.article__pager-link--prev .article__pager-arrow svg,
+[dir='rtl'] .article__pager-link--next .article__pager-arrow svg {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .article__pager-link--prev .article__pager-arrow svg {
+  transform: none;
+}
+
+.article__pager-title {
+  font-weight: var(--font-body-weight-bold);
+  line-height: 1.35;
+}
+
+.article__pager-link:hover .article__pager-title,
+.article__pager-link:focus-visible .article__pager-title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

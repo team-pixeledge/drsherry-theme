@@ -1,0 +1,27 @@
+/* Age verifier (sections/age-verifier.liquid). */
+.age-verifier {
+  inline-size: min(28rem, calc(100vw - 2rem));
+  padding: 2rem 1.5rem;
+  border: 0;
+  border-radius: var(--radius-media);
+  text-align: center;
+}
+
+.age-verifier::backdrop {
+  background-color: rgb(var(--color-foreground-rgb, 0 0 0) / 0.92);
+}
+
+.age-verifier > * {
+  margin: 0;
+}
+
+.age-verifier > * + * {
+  margin-block-start: 1rem;
+}
+
+.age-verifier__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}

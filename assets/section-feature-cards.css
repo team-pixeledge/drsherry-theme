@@ -1,0 +1,114 @@
+/* Feature cards (sections/feature-cards.liquid). */
+.feature-cards {
+  --stack-gap: 2rem;
+}
+
+.feature-cards__intro {
+  --stack-gap: 0.75rem;
+  max-inline-size: 46rem;
+}
+
+.feature-cards__intro > * {
+  margin: 0;
+}
+
+.feature-cards__intro--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.feature-cards__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 750px) {
+  .feature-cards__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 990px) {
+  .feature-cards__list {
+    grid-template-columns: repeat(var(--card-columns, 2), minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* Bento: the first card spans two columns and lays out side by side. */
+  .feature-cards__list--feature-first > :first-child {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+
+  .feature-cards__list--feature-first > :first-child .feature-card__media.media {
+    flex: 1 1 50%;
+    aspect-ratio: auto;
+    min-block-size: 100%;
+  }
+
+  .feature-cards__list--feature-first > :first-child .feature-card__body {
+    flex: 1 1 50%;
+    justify-content: center;
+  }
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-media, 20px);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  border: 1px solid var(--color-border);
+}
+
+.feature-card__media.media {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+
+.feature-card__media.media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.feature-card--image-logo .feature-card__media {
+  padding: 2rem 2rem 0;
+}
+
+.feature-card__logo {
+  inline-size: auto;
+  max-inline-size: 12rem;
+  max-block-size: 4rem;
+  object-fit: contain;
+}
+
+.feature-card__body {
+  --stack-gap: 0.875rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.feature-card__body > * {
+  margin: 0;
+}
+
+.feature-card__eyebrow {
+  color: var(--color-link);
+}
+
+.feature-card__heading {
+  color: var(--color-heading);
+}
+
+.feature-card__actions {
+  margin-block-start: auto;
+  padding-block-start: 0.5rem;
+}

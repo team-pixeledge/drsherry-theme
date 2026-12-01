@@ -1,0 +1,40 @@
+{% doc %}
+  A Shopify placeholder illustration without its internal clip-path ids.
+  placeholder_svg_tag gives every copy of an illustration the same id
+  (for example clip0_894_1529), so a page with two of them has duplicate
+  ids, which HTML validation rejects. The clip only trims the drawing to
+  its own square, which the SVG viewport already does, so it's removed.
+
+  @param {string} name - Placeholder name, for example 'product-apparel-1'
+  @param {string} [class] - Class for the svg
+
+  @example
+  {% render 'placeholder-svg', name: 'product-apparel-1', class: 'product-card__placeholder' %}
+{% enddoc %}
+
+{%- liquid
+  if class != blank
+    assign svg = name | placeholder_svg_tag: class
+  else
+    assign svg = name | placeholder_svg_tag
+  endif
+
+  # Drop clip-path="url(#…)" references.
+  assign parts = svg | split: ' clip-path="url(#'
+  assign clean = parts.first
+  for part in parts offset: 1
+    assign rest = part | split: ')"'
+    assign tail = rest | slice: 1, rest.size | join: ')"'
+    assign clean = clean | append: tail
+  endfor
+
+  # Drop the ids those references pointed to.
+  assign parts = clean | split: ' id="clip'
+  assign svg = parts.first
+  for part in parts offset: 1
+    assign rest = part | split: '"'
+    assign tail = rest | slice: 1, rest.size | join: '"'
+    assign svg = svg | append: tail
+  endfor
+-%}
+{{ svg }}

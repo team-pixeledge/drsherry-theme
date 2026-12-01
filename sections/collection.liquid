@@ -1,0 +1,915 @@
+{% comment %}
+  Collection page: banner, toolbar (count, sort, filter button), filters
+  (sidebar or drawer), active filter chips, product grid and pagination.
+  Re-rendered by assets/facets.js through the Section Rendering API.
+
+  "Show sold-out products last" (theme settings > Product cards): the list
+  runs in two parts, all in-stock products, then all sold-out ones, in the
+  shopper's sort order. Each part is Shopify's own availability filter
+  (filter.v.availability=1 / =0); Liquid can't read other URL parameters,
+  so the active availability value says which part this page is, and the
+  filter's in-stock / sold-out counts give the page numbers across both.
+  Numbered pages, load more and infinite scroll all follow that one list.
+  Theme links into a collection carry the in-stock filter
+  (snippets/collection-url.liquid); a plain link (search engine, ad) shows
+  its first page in-stock first, then continues with the in-stock part
+  (assets/facets.js skips products already shown). The shopper-facing
+  Availability filter is hidden while this is on.
+{% endcomment %}
+
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-facets.css' | asset_url | stylesheet_tag }}
+{{ 'component-pagination.css' | asset_url | stylesheet_tag }}
+{{ 'section-collection.css' | asset_url | stylesheet_tag }}
+{% render 'product-card-script' %}
+<script src="{{ 'facets.js' | asset_url }}" defer></script>
+{%- if section.settings.grid_layout == 'masonry' and collection.products.size == 0 -%}
+  {%- comment -%} Filtering can bring products back into an empty page. {%- endcomment -%}
+  <script src="{{ 'masonry-grid.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{%- liquid
+  assign columns = section.settings.columns
+  assign columns_mobile = section.settings.columns_mobile | default: '2' | plus: 0
+  assign card_vw = 100 | divided_by: columns
+  assign card_vw_mobile = 100 | divided_by: columns_mobile
+  capture sizes
+    echo '(min-width: 990px) ' | append: card_vw | append: 'vw, (min-width: 750px) 33vw, ' | append: card_vw_mobile | append: 'vw'
+  endcapture
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign show_filters = false
+  if section.settings.enable_filtering and collection.filters.size > 0
+    assign show_filters = true
+  endif
+-%}
+
+<div class="section collection color-{{ section.settings.color_scheme }} full-width">
+  <div class="page-width">
+    {%- liquid
+      assign banner_style = section.settings.banner_style | default: 'stacked'
+      assign banner_image = false
+      if section.settings.show_image and collection.image and banner_style != 'text'
+        assign banner_image = true
+      endif
+      assign overlay = section.settings.banner_overlay | divided_by: 100.0
+    -%}
+    <div
+      class="collection__banner collection__banner--{{ banner_style }} collection__banner--{{ section.settings.banner_height }} collection__banner--align-{{ section.settings.banner_alignment }}{% if banner_image %} collection__banner--image{% endif %}"
+      style="--banner-overlay: {{ overlay }}"
+    >
+      {%- if banner_image -%}
+        <div class="collection__banner-media media">
+          {{
+            collection.image
+            | image_url: width: 2400
+            | image_tag: widths: '750, 1100, 1500, 1800, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high'
+          }}
+        </div>
+      {%- endif -%}
+      <div class="collection__intro stack">
+        <h1 class="h1">{{ collection.title | escape }}</h1>
+        {%- if section.settings.show_description and collection.description != blank -%}
+          <div class="rte text-muted">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- liquid
+      # Which links show: the current link's nested links when it has some;
+      # on a nested link's own page, it and its siblings (current one
+      # marked); otherwise the menu's top level. The first match in menu
+      # order wins, so a collection listed twice follows its first place.
+      assign nav_links = section.settings.nav_menu.links
+      for link in section.settings.nav_menu.links
+        if link.current and link.links.size > 0
+          assign nav_links = link.links
+          break
+        elsif link.child_active
+          assign nav_links = link.links
+          for child in link.links
+            if child.current and child.links.size > 0
+              assign nav_links = child.links
+            elsif child.child_active
+              assign nav_links = child.links
+            endif
+          endfor
+          break
+        endif
+      endfor
+    -%}
+    {%- if section.settings.nav_menu != blank and nav_links.size > 0 and section.settings.nav_style == 'tiles' -%}
+      {%- liquid
+        # Image tiles: one card per link, its image from the linked
+        # collection, product or article, else a placeholder. The label is
+        # the link's accessible name, so the image is decorative (alt="").
+        # Below 990px the row scrolls sideways with the next tile peeking;
+        # from 990px it is a centred grid of the chosen number per row.
+        assign tile_columns = section.settings.nav_tiles_columns
+        assign tile_vw = 100 | divided_by: tile_columns
+        capture tile_sizes
+          echo '(min-width: 990px) ' | append: tile_vw | append: 'vw, (min-width: 750px) 23vw, 40vw'
+        endcapture
+      -%}
+      <nav
+        class="collection__tiles collection__tiles--{{ section.settings.nav_tiles_layout | default: 'slider' }} collection__tiles--{{ section.settings.nav_tiles_ratio }} collection__tiles--label-{{ section.settings.nav_tiles_label }}"
+        style="--tiles-columns: {{ tile_columns }}"
+        aria-label="{{ 'collections.nav_label' | t }}"
+      >
+        {%- if section.settings.nav_tiles_layout == 'slider' -%}
+          {% render 'section-stylesheet', file: 'component-scroll-row.css', index: section.index, location: section.location %}
+          <script src="{{ 'scroll-row.js' | asset_url }}" defer></script>
+          <scroll-row class="scroll-row">
+        {%- endif -%}
+        <ul class="collection__tiles-list" role="list"{% if section.settings.nav_tiles_layout == 'slider' %} data-scroll-row-list{% endif %}>
+          {%- for link in nav_links -%}
+            {%- liquid
+              assign tile_image = link.object.featured_image | default: link.object.image
+              # A link without its own image (all products, a page) borrows
+              # its first nested link's: "Clothing" shows the knitwear image.
+              if tile_image == blank and link.links.size > 0
+                assign tile_image = link.links.first.object.featured_image | default: link.links.first.object.image
+              endif
+              if link.type == 'product_link' and link.object.featured_media.preview_image
+                assign tile_image = link.object.featured_media.preview_image
+              endif
+              assign focal_style = ''
+              if tile_image.presentation.focal_point
+                assign focal_style = 'object-position: ' | append: tile_image.presentation.focal_point
+              endif
+            -%}
+            <li class="collection__tile-item">
+              <a
+                class="collection__tile"
+                href="{% render 'collection-url', url: link.url, type: link.type %}"
+                {% if link.current %}
+                  aria-current="page"
+                {% endif %}
+              >
+                <span class="collection__tile-media media">
+                  {%- if tile_image -%}
+                    {{
+                      tile_image
+                      | image_url: width: 900
+                      | image_tag: widths: '180, 270, 360, 450, 540, 720, 900', sizes: tile_sizes, loading: 'lazy', alt: '', style: focal_style
+                    }}
+                  {%- else -%}
+                    {%- capture placeholder -%}collection-apparel-{{ forloop.index0 | modulo: 4 | plus: 1 }}{%- endcapture -%}
+                    {% render 'placeholder-svg', name: placeholder, class: 'collection__tile-placeholder' %}
+                  {%- endif -%}
+                </span>
+                <span class="collection__tile-label color-{{ section.settings.nav_tiles_color_scheme }}">
+                  {{- link.title | escape -}}
+                </span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if section.settings.nav_tiles_layout == 'slider' -%}
+            <button type="button" class="scroll-row__button scroll-row__button--prev" data-scroll-row-prev hidden aria-label="{{ 'general.scroll_row.previous' | t }}">
+              {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+            </button>
+            <button type="button" class="scroll-row__button scroll-row__button--next" data-scroll-row-next hidden aria-label="{{ 'general.scroll_row.next' | t }}">
+              {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+            </button>
+          </scroll-row>
+        {%- endif -%}
+      </nav>
+    {%- elsif section.settings.nav_menu != blank and nav_links.size > 0 -%}
+      <nav class="collection__nav" aria-label="{{ 'collections.nav_label' | t }}">
+        <ul class="collection__nav-list" role="list">
+          {%- for link in nav_links -%}
+            <li>
+              <a
+                class="collection__nav-link"
+                href="{% render 'collection-url', url: link.url, type: link.type %}"
+                {% if link.current %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{- link.title | escape -}}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- liquid
+      # A promo or look tile shown on every page takes grid cells, so it
+      # comes out of the page size: each page then ends on a full row
+      # (8 per page with a one-column tile = 7 products + the tile). A full
+      # width tile is a row of its own and takes nothing. First-page-only
+      # tiles can't: Shopify pages by a fixed offset, so page 1 can't hold
+      # fewer products than the rest.
+      assign page_size = section.settings.products_per_page
+      for block in section.blocks
+        if block.settings.every_page and block.settings.width != 'full'
+          assign tile_cells = block.settings.width | plus: 0
+          if block.settings.position <= page_size
+            assign page_size = page_size | minus: tile_cells
+          endif
+        endif
+      endfor
+      if page_size < 1
+        assign page_size = 1
+      endif
+    -%}
+    {%- paginate collection.products by page_size -%}
+      {%- liquid
+        assign per_page = page_size
+        assign stock_order = false
+        assign phase = 'off'
+        assign in_value = nil
+        assign out_value = nil
+        if settings.sold_out_last
+          for filter in collection.filters
+            if filter.param_name == 'filter.v.availability'
+              for value in filter.values
+                if value.value == '1'
+                  assign in_value = value
+                elsif value.value == '0'
+                  assign out_value = value
+                endif
+              endfor
+            endif
+          endfor
+        endif
+
+        if in_value and out_value
+          if in_value.active and out_value.active == false
+            assign phase = 'in'
+            assign plain_url = in_value.url_to_remove
+          elsif out_value.active and in_value.active == false
+            assign phase = 'out'
+            assign plain_url = out_value.url_to_remove
+          elsif in_value.active == false and out_value.active == false and paginate.current_page == 1
+            assign phase = 'plain'
+            assign plain_url = in_value.url_to_add | remove: 'filter.v.availability=1&' | remove: '&filter.v.availability=1' | remove: '?filter.v.availability=1'
+          endif
+        endif
+
+        if phase != 'off'
+          assign stock_order = true
+          assign in_count = in_value.count
+          assign out_count = out_value.count
+          if plain_url contains '?'
+            assign in_url = plain_url | append: '&filter.v.availability=1'
+            assign out_url = plain_url | append: '&filter.v.availability=0'
+          else
+            assign in_url = plain_url | append: '?filter.v.availability=1'
+            assign out_url = plain_url | append: '?filter.v.availability=0'
+          endif
+          assign in_pages = in_count | plus: per_page | minus: 1 | divided_by: per_page
+          assign out_pages = out_count | plus: per_page | minus: 1 | divided_by: per_page
+          assign total_pages = in_pages | plus: out_pages
+          # Shopify's availability filter is per variant: a product with some
+          # variants in stock and some sold out is in both counts, but the
+          # list shows it once (in the in-stock part). With no other filter
+          # active the collection's own total is exact; otherwise the parts'
+          # sum is the closest figure Liquid has.
+          assign total_count = in_count | plus: out_count
+          assign other_filters = false
+          for filter in collection.filters
+            if filter.param_name != 'filter.v.availability'
+              if filter.active_values.size > 0 or filter.min_value.value != blank or filter.max_value.value != blank
+                assign other_filters = true
+              endif
+            endif
+          endfor
+          if other_filters == false
+            assign total_count = collection.all_products_count
+          endif
+          # A plain page knows the collection's real total; the in-stock and
+          # sold-out counts may not add up to it.
+          if phase == 'plain'
+            assign total_count = collection.products_count
+          endif
+          # The sold-out filter also matches products that still have a size
+          # in stock, and those are listed in the in-stock part. When the
+          # real total is known, count only the fully sold-out products, so
+          # the list doesn't promise sold-out pages that would come up empty.
+          if other_filters == false or phase == 'plain'
+            assign sold_out_only = total_count | minus: in_count
+            if sold_out_only < 1
+              assign out_count = 0
+              assign out_pages = 0
+              assign total_pages = in_pages
+            endif
+          endif
+
+          # Where this page sits in the one list, and what comes next.
+          assign next_url = ''
+          case phase
+            when 'in'
+              assign global_page = paginate.current_page
+              assign shown = paginate.current_offset | plus: collection.products.size
+              if paginate.current_page < in_pages
+                assign next_page = paginate.current_page | plus: 1
+                assign next_url = in_url | append: '&page=' | append: next_page
+              elsif out_pages > 0
+                assign next_url = out_url | append: '&page=1'
+              endif
+            when 'out'
+              assign global_page = in_pages | plus: paginate.current_page
+              assign shown = in_count | plus: paginate.current_offset | plus: collection.products.size
+              if paginate.current_page < out_pages
+                assign next_page = paginate.current_page | plus: 1
+                assign next_url = out_url | append: '&page=' | append: next_page
+              endif
+            else
+              # Plain link, first page: in-stock first within the page, then
+              # the in-stock part from its start (facets.js skips repeats).
+              assign global_page = 1
+              assign shown = collection.products.size
+              if total_count > collection.products.size
+                if in_pages > 0
+                  assign next_url = in_url | append: '&page=1'
+                elsif out_pages > 1
+                  assign next_url = out_url | append: '&page=2'
+                endif
+              endif
+          endcase
+          # Products in both parts are counted twice in the sold-out part's offset.
+          if shown > total_count
+            assign shown = total_count
+          endif
+          assign first_page = false
+          if global_page == 1
+            assign first_page = true
+          endif
+          assign clear_url = collection.url | append: '?filter.v.availability=1'
+
+          assign in_stock = collection.products | where: 'available'
+          assign sold_out = collection.products | where: 'available', false
+          # A product with some variants still in stock also matches the
+          # sold-out filter; it was listed in the in-stock part already.
+          if phase == 'out'
+            assign products = sold_out
+          else
+            assign products = in_stock | concat: sold_out
+          endif
+        else
+          assign products = collection.products
+          assign first_page = false
+          if paginate.current_page == 1
+            assign first_page = true
+          endif
+          assign total_count = collection.products_count
+          assign clear_url = collection.url
+        endif
+      -%}
+      {%- comment -%} SEO text: first page only, so paginated pages don't repeat it. {%- endcomment -%}
+      {%- if first_page -%}
+        {%- if section.settings.seo_above != blank or section.settings.seo_below != blank -%}
+          {{ 'section-collection-seo.css' | asset_url | stylesheet_tag }}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if first_page and section.settings.seo_above != blank -%}
+        <div class="collection__seo collection__seo--above rte">{{ section.settings.seo_above }}</div>
+      {%- endif -%}
+      <facet-filters
+        class="collection__layout collection__layout--{{ section.settings.filter_layout }}{% unless show_filters %} collection__layout--no-filters{% endunless %}"
+        data-section-id="{{ section.id }}"
+      >
+        <p class="visually-hidden" role="status" data-facets-status></p>
+
+        <div class="collection__toolbar{% if section.settings.sticky_toolbar %} collection__toolbar--sticky{% endif %}" data-facets-toolbar>
+          {%- if show_filters -%}
+            <button type="button" class="button button--secondary button--small collection__filter-toggle" popovertarget="Facets-{{ section.id }}">
+              {{ 'collections.filters.title' | t }}
+            </button>
+          {%- endif -%}
+
+          <p class="collection__count text-small text-muted" data-facets-count>
+            {{ 'collections.product_count' | t: count: total_count }}
+          </p>
+
+          {%- if section.settings.layout_switch -%}
+            <div class="collection__view" role="group" aria-label="{{ 'collections.view.label' | t }}" data-collection-views>
+              {%- for view in (1..4) -%}
+                {%- case view -%}
+                  {%- when 1 -%}{%- assign view_name = 'compact' -%}
+                  {%- when 2 -%}{%- assign view_name = 'grid' -%}
+                  {%- when 3 -%}{%- assign view_name = 'large' -%}
+                  {%- when 4 -%}{%- assign view_name = 'list' -%}
+                {%- endcase -%}
+                {%- liquid
+                  assign view_key = 'collections.view.' | append: view_name
+                  assign view_icon = 'icon-view-' | append: view_name | append: '.svg'
+                -%}
+                {%- liquid
+                  assign default_view = 'grid'
+                  if section.settings.grid_layout == 'list'
+                    assign default_view = 'list'
+                  endif
+                -%}
+                <button type="button" class="icon-button collection__view-button" data-collection-view="{{ view_name }}" aria-pressed="{% if view_name == default_view %}true{% else %}false{% endif %}" aria-label="{{ view_key | t }}">
+                  {{- view_icon | inline_asset_content -}}
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.enable_sorting -%}
+            <div class="collection__sort">
+              <label class="text-small" for="SortBy-{{ section.id }}">{{ 'collections.sort.label' | t }}</label>
+              <select class="select" id="SortBy-{{ section.id }}" name="sort_by" form="FacetsForm-{{ section.id }}" data-facets-sort>
+                {%- for option in collection.sort_options -%}
+                  <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>
+                    {{- option.name | escape -}}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- if show_filters -%}
+          {% render 'facets', results: collection, section_id: section.id, action: collection.url, manage_availability: stock_order, layout: section.settings.filter_layout %}
+        {%- elsif section.settings.enable_sorting -%}
+          <form id="FacetsForm-{{ section.id }}" action="{{ collection.url }}" method="get" data-facets-form hidden>
+            {%- if stock_order -%}<input type="hidden" name="filter.v.availability" value="1">{%- endif -%}
+          </form>
+        {%- endif -%}
+
+        <div class="collection__results" data-facets-results>
+          {% render 'active-filters', results: collection, clear_url: clear_url, manage_availability: stock_order %}
+
+          {%- if collection.products.size > 0 -%}
+            <h2 class="visually-hidden">{{ 'collections.products_heading' | t }}</h2>
+            {%- liquid
+              # Product layout: grid, masonry (natural image heights) or list.
+              # With the layout switch, the shopper's choice (grid / large /
+              # list) is an attribute on <html>, set by the script below
+              # before the grid paints, so it never jumps.
+              assign layout = section.settings.grid_layout | default: 'grid'
+              assign card_ratio = ''
+              if layout == 'masonry'
+                assign card_ratio = 'natural'
+              endif
+              assign show_excerpt = false
+              if layout == 'list' or section.settings.layout_switch
+                assign show_excerpt = true
+              endif
+            -%}
+            {%- if section.settings.layout_switch -%}
+              <script>try{var v=localStorage.getItem('drs:collection-view');if(v)document.documentElement.setAttribute('data-collection-view',v)}catch(e){}</script>
+            {%- endif -%}
+            {%- if layout == 'masonry' -%}
+              <masonry-grid>
+            {%- endif -%}
+            <ul class="product-grid product-grid--{{ layout }}{% if section.settings.layout_switch %} product-grid--switchable{% endif %}" role="list" style="--columns: {{ columns }}; --columns-mobile: {{ columns_mobile }}">
+              {%- for product in products -%}
+                {%- for block in section.blocks -%}
+                  {%- if block.settings.position == forloop.parentloop.index -%}
+                    {%- if first_page or block.settings.every_page -%}
+                      {%- case block.type -%}
+                        {%- when 'promo' -%}
+                          {% render 'promo-tile', block: block, sizes: sizes %}
+                        {%- when 'look' -%}
+                          {% render 'look-tile', block: block, sizes: sizes %}
+                      {%- endcase -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                <li class="product-grid__item">
+                  {%- liquid
+                    assign eager = false
+                    if forloop.index <= 2 and first_page
+                      assign eager = true
+                    endif
+                  -%}
+                  {% render 'product-card', product: product, sizes: sizes, eager: eager, image_ratio: card_ratio, show_excerpt: show_excerpt %}
+                </li>
+              {%- endfor -%}
+            </ul>
+            {%- if layout == 'masonry' -%}
+              </masonry-grid>
+              {%- comment -%}
+                Inline, straight after the grid: the cards are packed before
+                the first paint, so they don't jump up once a deferred file runs.
+              {%- endcomment -%}
+              <script>{{ 'masonry-grid.js' | inline_asset_content }}</script>
+            {%- endif -%}
+
+            {%- if stock_order -%}
+              {%- if section.settings.pagination_style == 'numbered' -%}
+                {%- liquid
+                  assign numbered_current = global_page
+                  if phase == 'plain'
+                    assign numbered_current = 0
+                  endif
+                -%}
+                {% render 'pagination-stock', current: numbered_current, total: total_pages, in_pages: in_pages, in_url: in_url, out_url: out_url %}
+              {%- else -%}
+                {% render 'load-more', paginate: paginate, style: section.settings.pagination_style, page_size: collection.products.size, stock_order: true, next_url: next_url, shown: shown, total: total_count %}
+              {%- endif -%}
+            {%- elsif section.settings.pagination_style == 'numbered' -%}
+              {% render 'pagination', paginate: paginate %}
+            {%- else -%}
+              {% render 'load-more', paginate: paginate, style: section.settings.pagination_style, page_size: collection.products.size %}
+            {%- endif -%}
+          {%- elsif stock_order and phase == 'in' and out_pages > 0 -%}
+            {%- comment -%} Nothing in stock: go straight to the sold-out products. {%- endcomment -%}
+            <div class="collection__empty stack">
+              <p class="h3">{{ 'collections.all_sold_out' | t }}</p>
+              <p><a class="button" href="{{ out_url }}" data-facets-link>{{ 'collections.show_sold_out' | t }}</a></p>
+            </div>
+          {%- else -%}
+            <div class="collection__empty stack">
+              {%- if collection.products_count == 0 and collection.all_products_count == 0 -%}
+                <p class="h3">{{ 'collections.empty' | t }}</p>
+              {%- else -%}
+                <p class="h3">{{ 'collections.no_matches' | t }}</p>
+                <p><a href="{{ collection.url }}" data-facets-link>{{ 'collections.filters.clear_all' | t }}</a></p>
+              {%- endif -%}
+              <p><a class="button button--secondary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue_shopping' | t }}</a></p>
+            </div>
+          {%- endif -%}
+        </div>
+      </facet-filters>
+      {%- if first_page and section.settings.seo_below != blank -%}
+        {% render 'collection-seo-below', content: section.settings.seo_below, collapse: section.settings.seo_below_collapse %}
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.collection.name",
+  "class": "section-collection",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "t:sections.collection.settings.show_image.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "banner_style",
+      "label": "t:sections.collection.settings.banner_style.label",
+      "options": [
+        { "value": "stacked", "label": "t:sections.collection.settings.banner_style.options__stacked.label" },
+        { "value": "overlay", "label": "t:sections.collection.settings.banner_style.options__overlay.label" },
+        { "value": "split", "label": "t:sections.collection.settings.banner_style.options__split.label" },
+        { "value": "text", "label": "t:sections.collection.settings.banner_style.options__text.label" }
+      ],
+      "default": "stacked"
+    },
+    {
+      "type": "select",
+      "id": "banner_height",
+      "label": "t:sections.collection.settings.banner_height.label",
+      "options": [
+        { "value": "small", "label": "t:sections.collection.settings.banner_height.options__small.label" },
+        { "value": "medium", "label": "t:sections.collection.settings.banner_height.options__medium.label" },
+        { "value": "large", "label": "t:sections.collection.settings.banner_height.options__large.label" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "banner_alignment",
+      "label": "t:sections.collection.settings.banner_alignment.label",
+      "options": [
+        { "value": "start", "label": "t:sections.all.alignment.options__start.label" },
+        { "value": "center", "label": "t:sections.all.alignment.options__center.label" }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "range",
+      "id": "banner_overlay",
+      "label": "t:sections.collection.settings.banner_overlay.label",
+      "info": "t:sections.collection.settings.banner_overlay.info",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:sections.collection.settings.show_description.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.collection.settings.header__seo.content",
+      "info": "t:sections.collection.settings.header__seo.info"
+    },
+    {
+      "type": "richtext",
+      "id": "seo_above",
+      "label": "t:sections.collection.settings.seo_above.label",
+      "info": "t:sections.collection.settings.seo_above.info"
+    },
+    {
+      "type": "richtext",
+      "id": "seo_below",
+      "label": "t:sections.collection.settings.seo_below.label",
+      "info": "t:sections.collection.settings.seo_below.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "seo_below_collapse",
+      "label": "t:sections.collection.settings.seo_below_collapse.label",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "nav_menu",
+      "label": "t:sections.collection.settings.nav_menu.label",
+      "info": "t:sections.collection.settings.nav_menu.info"
+    },
+    {
+      "type": "select",
+      "id": "nav_style",
+      "label": "t:sections.collection.settings.nav_style.label",
+      "options": [
+        { "value": "links", "label": "t:sections.collection.settings.nav_style.options__links.label" },
+        { "value": "tiles", "label": "t:sections.collection.settings.nav_style.options__tiles.label" }
+      ],
+      "default": "links"
+    },
+    {
+      "type": "select",
+      "id": "nav_tiles_ratio",
+      "label": "t:sections.collection.settings.nav_tiles_ratio.label",
+      "options": [
+        { "value": "square", "label": "t:sections.collection.settings.nav_tiles_ratio.options__square.label" },
+        { "value": "portrait", "label": "t:sections.collection.settings.nav_tiles_ratio.options__portrait.label" },
+        { "value": "landscape", "label": "t:sections.collection.settings.nav_tiles_ratio.options__landscape.label" }
+      ],
+      "default": "square",
+      "visible_if": "{{ section.settings.nav_style == 'tiles' }}"
+    },
+    {
+      "type": "select",
+      "id": "nav_tiles_label",
+      "label": "t:sections.collection.settings.nav_tiles_label.label",
+      "options": [
+        { "value": "below", "label": "t:sections.collection.settings.nav_tiles_label.options__below.label" },
+        { "value": "overlay", "label": "t:sections.collection.settings.nav_tiles_label.options__overlay.label" }
+      ],
+      "default": "below",
+      "visible_if": "{{ section.settings.nav_style == 'tiles' }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "nav_tiles_color_scheme",
+      "label": "t:sections.collection.settings.nav_tiles_color_scheme.label",
+      "default": "scheme-4",
+      "visible_if": "{{ section.settings.nav_style == 'tiles' }}"
+    },
+    {
+      "type": "select",
+      "id": "nav_tiles_layout",
+      "label": "t:sections.collection.settings.nav_tiles_layout.label",
+      "info": "t:sections.collection.settings.nav_tiles_layout.info",
+      "options": [
+        { "value": "slider", "label": "t:sections.collection.settings.nav_tiles_layout.options__slider.label" },
+        { "value": "grid", "label": "t:sections.collection.settings.nav_tiles_layout.options__grid.label" }
+      ],
+      "default": "slider",
+      "visible_if": "{{ section.settings.nav_style == 'tiles' }}"
+    },
+    {
+      "type": "range",
+      "id": "nav_tiles_columns",
+      "label": "t:sections.collection.settings.nav_tiles_columns.label",
+      "info": "t:sections.collection.settings.nav_tiles_columns.info",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "default": 6,
+      "visible_if": "{{ section.settings.nav_style == 'tiles' }}"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "t:sections.collection.settings.products_per_page.label",
+      "info": "t:sections.collection.settings.products_per_page.info",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.collection.settings.columns.label",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select", "id": "columns_mobile", "label": "t:sections.featured_collection.settings.columns_mobile.label",
+      "options": [
+        { "value": "1", "label": "t:sections.featured_collection.settings.columns_mobile.options__1.label" },
+        { "value": "2", "label": "t:sections.featured_collection.settings.columns_mobile.options__2.label" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "grid_layout",
+      "label": "t:sections.collection.settings.grid_layout.label",
+      "info": "t:sections.collection.settings.grid_layout.info",
+      "options": [
+        { "value": "grid", "label": "t:sections.collection.settings.grid_layout.options__grid.label" },
+        { "value": "masonry", "label": "t:sections.collection.settings.grid_layout.options__masonry.label" },
+        { "value": "list", "label": "t:sections.collection.settings.grid_layout.options__list.label" }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "checkbox",
+      "id": "layout_switch",
+      "label": "t:sections.collection.settings.layout_switch.label",
+      "info": "t:sections.collection.settings.layout_switch.info",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "t:sections.collection.settings.pagination_style.label",
+      "info": "t:sections.collection.settings.pagination_style.info",
+      "options": [
+        {
+          "value": "numbered",
+          "label": "t:sections.collection.settings.pagination_style.options__numbered.label"
+        },
+        {
+          "value": "load_more",
+          "label": "t:sections.collection.settings.pagination_style.options__load_more.label"
+        },
+        {
+          "value": "infinite",
+          "label": "t:sections.collection.settings.pagination_style.options__infinite.label"
+        }
+      ],
+      "default": "load_more"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.collection.settings.header__filters.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "t:sections.collection.settings.enable_filtering.label",
+      "info": "t:sections.collection.settings.enable_filtering.info",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "filter_layout",
+      "label": "t:sections.collection.settings.filter_layout.label",
+      "options": [
+        {
+          "value": "sidebar",
+          "label": "t:sections.collection.settings.filter_layout.options__sidebar.label"
+        },
+        {
+          "value": "drawer",
+          "label": "t:sections.collection.settings.filter_layout.options__drawer.label"
+        },
+        {
+          "value": "horizontal",
+          "label": "t:sections.collection.settings.filter_layout.options__horizontal.label"
+        }
+      ],
+      "default": "horizontal"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_toolbar",
+      "label": "t:sections.collection.settings.sticky_toolbar.label",
+      "info": "t:sections.collection.settings.sticky_toolbar.info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "t:sections.collection.settings.enable_sorting.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promo",
+      "name": "t:sections.collection.blocks.promo.name",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.collection.blocks.promo.settings.paragraph.content"
+        },
+        {
+          "type": "range",
+          "id": "position",
+          "label": "t:sections.collection.blocks.promo.settings.position.label",
+          "min": 1,
+          "max": 24,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "t:sections.collection.blocks.promo.settings.width.label",
+          "options": [
+            {
+              "value": "1",
+              "label": "t:sections.collection.blocks.promo.settings.width.options__1.label"
+            },
+            {
+              "value": "2",
+              "label": "t:sections.collection.blocks.promo.settings.width.options__2.label"
+            },
+            {
+              "value": "full",
+              "label": "t:sections.collection.blocks.promo.settings.width.options__full.label"
+            }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "checkbox",
+          "id": "every_page",
+          "label": "t:sections.collection.blocks.promo.settings.every_page.label",
+          "info": "t:sections.collection.blocks.promo.settings.every_page.info",
+          "default": false
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.collection.blocks.promo.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.all.heading.label",
+          "default": "Picked by Dr. Sherry"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.collection.blocks.promo.settings.text.label",
+          "default": "Products that work well together."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.collection.blocks.promo.settings.button_label.label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.collection.blocks.promo.settings.link.label"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.all.color_scheme.label",
+          "default": "scheme-4"
+        }
+      ]
+    },
+    {
+      "type": "look",
+      "name": "t:sections.collection.blocks.look.name",
+      "settings": [
+        { "type": "paragraph", "content": "t:sections.collection.blocks.look.settings.paragraph.content" },
+        { "type": "range", "id": "position", "label": "t:sections.collection.blocks.promo.settings.position.label", "min": 1, "max": 24, "step": 1, "default": 5 },
+        {
+          "type": "select", "id": "width", "label": "t:sections.collection.blocks.promo.settings.width.label",
+          "options": [
+            { "value": "1", "label": "t:sections.collection.blocks.promo.settings.width.options__1.label" },
+            { "value": "2", "label": "t:sections.collection.blocks.promo.settings.width.options__2.label" }
+          ],
+          "default": "1"
+        },
+        { "type": "checkbox", "id": "every_page", "label": "t:sections.collection.blocks.promo.settings.every_page.label", "info": "t:sections.collection.blocks.promo.settings.every_page.info", "default": false },
+        { "type": "image_picker", "id": "image", "label": "t:sections.collection.blocks.promo.settings.image.label" },
+        { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "Use it together" },
+        { "type": "product_list", "id": "products", "label": "t:sections.collection.blocks.look.settings.products.label", "limit": 4 },
+        { "type": "text", "id": "link_label", "label": "t:sections.lookbook.blocks.look.settings.link_label.label" },
+        { "type": "url", "id": "link", "label": "t:sections.lookbook.blocks.look.settings.link.label" }
+      ]
+    }
+  ],
+  "max_blocks": 6
+}
+{% endschema %}

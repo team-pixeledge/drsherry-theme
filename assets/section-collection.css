@@ -1,0 +1,829 @@
+.collection__banner {
+  display: grid;
+  gap: 1.5rem;
+  margin-block-end: 2rem;
+}
+
+.collection__banner--image {
+  grid-template-areas: 'stack';
+}
+
+/* Banner height: the image's height (stacked, overlay) or the row's (split). */
+.collection__banner {
+  --banner-height: clamp(12rem, 40vw, 22rem);
+}
+
+.collection__banner--small {
+  --banner-height: clamp(9rem, 28vw, 14rem);
+}
+
+.collection__banner--large {
+  --banner-height: clamp(16rem, 60vw, 34rem);
+}
+
+.collection__banner-media {
+  block-size: var(--banner-height);
+}
+
+.collection__banner-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.collection__banner--align-center .collection__intro {
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* Text over image: the intro sits on the image, on a dark overlay. */
+.collection__banner--overlay.collection__banner--image {
+  position: relative;
+  grid-template-areas: 'stack';
+  align-items: end;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+}
+
+.collection__banner--overlay.collection__banner--image > * {
+  grid-area: stack;
+}
+
+.collection__banner--overlay.collection__banner--image .collection__banner-media {
+  border-radius: 0;
+}
+
+.collection__banner--overlay.collection__banner--image .collection__banner-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgb(0 0 0 / var(--banner-overlay, 0.4));
+}
+
+.collection__banner--overlay.collection__banner--image .collection__intro {
+  position: relative;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  color: #fff;
+}
+
+.collection__banner--overlay.collection__banner--image .collection__intro :is(h1, .rte, .text-muted) {
+  color: inherit;
+}
+
+.collection__banner--overlay.collection__banner--align-center .collection__intro {
+  align-self: center;
+}
+
+/* Image beside text. */
+@media (min-width: 750px) {
+  .collection__banner--split.collection__banner--image {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .collection__banner--split .collection__intro {
+    text-align: start;
+  }
+}
+
+.collection__intro {
+  --stack-gap: 0.75rem;
+  max-inline-size: 48rem;
+}
+
+.collection__layout {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  grid-template-areas:
+    'toolbar'
+    'results';
+}
+
+@media (min-width: 990px) {
+  .collection__layout--sidebar:not(.collection__layout--no-filters) {
+    grid-template-columns: 16rem 1fr;
+    grid-template-areas:
+      'filters toolbar'
+      'filters results';
+    align-items: start;
+  }
+
+  .collection__layout--sidebar .facets {
+    grid-area: filters;
+    position: sticky;
+    inset-block-start: calc(var(--header-height, 0px) + 1rem);
+  }
+
+  .collection__layout--sidebar .collection__filter-toggle {
+    display: none;
+  }
+}
+
+.collection__toolbar {
+  grid-area: toolbar;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.collection__count {
+  margin: 0;
+}
+
+.collection__sort {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+
+/* Sort: styled like the filter buttons (accent type, same height, border and
+   chevron); the option list stays the browser's own. */
+.collection__sort {
+  position: relative;
+}
+
+.collection__sort .select {
+  inline-size: auto;
+  min-block-size: 2.75rem;
+  padding-block: 0.5rem;
+  padding-inline: 1rem 2.5rem;
+  appearance: none;
+  font-family: var(--font-accent-family);
+  font-weight: var(--font-accent-weight);
+  font-size: 0.8125rem;
+  text-transform: var(--font-accent-case);
+  letter-spacing: var(--font-accent-letter-spacing);
+  cursor: pointer;
+}
+
+.collection__sort::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0.875rem;
+  inline-size: 0.875rem;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Phones: Filter, count and Sort share one row. The "Sort by" label stays
+   for screen readers; the select shrinks and truncates a long choice. */
+@media (max-width: 749px) {
+  .collection__toolbar {
+    column-gap: 0.75rem;
+  }
+
+  /* Without layout buttons the three always fit when Sort shrinks; flex
+     would wrap Sort to its own row before shrinking it. */
+  .collection__toolbar:not(:has(.collection__view)) {
+    flex-wrap: nowrap;
+  }
+
+  .collection__count {
+    white-space: nowrap;
+  }
+
+  .collection__sort {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+  }
+
+  .collection__sort label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .collection__sort .select {
+    inline-size: 100%;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Refocused after a filter or sort refresh the shopper made with a pointer. */
+[data-quiet-focus]:focus-visible {
+  outline: none;
+}
+
+.collection__results {
+  grid-area: results;
+  min-inline-size: 0;
+}
+
+.collection__results[aria-busy='true'] {
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns-mobile, 2), minmax(0, 1fr));
+  gap: 2.5rem var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 750px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .product-grid {
+    grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr));
+  }
+}
+
+.collection__layout--sidebar:not(.collection__layout--no-filters) .product-grid {
+  --columns: 3;
+}
+
+.collection__empty {
+  --stack-gap: 1rem;
+  align-items: flex-start;
+  padding-block: 3rem;
+}
+
+/* Search page with no results: popular searches and products to browse
+   instead of a dead end (Search section settings). */
+.search-empty {
+  --stack-gap: 1rem;
+  inline-size: 100%;
+}
+
+.search-empty__group {
+  --stack-gap: 1rem;
+  inline-size: 100%;
+  margin-block-start: 1.5rem;
+}
+
+.search-empty__group > h2 {
+  margin: 0;
+}
+
+.search-empty__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-empty__chip {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: var(--border-width, 1px) solid var(--color-foreground);
+  border-radius: 2rem;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.search-empty__chip:hover {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+/* Search page */
+.search__form {
+  display: flex;
+  gap: 0.5rem;
+  max-inline-size: 40rem;
+}
+
+.search__form .input {
+  flex: 1 1 auto;
+}
+
+.search__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search__list-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding-block: 1.25rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.search__list-item a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.search__list-item a:hover {
+  text-decoration: underline;
+}
+
+/* Promo tiles in the grid (snippets/promo-tile.liquid) */
+.promo-tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-block-size: 20rem;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+@media (min-width: 750px) {
+  .promo-tile--span-2 {
+    grid-column: span 2;
+  }
+}
+
+.promo-tile__media {
+  position: absolute;
+  inset: 0;
+}
+
+.promo-tile__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.promo-tile__content {
+  --stack-gap: 0.75rem;
+  position: relative;
+  align-items: flex-start;
+  margin: 1rem;
+  padding: 1.25rem;
+}
+
+.promo-tile--image .promo-tile__content {
+  border-radius: var(--radius-media);
+  background-color: var(--color-background);
+}
+
+.promo-tile__content > p {
+  margin: 0;
+}
+
+/* A one-column tile on a phone is narrow: the heading, text and button scale
+   to the tile's own width instead of running past its edge. */
+.promo-tile {
+  container-type: inline-size;
+}
+
+.promo-tile__content {
+  max-inline-size: calc(100% - 2rem);
+  overflow-wrap: break-word;
+}
+
+.promo-tile__link {
+  max-inline-size: 100%;
+}
+
+@container (max-width: 15rem) {
+  .promo-tile__content {
+    --stack-gap: 0.5rem;
+    margin: 0.5rem;
+    padding: 0.75rem;
+    max-inline-size: calc(100% - 1rem);
+  }
+
+  .promo-tile__heading {
+    font-size: clamp(1rem, 13cqi, 1.5rem);
+  }
+
+  .promo-tile__text {
+    font-size: 0.875rem;
+  }
+
+  .promo-tile__link {
+    min-block-size: 2.75rem;
+    padding-inline: 1rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Collection navigation chips (links from a menu) */
+.collection__nav {
+  margin-block-end: 1.5rem;
+}
+
+.collection__nav-list {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0 0 0.25rem;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.collection__nav-list::-webkit-scrollbar {
+  display: none;
+}
+
+.collection__nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: 1rem;
+  border: var(--border-width, 1px) solid var(--color-border);
+  border-radius: 2rem;
+  color: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.collection__nav-link:hover {
+  border-color: var(--color-foreground);
+}
+
+.collection__nav-link[aria-current='page'] {
+  border-color: var(--color-foreground);
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+/* Navigation as image tiles: a sideways scroll-snap row below 990px (the
+   row runs to the screen edges so the next tile peeks in). From 990px the
+   grid layout wraps into centred rows of --tiles-columns; the slider layout
+   stays one row of --tiles-columns visible tiles with previous / next
+   buttons (<scroll-row>, assets/scroll-row.js) when there are more. */
+.collection__tiles {
+  --tiles-gap: 0.75rem;
+  margin-block-end: 2rem;
+}
+
+.collection__tiles-list {
+  display: flex;
+  gap: var(--tiles-gap);
+  margin: 0 calc(var(--page-margin) * -1);
+  padding: 0.375rem var(--page-margin);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: var(--page-margin);
+  scroll-snap-type: inline mandatory;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.collection__tiles-list::-webkit-scrollbar {
+  display: none;
+}
+
+.collection__tile-item {
+  flex: 0 0 calc((100% - var(--tiles-gap) * 2) / 2.4);
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 750px) {
+  .collection__tile-item {
+    flex-basis: calc((100% - var(--tiles-gap) * 4) / 4.4);
+  }
+}
+
+@media (min-width: 990px) {
+  .collection__tiles {
+    --tiles-gap: 1rem;
+  }
+
+  .collection__tiles-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  .collection__tile-item {
+    flex-basis: calc((100% - var(--tiles-gap) * (var(--tiles-columns) - 1)) / var(--tiles-columns));
+  }
+}
+
+@media (min-width: 990px) {
+  .collection__tiles--slider .collection__tiles-list {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    justify-content: safe center;
+    overflow-x: auto;
+  }
+}
+
+.collection__tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.collection__tile-media {
+  display: block;
+  aspect-ratio: 1;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.collection__tiles--portrait .collection__tile-media {
+  aspect-ratio: 4 / 5;
+}
+
+.collection__tiles--landscape .collection__tile-media {
+  aspect-ratio: 4 / 3;
+}
+
+.collection__tile-placeholder {
+  fill: rgb(var(--color-foreground-rgb) / 0.3);
+}
+
+.collection__tile-label {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-end-start-radius: var(--radius-media);
+  border-end-end-radius: var(--radius-media);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* Label over the bottom of the image. */
+.collection__tiles--label-overlay .collection__tile-media {
+  border-radius: var(--radius-media);
+}
+
+.collection__tiles--label-overlay .collection__tile-label {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+}
+
+/* Current collection: underlined, bold label and a ring, not color alone. */
+.collection__tile[aria-current='page'] .collection__tile-label {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.collection__tile[aria-current='page'] .collection__tile-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--color-foreground);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .collection__tile:hover .collection__tile-label {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .collection__tile-media img {
+    transition: transform 0.5s ease;
+  }
+
+  .collection__tile:hover .collection__tile-media img {
+    transform: scale(1.05);
+  }
+}
+
+/* ---------- Product layouts: grid (above), masonry, list ---------- */
+
+/* Masonry: natural image heights. Native masonry (grid lanes) where the
+   browser has it; elsewhere a staggered grid. Both keep the product order
+   for keyboard and screen reader users, and neither needs JavaScript. */
+.product-grid--masonry {
+  align-items: start;
+}
+
+/* Packed by assets/masonry-grid.js: 2px rows, each item spans its own
+   height plus the row gap (so the gap itself is 0 here). */
+masonry-grid {
+  display: contents;
+}
+
+.product-grid.is-packed {
+  grid-auto-rows: 2px;
+  row-gap: 0;
+}
+
+@supports (display: grid-lanes) {
+  .product-grid--masonry {
+    display: grid-lanes;
+  }
+}
+
+/* List: image beside the details, with a short description. Applies when
+   it's the merchant's layout and the shopper hasn't chosen another view, or
+   when the shopper picks "list" with the layout switch. */
+.product-card__excerpt {
+  display: none;
+  margin: 0;
+}
+
+.product-grid--list:not(.product-grid--switchable),
+html:not([data-collection-view]) .product-grid--list,
+html[data-collection-view='list'] .product-grid--switchable {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.product-grid--list:not(.product-grid--switchable) .product-card,
+html:not([data-collection-view]) .product-grid--list .product-card,
+html[data-collection-view='list'] .product-grid--switchable .product-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.product-grid--list:not(.product-grid--switchable) .product-card__media,
+html:not([data-collection-view]) .product-grid--list .product-card__media,
+html[data-collection-view='list'] .product-grid--switchable .product-card__media {
+  flex: 0 0 min(35%, 16rem);
+}
+
+.product-grid--list:not(.product-grid--switchable) .product-card__info,
+html:not([data-collection-view]) .product-grid--list .product-card__info,
+html[data-collection-view='list'] .product-grid--switchable .product-card__info {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.product-grid--list:not(.product-grid--switchable) .product-card__excerpt,
+html:not([data-collection-view]) .product-grid--list .product-card__excerpt,
+html[data-collection-view='list'] .product-grid--switchable .product-card__excerpt {
+  display: block;
+}
+
+/* Compact: more, smaller products (2 / 4 / 6 per row). */
+html[data-collection-view='compact'] .product-grid--switchable {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 750px) {
+  html[data-collection-view='compact'] .product-grid--switchable {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  html[data-collection-view='compact'] .product-grid--switchable {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+html[data-collection-view='compact'] .product-grid--switchable .product-card {
+  flex-direction: column;
+}
+
+/* Large: fewer, bigger products. */
+html[data-collection-view='large'] .product-grid--switchable {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 750px) {
+  html[data-collection-view='large'] .product-grid--switchable {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  html[data-collection-view='large'] .product-grid--switchable {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+html[data-collection-view='large'] .product-grid--switchable .product-card {
+  flex-direction: column;
+}
+
+/* Layout buttons next to sorting. */
+.collection__view {
+  display: flex;
+  gap: 0.25rem;
+  margin-inline-start: auto;
+}
+
+.collection__view + .collection__sort {
+  margin-inline-start: 0;
+}
+
+.collection__view-button {
+  border-radius: var(--radius-input);
+  color: rgb(var(--color-foreground-rgb) / 0.55);
+}
+
+.collection__view-button[aria-pressed='true'] {
+  color: var(--color-foreground);
+  box-shadow: inset 0 0 0 var(--border-width, 1px) currentColor;
+}
+
+/* Look tiles in the grid (snippets/look-tile.liquid): outfit photo and its
+   pieces, each a link with its price. */
+.look-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.look-tile__placeholder {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.look-tile__content {
+  --stack-gap: 0.625rem;
+}
+
+.look-tile__heading {
+  margin: 0;
+}
+
+.look-tile__pieces {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.look-tile__piece {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+
+.look-tile__piece-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.5rem;
+  color: inherit;
+}
+
+.look-tile__link {
+  align-self: flex-start;
+}
+
+/* Promo tiles: a full-row banner between rows of products. */
+.promo-tile--span-full {
+  grid-column: 1 / -1;
+}
+
+/* Phones and tablets: the filter and sort bar stays under the header while
+   the shopper scrolls the products. */
+@media (max-width: 989px) {
+  .collection__toolbar--sticky {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 5;
+    margin-inline: calc(var(--page-margin) * -1);
+    padding: 0.625rem var(--page-margin);
+    border-block-end: 1px solid var(--color-border);
+    background-color: var(--color-background);
+  }
+
+  body:has(.header-wrapper--sticky) .collection__toolbar--sticky {
+    inset-block-start: var(--header-height, 0px);
+  }
+}
+
+.collection__sort option {
+  font-family: var(--font-body-family);
+  text-transform: none;
+  letter-spacing: normal;
+}

@@ -1,0 +1,40 @@
+{% doc %}
+  "Load more" and infinite scroll for product grids (collection, search).
+  Shows how many products are visible, and a link to the next page: with
+  JavaScript, assets/facets.js appends the next page's products in place
+  (automatically when the style is infinite scroll); without it, the link
+  opens the next page.
+
+  @param {object} paginate - The paginate object
+  @param {string} style - 'load_more' or 'infinite'
+  @param {number} page_size - Products shown on this page
+  @param {boolean} [stock_order] - "Show sold-out products last": use next_url, shown and total below instead of paginate's
+  @param {string} [next_url] - Next page in the whole list (in-stock part, then sold-out part); blank on the last page
+  @param {number} [shown] - Products in the whole list up to the end of this page
+  @param {number} [total] - Products in the whole list
+
+  @example
+  {% render 'load-more', paginate: paginate, style: 'load_more', page_size: collection.products.size %}
+{% enddoc %}
+
+{%- liquid
+  if stock_order
+    assign next = next_url
+  else
+    assign shown = paginate.current_offset | plus: page_size
+    assign total = paginate.items
+    assign next = paginate.next.url
+  endif
+-%}
+
+<div class="load-more" data-load-more data-mode="{{ style }}">
+  <p class="load-more__progress text-small text-muted" data-load-more-progress data-shown="{{ shown }}">
+    {{ 'collections.load_more.showing' | t: shown: shown, total: total }}
+  </p>
+  <progress class="load-more__bar" max="{{ total }}" value="{{ shown }}" aria-hidden="true"></progress>
+  {%- if next != blank -%}
+    <a class="button button--secondary" href="{{ next }}" data-load-more-link>
+      {{- 'collections.load_more.button' | t -}}
+    </a>
+  {%- endif -%}
+</div>

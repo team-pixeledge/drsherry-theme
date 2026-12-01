@@ -1,0 +1,68 @@
+/* Press coverage section. */
+.press {
+  --stack-gap: 2rem;
+  align-items: center;
+  text-align: center;
+}
+
+.press__heading {
+  margin: 0;
+}
+
+.press__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem var(--grid-gap);
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 750px) {
+  .press__list {
+    grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  }
+}
+
+.press--logos .press__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem 3rem;
+}
+
+.press__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+}
+
+.press__logo {
+  block-size: var(--logo-height, 28px);
+  inline-size: auto;
+  max-inline-size: 100%;
+  object-fit: contain;
+}
+
+.press__name {
+  margin: 0;
+}
+
+.press__link {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.press__quote {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: 1.25rem;
+  line-height: 1.4;
+}

@@ -1,0 +1,318 @@
+.collection-list {
+  --stack-gap: 1.5rem;
+}
+
+.collection-list__heading {
+  --stack-gap: 0.75rem;
+}
+
+.text-center {
+  align-items: center;
+  text-align: center;
+}
+
+.collection-list__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns-mobile, 2), minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 750px) {
+  .collection-list__grid {
+    grid-template-columns: repeat(min(3, var(--columns)), minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 990px) {
+  .collection-list__grid {
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  }
+}
+
+/* Slider: one row that scrolls sideways (swipe on phones), with previous /
+   next buttons from 750px while it overflows (<scroll-row>,
+   component-scroll-row.css). The buttons sit level with the images. */
+.collection-list__scroller {
+  --scroll-row-button-top: 40%;
+}
+
+.collection-list--circle .collection-list__scroller {
+  --scroll-row-button-top: 38%;
+}
+
+.collection-list--row .collection-list__grid {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--grid-gap)) / (var(--columns-mobile, 2) + 0.4));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+  padding-block-end: 0.75rem;
+}
+
+@media (min-width: 990px) {
+  .collection-list--row .collection-list__grid {
+    grid-auto-columns: calc((100% - var(--grid-gap) * (var(--columns) - 1)) / var(--columns));
+  }
+}
+
+.collection-list--row .collection-tile {
+  scroll-snap-align: start;
+}
+
+/* Tile */
+.collection-tile__link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  block-size: 100%;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+}
+
+.collection-tile__media {
+  aspect-ratio: var(--tile-ratio, 4 / 5);
+}
+
+.collection-tile__media img {
+  transition: transform 0.6s ease;
+}
+
+.collection-tile__placeholder {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: rgb(var(--color-foreground-rgb) / 0.3);
+}
+
+.collection-tile__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.collection-tile__link {
+  container-type: inline-size;
+}
+
+/* Narrow tiles (two columns on a phone) scale the title down a little, the
+   arrow drops to the next line rather than splitting the word, and a word is
+   only broken when it can't fit at all — so a long title ("Accessories")
+   never widens its column and scrolls the page sideways. */
+.collection-tile__title {
+  display: block;
+  font-size: min(calc(var(--font-heading-scale) * 1.25rem), 10cqi);
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.collection-tile__title svg {
+  display: inline-block;
+  margin-inline-start: 0.5rem;
+  vertical-align: middle;
+}
+
+/* Title over the image, on a pill in the tile's color scheme. */
+.collection-list--title-overlay .collection-tile__text {
+  position: absolute;
+  inset-block-end: 0.75rem;
+  inset-inline-start: 0.75rem;
+  max-inline-size: calc(100% - 1.5rem);
+  padding: 0.5rem 0.875rem;
+  border: var(--border-width, 1px) solid var(--color-foreground);
+  border-radius: var(--radius-media);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+@media (hover: hover) {
+  .collection-tile__link:hover img {
+    transform: scale(1.03);
+  }
+
+  .collection-tile__link:hover .collection-tile__title {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+[data-card-style='bordered'] .collection-tile__media,
+[data-card-style='raised'] .collection-tile__media {
+  border: var(--border-width, 1px) solid var(--color-foreground);
+}
+
+[data-card-style='raised'] .collection-tile__media {
+  box-shadow: 4px 4px 0 0 var(--color-foreground);
+}
+
+/* Circle shape: category circles. The disc takes the block's color scheme,
+   the title sits centered below, the whole item is one link. */
+.collection-list--circle .collection-tile__link {
+  align-items: center;
+  min-block-size: 44px;
+  text-align: center;
+}
+
+.collection-list--circle .collection-tile__link:focus-visible {
+  outline: none;
+}
+
+.collection-tile__circle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  max-inline-size: 15rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  container-type: inline-size;
+}
+
+.collection-tile__circle img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Product cut-outs: the whole image, with room around it on the disc. */
+.collection-tile__circle--contain img {
+  inset: 12%;
+  inline-size: 76%;
+  block-size: 76%;
+  object-fit: contain;
+}
+
+.collection-tile__circle-text {
+  max-inline-size: 80%;
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  /* Sized so the longest word ("UNDER", "SALE") fits the circle in the wide
+     display face: words wrap whole, never split mid-word. */
+  font-size: clamp(0.75rem, 11cqi, 2.25rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+/* Badge inside the bottom of the circle, inverted from the disc's scheme
+   so it always has the scheme's own text contrast. */
+.collection-tile__badge {
+  position: absolute;
+  inset-block-end: 12%;
+  inset-inline: 0;
+  inline-size: fit-content;
+  max-inline-size: 80%;
+  margin-inline: auto;
+  padding: 0.2em 0.6em;
+  border-radius: 1em;
+  text-wrap: balance;
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  font-size: clamp(0.6875rem, 8cqi, 0.8125rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.collection-list--circle .collection-tile__text {
+  align-items: center;
+  max-inline-size: 100%;
+}
+
+.collection-list--circle .collection-tile__title {
+  font-size: min(1rem, 12cqi);
+  font-weight: 600;
+}
+
+.collection-list--circle .collection-tile__link:focus-visible .collection-tile__circle {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 3px;
+}
+
+/* The ring needs room inside the scroller, which clips overflow. */
+.collection-list--circle.collection-list--row .collection-list__grid {
+  padding-block-start: 6px;
+  padding-inline: 6px;
+  scroll-padding-inline: 6px;
+}
+
+@media (min-width: 750px) {
+  .collection-list--circle .collection-list__grid {
+    grid-template-columns: repeat(min(4, var(--columns)), minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 990px) {
+  .collection-list--circle .collection-list__grid {
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  }
+}
+
+.collection-list--circle.collection-list--row .collection-list__grid {
+  grid-template-columns: none;
+}
+
+@media (hover: hover) {
+  .collection-list--circle .collection-tile__link:hover img {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-tile__media img,
+  .collection-tile__circle img {
+    transition: none;
+  }
+
+  .collection-tile__link:hover img,
+  .collection-list--circle .collection-tile__link:hover img {
+    transform: none;
+  }
+}
+
+/* Bento: tiles of mixed sizes. Every sixth tile from the first is large
+   (two columns, two rows), every sixth from the fourth is wide; the media
+   fills its cell, so the tile ratio setting doesn't apply. */
+.collection-list--bento .collection-list__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: clamp(11rem, 42vw, 16rem);
+  grid-auto-flow: dense;
+}
+
+.collection-list--bento .collection-tile:nth-child(6n + 1) {
+  grid-column: span 2;
+}
+
+.collection-list--bento .collection-tile__media {
+  aspect-ratio: auto;
+  flex: 1 1 auto;
+  min-block-size: 0;
+}
+
+@media (min-width: 750px) {
+  .collection-list--bento .collection-list__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(12rem, 18vw, 17rem);
+  }
+
+  .collection-list--bento .collection-tile:nth-child(6n + 1) {
+    grid-row: span 2;
+  }
+
+  .collection-list--bento .collection-tile:nth-child(6n + 4) {
+    grid-column: span 2;
+  }
+}

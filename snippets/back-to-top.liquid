@@ -1,0 +1,38 @@
+{% doc %}
+  Back to top link: appears after the visitor scrolls down two screens,
+  moves focus to the main content. Rendered only when the theme setting is
+  on; its CSS loads without blocking and a passive scroll listener is inline.
+{% enddoc %}
+
+{{ 'component-back-to-top.css' | asset_url | stylesheet_tag: media: 'print', onload: "this.media='all'" }}
+{%- comment -%}
+  Starts hidden: its CSS loads after first paint, and an unstyled link at
+  the end of a short page would shift the layout when the CSS arrives.
+{%- endcomment -%}
+<a class="back-to-top color-scheme-1" href="#MainContent" aria-label="{{ 'general.back_to_top' | t }}" data-back-to-top hidden>
+  {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+</a>
+<script>
+  (() => {
+    const link = document.querySelector('[data-back-to-top]');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const show = window.scrollY > window.innerHeight * 2;
+      if (show && link.hidden) {
+        link.hidden = false;
+        // Next frame, so the fade-in transition runs from the hidden state.
+        requestAnimationFrame(() => link.classList.add('is-visible'));
+      } else if (!show && !link.hidden) {
+        link.classList.remove('is-visible');
+        link.hidden = true;
+      }
+    };
+    window.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.a11yMotion === 'reduce' ? 'auto' : 'smooth' });
+      document.getElementById('MainContent')?.focus({ preventScroll: true });
+    });
+  })();
+</script>

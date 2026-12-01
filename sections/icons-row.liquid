@@ -1,0 +1,253 @@
+{% comment %}
+  Icons row: trust badges or brand promises as icon + heading + text.
+  Inline SVG icons, no JavaScript. Item style (plain / bordered / filled)
+  and hover effect (lift / outline / invert, mouse devices only, no motion
+  for reduced-motion users) are section settings; an item with a link is
+  one whole clickable card.
+{% endcomment %}
+
+{% render 'section-stylesheet', file: 'component-icon-text.css', index: section.index, location: section.location %}
+
+<div
+  class="section color-{{ section.settings.color_scheme }} full-width"
+  style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div
+    class="page-width stack icons-row icons-row--{{ section.settings.alignment }} icons-row--style-{{ section.settings.item_style | default: 'plain' }} icons-row--hover-{{ section.settings.hover_effect | default: 'none' }}"
+    style="--columns: {{ section.settings.columns }}"
+  >
+    {%- if section.settings.heading != blank -%}
+      <h2 class="h3 icons-row__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    <ul class="icons-row__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="icons-row__item">
+          {%- if block.settings.link != blank -%}
+            <a class="icons-row__link" href="{{ block.settings.link }}">
+              {% render 'icon-text', icon: block.settings.icon, heading: block.settings.heading, text: block.settings.text, attributes: block.shopify_attributes %}
+            </a>
+          {%- else -%}
+            {% render 'icon-text', icon: block.settings.icon, heading: block.settings.heading, text: block.settings.text, attributes: block.shopify_attributes %}
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.icons_row.name",
+  "class": "section-icons-row",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.all.heading.label"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.icons_row.settings.columns.label",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:sections.icons_row.settings.alignment.label",
+      "options": [
+        {
+          "value": "center",
+          "label": "t:sections.all.alignment.options__center.label"
+        },
+        {
+          "value": "start",
+          "label": "t:sections.all.alignment.options__start.label"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "item_style",
+      "label": "t:sections.icons_row.settings.item_style.label",
+      "options": [
+        { "value": "plain", "label": "t:sections.icons_row.settings.item_style.options__plain.label" },
+        { "value": "bordered", "label": "t:sections.icons_row.settings.item_style.options__bordered.label" },
+        { "value": "filled", "label": "t:sections.icons_row.settings.item_style.options__filled.label" }
+      ],
+      "default": "bordered"
+    },
+    {
+      "type": "select",
+      "id": "hover_effect",
+      "label": "t:sections.icons_row.settings.hover_effect.label",
+      "info": "t:sections.icons_row.settings.hover_effect.info",
+      "options": [
+        { "value": "none", "label": "t:sections.icons_row.settings.hover_effect.options__none.label" },
+        { "value": "lift", "label": "t:sections.icons_row.settings.hover_effect.options__lift.label" },
+        { "value": "outline", "label": "t:sections.icons_row.settings.hover_effect.options__outline.label" },
+        { "value": "invert", "label": "t:sections.icons_row.settings.hover_effect.options__invert.label" }
+      ],
+      "default": "lift"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.header__spacing.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.all.padding_top.label",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.all.padding_bottom.label",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:sections.icons_row.blocks.item.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.icons_row.settings.icon.label",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.icons_row.settings.icon.options__none.label"
+            },
+            {
+              "value": "truck",
+              "label": "t:sections.icons_row.settings.icon.options__truck.label"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.icons_row.settings.icon.options__return.label"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.icons_row.settings.icon.options__lock.label"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.icons_row.settings.icon.options__leaf.label"
+            },
+            {
+              "value": "stethoscope",
+              "label": "Doctor"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "package",
+              "label": "Package"
+            },
+            {
+              "value": "heart",
+              "label": "t:sections.icons_row.settings.icon.options__heart.label"
+            },
+            {
+              "value": "chat",
+              "label": "t:sections.icons_row.settings.icon.options__chat.label"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.icons_row.settings.icon.options__star.label"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.icons_row.settings.icon.options__gift.label"
+            }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.all.heading.label",
+          "default": "Free delivery"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.icons_row.blocks.item.settings.text.label",
+          "default": "<p>Tell shoppers when and how their order ships.</p>"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.icons_row.blocks.item.settings.link.label",
+          "info": "t:sections.icons_row.blocks.item.settings.link.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.icons_row.name",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "heading": "Free delivery"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "heading": "Easy returns"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "heading": "Secure checkout"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "chat",
+            "heading": "Here to help"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

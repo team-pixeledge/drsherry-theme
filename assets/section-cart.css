@@ -1,0 +1,327 @@
+/* Cart page. Line items and rows reuse the cart drawer styles. */
+
+.cart-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-block-end: 2rem;
+}
+
+.cart-page__layout {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 990px) {
+  .cart-page__layout {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    gap: 4rem;
+  }
+
+  .cart-page__summary {
+    position: sticky;
+    inset-block-start: calc(var(--header-height, 0px) + 1.5rem);
+  }
+}
+
+.cart-page [data-cart-content][aria-busy='true'] .cart-page__layout {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.cart-page .free-shipping {
+  padding-inline: 0;
+}
+
+.cart-page__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-page .cart-line {
+  grid-template-columns: 7rem 1fr auto;
+  gap: 1.25rem;
+}
+
+@media (min-width: 750px) {
+  .cart-page .cart-line {
+    grid-template-columns: 9rem 1fr auto;
+  }
+}
+
+/* With JavaScript, quantity changes apply at once: Update is only a fallback. */
+.js .cart-page__update {
+  display: none;
+}
+
+.cart-page__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: var(--border-width, 1px) solid var(--color-foreground);
+  border-radius: var(--radius-media);
+}
+
+.cart-page__discounts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-page__wallets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cart-page__wallets :is(.shopify-cleanslate, [data-shopify-buttoncontainer]) {
+  justify-content: stretch;
+}
+
+.cart-page__look {
+  margin-block-start: 4rem;
+}
+
+.cart-page__look:not(:empty) {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-block-start: 2rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.cart-page__look .worn-with__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: 0.75rem var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Compact cards, like "You may also like" in the cart drawer: photo,
+   title and price, and the product cards' bag button. */
+.cart-page__look .worn-with__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.625rem;
+  border: var(--border-width, 1px) solid var(--color-border);
+  border-radius: var(--radius-media);
+  transition: border-color 0.2s ease;
+}
+
+.cart-page__look .worn-with__item:hover {
+  border-color: var(--color-foreground);
+}
+
+.cart-page__look .worn-with__media {
+  aspect-ratio: 3 / 4;
+  border-radius: calc(var(--radius-media) / 2);
+}
+
+.cart-page__look .worn-with__info {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.cart-page__look .worn-with__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cart-page__look .worn-with__title:hover {
+  text-decoration: underline;
+}
+
+.cart-page__look .worn-with__button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: var(--border-width, 1px) solid var(--color-foreground);
+  border-radius: 50%;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cart-page__look .worn-with__button:hover {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.cart-page__look .worn-with__button svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.cart-page__look a {
+  color: inherit;
+}
+
+.cart-page__empty {
+  --stack-gap: 1rem;
+  align-items: flex-start;
+  padding-block: 2rem 4rem;
+}
+
+/* Centred empty cart (Cart section > Empty cart > Alignment): the page
+   title and the message sit in the middle. */
+.cart-page--empty-center .cart-page__empty {
+  align-items: center;
+  text-align: center;
+}
+
+.cart-page--empty-center [data-item-count='0'] .cart-page__header {
+  justify-content: center;
+  text-align: center;
+}
+
+/* Products under an empty cart: a grid (up to four per row on desktop) or
+   a sideways row with buttons (<scroll-row>). */
+.cart-page__suggestions {
+  --stack-gap: 1.5rem;
+  padding-block-end: 4rem;
+}
+
+.cart-page--empty-center .cart-page__suggestions > h2 {
+  text-align: center;
+}
+
+.cart-page__suggestions-list {
+  display: grid;
+  gap: var(--grid-gap, 1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-page__suggestions-list--grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 990px) {
+  .cart-page__suggestions-list--grid {
+    grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr));
+  }
+}
+
+.cart-page__suggestions-list--row {
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--grid-gap, 1rem)) / 1.6);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scrollbar-width: none;
+}
+
+.cart-page__suggestions-list--row > li {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 990px) {
+  .cart-page__suggestions-list--row {
+    grid-auto-columns: calc((100% - var(--grid-gap, 1rem) * 4) / 4.25);
+  }
+}
+
+.cart-page__suggestions-scroll {
+  --scroll-row-button-top: 36%;
+}
+
+.cart-page:has([data-cart-content][data-item-count='0']) .cart-page__look {
+  display: none;
+}
+
+.cart-page__look {
+  inline-size: min(calc(var(--page-width) - var(--page-margin) * 2), calc(100% - var(--page-margin) * 2));
+  margin-inline: auto;
+}
+
+/* Shipping estimator (snippets/shipping-estimator.liquid). */
+.shipping-estimator {
+  border-block: var(--border-width, 1px) solid var(--color-border);
+}
+
+.shipping-estimator__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 2.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.shipping-estimator__summary::-webkit-details-marker {
+  display: none;
+}
+
+.shipping-estimator__summary svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.shipping-estimator[open] .shipping-estimator__summary svg {
+  transform: rotate(180deg);
+}
+
+.shipping-estimator__body {
+  --stack-gap: 1rem;
+  padding-block-end: 1rem;
+}
+
+.shipping-estimator__form {
+  --stack-gap: 0.75rem;
+}
+
+.shipping-estimator__results:empty {
+  display: none;
+}
+
+.shipping-estimator__results p {
+  margin: 0;
+}
+
+.shipping-estimator__rates {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shipping-estimator__rates li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Order note: a disclosure row like the cart drawer's. */
+.cart-page__note summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cart-page__note .field {
+  margin-block-start: 0.5rem;
+}

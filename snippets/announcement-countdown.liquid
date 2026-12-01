@@ -1,0 +1,64 @@
+{% doc %}
+  A Countdown message in the announcement bar: the message, then a compact
+  clock (02d 14h 05m 33s) to the block's end date and time in the store's
+  time zone. Renders nothing once the end has passed (server side), and
+  hides itself at zero (assets/countdown.js, data-hide="self"; base.css
+  hides its list item), so an ended sale never shows "00d 00h". Screen
+  readers get the end date as text, not a ticking clock.
+
+  @param {object} block - The announcement bar's countdown block
+  @param {boolean} [copy] - A repeated copy in the scrolling layout (hidden from screen readers, link not focusable)
+
+  @example
+  {% render 'announcement-countdown', block: block %}
+{% enddoc %}
+
+{%- liquid
+  assign end_seconds = 0
+  assign end_date = block.settings.end_date | strip
+  if end_date != blank
+    assign end_time = block.settings.end_time | strip | default: '23:59'
+    assign zone = 'now' | date: '%z'
+    assign zone_iso = zone | slice: 0, 3
+    assign zone_minutes = zone | slice: 3, 2
+    assign end_iso = end_date | append: 'T' | append: end_time | append: ':00' | append: zone_iso | append: ':' | append: zone_minutes
+    assign end_seconds = end_iso | date: '%s' | plus: 0
+  endif
+  assign now_seconds = 'now' | date: '%s' | plus: 0
+-%}
+
+{%- if end_seconds > now_seconds -%}
+  {%- liquid
+    assign end_label = end_seconds | date: format: 'date'
+    assign end_time_label = end_seconds | date: '%H:%M'
+  -%}
+  <countdown-timer class="announcement-countdown" data-end="{{ end_seconds | times: 1000 }}" data-end-format="ms" data-hide="self">
+    {%- capture message -%}
+      {%- if block.settings.text != blank -%}
+        <span class="announcement-countdown__text">{{ block.settings.text | escape }}</span>
+      {%- endif -%}
+      <span class="visually-hidden">{{ 'sections.countdown.ends' | t: date: end_label, time: end_time_label }}</span>
+      <span class="announcement-countdown__clock" aria-hidden="true">
+        {%- assign units = 'days,hours,minutes,seconds' | split: ',' -%}
+        {%- for key in units -%}
+          {%- assign label_key = 'sections.countdown.' | append: key | append: '_short' -%}
+          <span class="announcement-countdown__unit"><span data-unit="{{ key }}">00</span>{{ label_key | t }}</span>
+        {%- endfor -%}
+      </span>
+    {%- endcapture -%}
+    {%- if block.settings.link != blank -%}
+      <a href="{{ block.settings.link }}"{% if copy %} tabindex="-1"{% endif %}>{{ message }}</a>
+    {%- else -%}
+      {{ message }}
+    {%- endif -%}
+  </countdown-timer>
+{%- elsif request.design_mode and copy != true -%}
+  {%- if end_date == blank -%}
+    {{ 'sections.countdown.problem_missing' | t }}
+  {%- elsif end_seconds == 0 -%}
+    {{ 'sections.countdown.problem_invalid' | t }}
+  {%- else -%}
+    {%- assign today = 'now' | date: '%Y-%m-%d %H:%M' -%}
+    {{ 'sections.countdown.problem_past' | t: today: today }}
+  {%- endif -%}
+{%- endif -%}

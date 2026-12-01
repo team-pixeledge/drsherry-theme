@@ -1,0 +1,45 @@
+{% comment %}
+  Divider / spacer: a thin line or empty space between sections, with its
+  own top and bottom spacing. Decorative, hidden from screen readers.
+{% endcomment %}
+
+{%- style -%}
+  .divider-{{ section.id }} {
+    padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+  }
+{%- endstyle -%}
+
+<div class="divider-{{ section.id }} color-{{ section.settings.color_scheme }} full-width" aria-hidden="true">
+  {%- if section.settings.style == 'line' -%}
+    <hr
+      class="{% unless section.settings.full_width %}page-width {% endunless %}divider"
+      style="border: 0; border-block-start: {{ section.settings.thickness }}px solid var(--color-border); margin-block: 0;"
+    >
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.divider.name",
+  "class": "section-divider",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.divider.settings.style.label",
+      "options": [
+        { "value": "line", "label": "t:sections.divider.settings.style.options__line.label" },
+        { "value": "space", "label": "t:sections.divider.settings.style.options__space.label" }
+      ],
+      "default": "line"
+    },
+    { "type": "range", "id": "thickness", "label": "t:sections.divider.settings.thickness.label", "min": 1, "max": 4, "step": 1, "unit": "px", "default": 1 },
+    { "type": "checkbox", "id": "full_width", "label": "t:sections.divider.settings.full_width.label", "default": false },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" },
+    { "type": "header", "content": "t:sections.all.header__spacing.content" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.all.padding_top.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.all.padding_bottom.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 32 }
+  ],
+  "presets": [{ "name": "t:sections.divider.name" }]
+}
+{% endschema %}

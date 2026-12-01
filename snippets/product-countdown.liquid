@@ -1,0 +1,86 @@
+{% doc %}
+  Product page countdown (Theme settings > Product countdown). The end time
+  comes from the product's custom.countdown_end metafield (date and time)
+  when it has one, else from the settings' date and time for products in
+  the chosen collection. Nothing renders without a future end time; at
+  zero the clock hides itself (countdown.js, data-hide="self") and never
+  restarts. Screen readers get the end date as text.
+
+  @param {object} product - The product
+  @param {string} placement - 'media' (over the main image) or 'info' (in the details column)
+
+  @example
+  {% render 'product-countdown', product: product, placement: 'info' %}
+{% enddoc %}
+
+{%- liquid
+  assign end_seconds = 0
+  assign problem = blank
+  assign field = product.metafields.custom.countdown_end.value
+  if field != blank
+    assign end_seconds = field | date: '%s' | plus: 0
+  elsif settings.product_countdown_collection != blank and settings.product_countdown_end_date != blank
+    assign in_collection = false
+    for c in product.collections
+      if c.id == settings.product_countdown_collection.id
+        assign in_collection = true
+        break
+      endif
+    endfor
+    if in_collection
+      assign end_date = settings.product_countdown_end_date | strip
+      assign end_time = settings.product_countdown_end_time | strip | default: '23:59'
+      assign zone = 'now' | date: '%z'
+      assign zone_iso = zone | slice: 0, 3
+      assign zone_minutes = zone | slice: 3, 2
+      assign end_iso = end_date | append: 'T' | append: end_time | append: ':00' | append: zone_iso | append: ':' | append: zone_minutes
+      assign end_seconds = end_iso | date: '%s' | plus: 0
+      if end_seconds == 0
+        assign problem = 'sections.countdown.problem_invalid' | t
+      endif
+    endif
+  endif
+
+  assign now_seconds = 'now' | date: '%s' | plus: 0
+  assign show = false
+  if end_seconds > now_seconds
+    assign show = true
+  elsif end_seconds > 0 and problem == blank
+    assign today = 'now' | date: '%Y-%m-%d %H:%M'
+    assign problem = 'sections.countdown.problem_past' | t: today: today
+  endif
+  if settings.product_countdown_hide_sold_out and product.available == false
+    assign show = false
+  endif
+-%}
+
+{%- if show -%}
+  {%- liquid
+    assign end_label = end_seconds | date: format: 'date'
+    assign end_time_label = end_seconds | date: '%H:%M'
+  -%}
+  <script src="{{ 'countdown.js' | asset_url }}" defer></script>
+  <countdown-timer
+    class="product-countdown product-countdown--{{ placement }} color-{{ settings.product_countdown_color_scheme }}"
+    data-end="{{ end_seconds | times: 1000 }}"
+    data-end-format="ms"
+    data-hide="self"
+  >
+    {%- if settings.product_countdown_heading != blank -%}
+      <p class="product-countdown__heading label">{{ settings.product_countdown_heading | escape }}</p>
+    {%- endif -%}
+    <p class="visually-hidden">{{ 'sections.countdown.ends' | t: date: end_label, time: end_time_label }}</p>
+    <div class="product-countdown__clock" aria-hidden="true">
+      {%- assign units = 'days,hours,minutes,seconds' | split: ',' -%}
+      {%- for key in units -%}
+        {%- assign label_key = 'sections.countdown.' | append: key -%}
+        <span class="product-countdown__unit">
+          <span class="product-countdown__value" data-unit="{{ key }}">00</span>
+          <span class="product-countdown__label">{{ label_key | t }}</span>
+        </span>
+      {%- endfor -%}
+    </div>
+  </countdown-timer>
+{%- elsif request.design_mode and problem != blank and placement == 'info' -%}
+  <p class="product-countdown__notice text-small">{{ problem }}</p>
+{%- endif -%}

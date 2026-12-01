@@ -1,0 +1,47 @@
+{% doc %}
+  Applies the visitor's saved accessibility preferences before first paint:
+  sets the data-a11y-* attributes on <html> and, only when there is one,
+  adds assets/accessibility-preferences.css as a render-blocking stylesheet.
+  Render after base.css (its rules override base styles). Rendered only when
+  Theme settings > Accessibility is on; keep the keys and values in step
+  with assets/accessibility-panel.js.
+{% enddoc %}
+
+<script>
+  (() => {
+    const allowed = { text: ['lg', 'xl'], contrast: ['high'], links: ['underline'], font: ['readable'], motion: ['reduce'], focus: ['lg'], cursor: ['lg'] };
+    let prefs = null;
+    try {
+      prefs = JSON.parse(localStorage.getItem('drs:a11y-preferences') || 'null');
+    } catch (error) {
+      return;
+    }
+    if (!prefs || typeof prefs !== 'object') return;
+    const root = document.documentElement;
+    let any = false;
+    for (const key of Object.keys(allowed)) {
+      if (allowed[key].includes(prefs[key])) {
+        root.setAttribute('data-a11y-' + key, prefs[key]);
+        any = true;
+      }
+    }
+    if (!any) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = {{ 'accessibility-preferences.css' | asset_url | json }};
+    link.dataset.a11yPreferences = '';
+    // Holds the first paint until the rules apply, so there's no flash of the
+    // default styles. Browsers without blocking="render" hide the page
+    // instead, for the moment the (cached) file takes.
+    if (link.blocking && link.blocking.supports && link.blocking.supports('render')) {
+      link.blocking.add('render');
+    } else {
+      root.style.visibility = 'hidden';
+      const show = () => root.style.removeProperty('visibility');
+      link.addEventListener('load', show);
+      link.addEventListener('error', show);
+      setTimeout(show, 3000);
+    }
+    document.currentScript.after(link);
+  })();
+</script>

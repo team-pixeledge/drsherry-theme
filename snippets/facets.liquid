@@ -1,0 +1,195 @@
+{% doc %}
+  Filter panel for collection and search results, using Shopify's native
+  filters. A sidebar on wide screens; a popover drawer on small screens (and
+  on all screens when the layout is "drawer"). Works without JavaScript via
+  the Apply button; assets/facets.js updates results in place.
+
+  @param {object} results - The collection or search object
+  @param {string} section_id - The section id, used for unique ids
+  @param {string} action - URL the form submits to
+  @param {string} [terms] - Search terms, kept as a hidden field on search
+  @param {string} [layout] - sidebar, drawer or horizontal (a row of dropdowns above the products on wide screens; one open at a time)
+
+  @param {boolean} [manage_availability] - "Show sold-out products last" is on: hide the Availability filter (the theme uses it to run in-stock products first) and keep the in-stock part on every change
+
+  @example
+  {% render 'facets', results: collection, section_id: section.id, action: collection.url %}
+{% enddoc %}
+
+{%- liquid
+  assign form_id = 'FacetsForm-' | append: section_id
+-%}
+
+<div
+  id="Facets-{{ section_id }}"
+  class="facets"
+  popover
+  role="region"
+  aria-labelledby="Facets-{{ section_id }}-title"
+  data-facets-panel
+>
+  <div class="facets__header">
+    <h2 class="h4" id="Facets-{{ section_id }}-title">{{ 'collections.filters.title' | t }}</h2>
+    <button
+      type="button"
+      class="icon-button facets__close"
+      popovertarget="Facets-{{ section_id }}"
+      popovertargetaction="hide"
+      aria-label="{{ 'collections.filters.close' | t }}"
+    >
+      {{- 'icon-close.svg' | inline_asset_content -}}
+    </button>
+  </div>
+
+  <form id="{{ form_id }}" class="facets__form" action="{{ action }}" method="get" data-facets-form>
+    {%- if terms != blank -%}
+      <input type="hidden" name="q" value="{{ terms | escape }}">
+      <input type="hidden" name="options[prefix]" value="last">
+    {%- endif -%}
+
+    {%- if manage_availability -%}
+      <input type="hidden" name="filter.v.availability" value="1">
+    {%- endif -%}
+    <div class="facets__body" data-facets-body>
+      {%- for filter in results.filters -%}
+        {%- if manage_availability and filter.param_name == 'filter.v.availability' -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign filter_id = form_id | append: '-' | append: forloop.index
+          assign open = false
+          if forloop.index <= 3 or filter.active_values.size > 0
+            assign open = true
+          endif
+          if filter.min_value.value != null or filter.max_value.value != null
+            assign open = true
+          endif
+          # Horizontal bar: dropdowns start closed, and sharing a name lets
+          # the browser keep only one open.
+          if layout == 'horizontal'
+            assign open = false
+          endif
+        -%}
+        <details class="facets__group" {% if open %}open{% endif %}{% if layout == 'horizontal' %} name="Facets-{{ section_id }}-group" data-facets-dropdown{% endif %}>
+          <summary class="facets__summary">
+            {{ filter.label | escape }}
+            {%- if filter.active_values.size > 0 %}
+              <span class="facets__active-count">({{ filter.active_values.size }})</span>
+            {%- endif -%}
+            {{- 'icon-chevron-down.svg' | inline_asset_content -}}
+          </summary>
+
+          {%- case filter.type -%}
+            {%- when 'list', 'boolean' -%}
+              <fieldset class="facets__fieldset">
+                <legend class="visually-hidden">{{ filter.label | escape }}</legend>
+                <ul
+                  class="facets__values{% if filter.presentation == 'swatch' %} facets__values--swatch{% endif %}"
+                  role="list"
+                >
+                  {%- for value in filter.values -%}
+                    {%- assign value_id = filter_id | append: '-' | append: forloop.index -%}
+                    <li>
+                      <input
+                        class="facets__checkbox{% if filter.presentation == 'swatch' %} visually-hidden{% endif %}"
+                        type="checkbox"
+                        id="{{ value_id }}"
+                        name="{{ value.param_name }}"
+                        value="{{ value.value }}"
+                        {% if value.active %}
+                          checked
+                        {% endif %}
+                        {% if value.count == 0 and value.active == false %}
+                          disabled
+                        {% endif %}
+                      >
+                      <label class="facets__label" for="{{ value_id }}">
+                        {%- if filter.presentation == 'swatch' -%}
+                          {%- liquid
+                            assign swatch_style = ''
+                            if value.swatch.image
+                              assign swatch_image = value.swatch.image | image_url: width: 64
+                              assign swatch_style = 'background-image: url(' | append: swatch_image | append: ')'
+                            elsif value.swatch.color
+                              assign swatch_style = 'background-color: ' | append: value.swatch.color
+                            endif
+                          -%}
+                          <span class="swatch" style="{{ swatch_style }}" aria-hidden="true"></span>
+                        {%- endif -%}
+                        <span class="facets__label-text">{{ value.label | escape }}</span>
+                        <span class="facets__count text-muted">
+                          <span aria-hidden="true">({{ value.count }})</span>
+                          <span class="visually-hidden">{{ 'collections.filters.product_count' | t: count: value.count }}</span>
+                        </span>
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </fieldset>
+
+            {%- when 'price_range' -%}
+              {%- liquid
+                assign max_price = filter.range_max | money_without_currency | remove: ','
+                assign min_value = filter.min_value.value | money_without_currency | remove: ','
+                assign max_value = filter.max_value.value | money_without_currency | remove: ','
+              -%}
+              <fieldset class="facets__fieldset facets__price">
+                <legend class="visually-hidden">{{ filter.label | escape }}</legend>
+                {%- comment -%}
+                  Two-handle slider over the From / To fields. The ranges have
+                  no name (the fields are what's submitted); facets.js keeps
+                  both in step and filters as the shopper lets go.
+                {%- endcomment -%}
+                {%- liquid
+                  assign slider_min = min_value | default: 0
+                  assign slider_max = max_value | default: max_price
+                -%}
+                <div class="price-slider" data-price-slider>
+                  <input class="price-slider__range" type="range" min="0" max="{{ max_price }}" step="1" value="{{ slider_min }}" aria-label="{{ 'collections.filters.from' | t }}" data-price-range="min">
+                  <input class="price-slider__range" type="range" min="0" max="{{ max_price }}" step="1" value="{{ slider_max }}" aria-label="{{ 'collections.filters.to' | t }}" data-price-range="max">
+                </div>
+                <div class="field">
+                  <label class="text-small" for="{{ filter_id }}-min">{{ 'collections.filters.from' | t }} <span class="facets__currency text-muted">({{ cart.currency.iso_code }})</span></label>
+                  <input
+                    class="input"
+                    id="{{ filter_id }}-min"
+                    type="number"
+                    inputmode="decimal"
+                    name="{{ filter.min_value.param_name }}"
+                    {% if filter.min_value.value != null %}
+                      value="{{ min_value }}"
+                    {% endif %}
+                    placeholder="0"
+                    min="0"
+                    max="{{ max_price }}"
+                    data-facets-price
+                    data-price-field="min"
+                  >
+                </div>
+                <div class="field">
+                  <label class="text-small" for="{{ filter_id }}-max">{{ 'collections.filters.to' | t }} <span class="facets__currency text-muted">({{ cart.currency.iso_code }})</span></label>
+                  <input
+                    class="input"
+                    id="{{ filter_id }}-max"
+                    type="number"
+                    inputmode="decimal"
+                    name="{{ filter.max_value.param_name }}"
+                    {% if filter.max_value.value != null %}
+                      value="{{ max_value }}"
+                    {% endif %}
+                    placeholder="{{ max_price }}"
+                    min="0"
+                    max="{{ max_price }}"
+                    data-facets-price
+                    data-price-field="max"
+                  >
+                </div>
+              </fieldset>
+          {%- endcase -%}
+        </details>
+      {%- endfor -%}
+    </div>
+
+    <div class="facets__footer">
+      <button type="submit" class="button button--full" data-facets-apply>{{ 'collections.filters.apply' | t }}</button>
+    </div>
+  </form>
+</div>

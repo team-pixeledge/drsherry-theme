@@ -1,0 +1,137 @@
+.scrolling-text {
+  position: relative;
+  overflow: hidden;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--color-border);
+}
+
+.scrolling-text__track {
+  display: flex;
+  inline-size: max-content;
+  animation: scrolling-text var(--scroll-duration, 30s) linear infinite;
+}
+
+/* Right-to-left: the second copy sits to the left, so the loop moves right. */
+[dir='rtl'] .scrolling-text__track {
+  --scroll-distance: 50%;
+}
+
+.scrolling-text--reverse .scrolling-text__track {
+  animation-direction: reverse;
+}
+
+.scrolling-text__list {
+  display: flex;
+  gap: 3rem;
+  margin: 0;
+  padding: 0 1.5rem;
+  list-style: none;
+}
+
+.scrolling-text__item {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.scrolling-text__item::after {
+  content: '\2022';
+  margin-inline-start: 3rem;
+  opacity: 0.4;
+}
+
+@keyframes scrolling-text {
+  to {
+    transform: translateX(var(--scroll-distance, -50%));
+  }
+}
+
+.scrolling-text:has([data-scrolling-pause]:checked) .scrolling-text__track,
+.scrolling-text:hover .scrolling-text__track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrolling-text__track {
+    animation: none;
+  }
+
+  .scrolling-text__pause {
+    display: none;
+  }
+}
+
+.scrolling-text__pause {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0.5rem;
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 50%;
+  background-color: var(--color-background);
+  translate: 0 -50%;
+  cursor: pointer;
+}
+
+/* The words fade out before the pause button instead of running into it:
+   a band in the section's own background behind the button. */
+.scrolling-text:has(.scrolling-text__pause)::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 5.5rem;
+  background: linear-gradient(to left, var(--color-background) 55%, transparent);
+  pointer-events: none;
+}
+
+[dir='rtl'] .scrolling-text:has(.scrolling-text__pause)::after {
+  background: linear-gradient(to right, var(--color-background) 55%, transparent);
+}
+
+.scrolling-text__pause {
+  z-index: 1;
+}
+
+.scrolling-text__pause:has(:focus-visible) {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+.scrolling-text__pause-icon > svg:last-child,
+.scrolling-text__pause:has(:checked) .scrolling-text__pause-icon > svg:first-child {
+  display: none;
+}
+
+.scrolling-text__pause:has(:checked) .scrolling-text__pause-icon > svg:last-child {
+  display: block;
+}
+
+/* Announcement bar, scrolling layout */
+.announcement-bar--scroll {
+  padding-block: 0.625rem;
+  border-block: 0;
+}
+
+.announcement-bar--scroll .scrolling-text__list {
+  gap: 2.5rem;
+}
+
+.announcement-bar--scroll .scrolling-text__item::after {
+  margin-inline-start: 2.5rem;
+}
+
+.announcement-bar--scroll .scrolling-text__item a {
+  color: inherit;
+}
+
+.announcement-bar--scroll .scrolling-text__pause {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.announcement-bar--scroll .scrolling-text__pause svg {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}

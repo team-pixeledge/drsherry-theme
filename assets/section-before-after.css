@@ -1,0 +1,185 @@
+/* Before/after slider section. */
+.before-after-section {
+  --stack-gap: 1.5rem;
+}
+
+.before-after-section > h2 {
+  inline-size: 100%;
+  max-inline-size: 75rem;
+  margin: 0 auto;
+}
+
+.before-after {
+  position: relative;
+  display: block;
+  max-inline-size: 75rem;
+  inline-size: 100%;
+  margin-inline: auto;
+}
+
+.before-after__layer {
+  position: absolute;
+  inset: 0;
+}
+
+.before-after__layer img,
+.before-after__placeholder {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The "before" image shows from the start edge up to the handle. */
+.before-after__layer--before {
+  clip-path: inset(0 calc(100% - var(--position, 50%)) 0 0);
+}
+
+[dir='rtl'] .before-after__layer--before {
+  clip-path: inset(0 0 0 calc(100% - var(--position, 50%)));
+}
+
+.before-after__handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--position, 50%);
+  inline-size: 2px;
+  margin-inline-start: -1px;
+  background-color: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+
+.before-after__handle::after {
+  content: '\2194';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #111;
+  font-size: 1.25rem;
+  translate: -50% -50%;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+}
+
+[dir='rtl'] .before-after__handle::after {
+  translate: 50% -50%;
+}
+
+.before-after__range {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.before-after:has(.before-after__range:focus-visible) .before-after__handle::after {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+.before-after__label {
+  position: absolute;
+  inset-block-end: 1rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: var(--radius-button);
+  background-color: rgb(0 0 0 / 0.65);
+  color: #fff;
+}
+
+.before-after__label--before {
+  inset-inline-start: 1rem;
+}
+
+.before-after__label--after {
+  inset-inline-end: 1rem;
+}
+
+/* Captions above the handle (a side links somewhere, or text captions):
+   in the bottom corner of their side, clickable, never clipped. */
+.before-after__caption {
+  position: absolute;
+  inset-block-end: clamp(1rem, 4vw, 2.5rem);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-inline-size: 42%;
+  margin: 0;
+  pointer-events: none;
+}
+
+.before-after__caption--before {
+  inset-inline-start: clamp(1rem, 4vw, 2.5rem);
+  align-items: flex-start;
+}
+
+.before-after__caption--after {
+  inset-inline-end: clamp(1rem, 4vw, 2.5rem);
+  align-items: flex-end;
+  text-align: end;
+}
+
+.before-after__caption-title {
+  margin: 0;
+}
+
+.before-after__caption-link {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* Pill: the label in a dark pill, the link under it. */
+.before-after__caption--pill .before-after__caption-title,
+.before-after__caption--pill .before-after__caption-link {
+  padding: 0.375rem 0.625rem;
+  border-radius: var(--radius-button);
+  background-color: rgb(0 0 0 / 0.65);
+  color: #fff;
+}
+
+.before-after__caption--pill .before-after__caption-link {
+  min-block-size: 0;
+}
+
+/* Text: letter-spaced name and an underlined link straight on the image. */
+.before-after__caption--text .before-after__caption-title {
+  font-size: clamp(0.75rem, 1.2vw, 0.9375rem);
+  letter-spacing: 0.18em;
+}
+
+.before-after__caption--text.before-after__caption--dark {
+  color: #121212;
+}
+
+.before-after__caption--text.before-after__caption--light {
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+@media (max-width: 749px) {
+  .before-after__caption {
+    max-inline-size: 46%;
+  }
+
+  .before-after__caption--text .before-after__caption-title {
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Heading alignment (section setting). */
+.before-after__heading.text-center {
+  text-align: center;
+}

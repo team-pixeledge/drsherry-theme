@@ -1,0 +1,135 @@
+{% comment %}
+  Product recommendations from Shopify (Search and Discovery). Placed on
+  the product page as "You may also like" (related), and fetched by the
+  "Worn with" block (complementary, compact list). Loads after the page:
+  assets/product-info.js and the inline loader below request it with
+  section_id=product-recommendations.
+{% endcomment %}
+
+{%- liquid
+  assign intent = recommendations.intent | default: 'related'
+-%}
+
+{%- if recommendations.performed and recommendations.products_count > 0 and intent == 'complementary' -%}
+  <ul class="worn-with__list" role="list" data-recommendations-list>
+    {%- for item in recommendations.products -%}
+      <li class="worn-with__item">
+        <a class="worn-with__media media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+          {%- if item.featured_media -%}
+            {{
+              item.featured_media.preview_image
+              | image_url: width: 200
+              | image_tag: widths: '100, 200', sizes: '64px', loading: 'lazy', alt: ''
+            }}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </a>
+        <div class="worn-with__info">
+          <a class="worn-with__title" href="{{ item.url }}">{{ item.title | escape }}</a>
+          {% render 'price', product: item, show_range: true %}
+        </div>
+        {%- if item.available -%}
+          {%- comment -%} Same bag as the product cards: opens quick add (or the product page without it). {%- endcomment -%}
+          <a
+            class="worn-with__button"
+            href="{{ item.url }}"
+            {% if settings.quick_add != 'none' or settings.card_quick_view %}
+              data-quick-add-open="{{ item.url }}"
+              aria-haspopup="dialog"
+            {% endif %}
+            aria-label="{{ 'cart.recommendations_choose' | t: product: item.title | escape }}"
+          >
+            {{- 'icon-cart.svg' | inline_asset_content -}}
+          </a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- else -%}
+  {% render 'section-stylesheet', file: 'section-featured-collection.css', index: 3 %}
+{% render 'product-card-script' %}
+  {{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+
+  {%- liquid
+    # Hiding sold-out products: ask for up to 10 and keep the first in-stock ones.
+    assign request_limit = section.settings.limit
+    if section.settings.hide_sold_out
+      assign request_limit = 10
+    endif
+    assign shown_items = 0
+    for item in recommendations.products
+      if section.settings.hide_sold_out and item.available == false
+        continue
+      endif
+      assign shown_items = shown_items | plus: 1
+    endfor
+  -%}
+  <div
+    class="section color-{{ section.settings.color_scheme }} full-width" style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
+    data-related-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&amp;limit={{ request_limit }}&amp;section_id={{ section.id }}"
+    data-related
+  >
+    {%- if recommendations.performed and shown_items > 0 -%}
+      <div class="page-width stack featured-collection" style="--columns: {{ section.settings.limit }}">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        <ul class="featured-collection__list featured-collection__list--grid" role="list" data-recommendations-list>
+          {%- assign listed = 0 -%}
+          {%- for item in recommendations.products -%}
+            {%- if section.settings.hide_sold_out and item.available == false -%}{%- continue -%}{%- endif -%}
+            {%- if listed >= section.settings.limit -%}{%- break -%}{%- endif -%}
+            {%- assign listed = listed | plus: 1 -%}
+            <li class="featured-collection__item">
+              {% render 'product-card', product: item, sizes: '(min-width: 990px) 25vw, 50vw' %}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- unless recommendations.performed -%}
+    <script>
+      (() => {
+        const el = document.currentScript.previousElementSibling;
+        if (!el || !el.dataset.relatedUrl) return;
+        fetch(el.dataset.relatedUrl)
+          .then((response) => response.text())
+          .then((html) => {
+            const next = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-related]');
+            if (next && next.innerHTML.trim()) el.innerHTML = next.innerHTML;
+          })
+          .catch(() => {});
+      })();
+    </script>
+  {%- endunless -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.product_recommendations.name",
+  "class": "section-product-recommendations",
+  "settings": [
+    { "type": "paragraph", "content": "t:sections.product_recommendations.settings.paragraph.content" },
+    { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "You may also like" },
+    { "type": "range", "id": "limit", "label": "t:sections.product_recommendations.settings.limit.label", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "hide_sold_out", "label": "t:sections.all.hide_sold_out.label", "info": "t:sections.all.hide_sold_out.info", "default": false },
+    {
+      "type": "select", "id": "heading_size", "label": "t:sections.all.heading_size.label",
+      "options": [
+        { "value": "h3", "label": "t:sections.all.heading_size.options__small.label" },
+        { "value": "h2", "label": "t:sections.all.heading_size.options__medium.label" },
+        { "value": "h1", "label": "t:sections.all.heading_size.options__large.label" }
+      ],
+      "default": "h2"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" },
+    { "type": "header", "content": "t:sections.all.header__spacing.content" },
+    { "type": "range", "id": "padding_top", "label": "t:sections.all.padding_top.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.all.padding_bottom.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 }
+  ],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

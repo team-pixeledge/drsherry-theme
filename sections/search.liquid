@@ -1,0 +1,235 @@
+{% comment %}
+  Search results: search form, filters and sorting (shared with the
+  collection page), results grouped by type (products, pages, articles),
+  no-results message and pagination.
+{% endcomment %}
+
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-facets.css' | asset_url | stylesheet_tag }}
+{{ 'component-pagination.css' | asset_url | stylesheet_tag }}
+{{ 'section-collection.css' | asset_url | stylesheet_tag }}
+{% render 'product-card-script' %}
+<script src="{{ 'facets.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign sort_by = search.sort_by | default: search.default_sort_by
+  assign show_filters = false
+  if search.performed and search.filters.size > 0 and section.settings.enable_filtering
+    assign show_filters = true
+  endif
+  assign escaped_terms = search.terms | url_param_escape
+  assign safe_terms = search.terms | escape
+  assign search_clear_url = routes.search_url | append: '?q=' | append: escaped_terms
+-%}
+
+<div class="section search color-{{ section.settings.color_scheme }} full-width">
+  <div class="page-width">
+    <div class="collection__banner">
+      <div class="collection__intro stack">
+        <h1 class="h1">{{ 'search.title' | t }}</h1>
+        <form action="{{ routes.search_url }}" method="get" role="search" class="search__form">
+          <label class="visually-hidden" for="SearchPage-{{ section.id }}">{{ 'search.placeholder' | t }}</label>
+          <input
+            class="input"
+            id="SearchPage-{{ section.id }}"
+            type="search"
+            name="q"
+            value="{{ search.terms | escape }}"
+            placeholder="{{ 'search.placeholder' | t }}"
+            autocomplete="off"
+          >
+          <input type="hidden" name="options[prefix]" value="last">
+          <button type="submit" class="button">{{ 'search.submit' | t }}</button>
+        </form>
+      </div>
+    </div>
+
+    {%- if search.performed -%}
+      {%- paginate search.results by section.settings.results_per_page -%}
+        <facet-filters
+          class="collection__layout collection__layout--{{ section.settings.filter_layout }}{% unless show_filters %} collection__layout--no-filters{% endunless %}"
+          data-section-id="{{ section.id }}"
+        >
+          <p class="visually-hidden" role="status" data-facets-status></p>
+
+          <div class="collection__toolbar" data-facets-toolbar>
+            {%- if show_filters -%}
+              <button type="button" class="button button--secondary button--small collection__filter-toggle" popovertarget="Facets-{{ section.id }}">
+                {{ 'collections.filters.title' | t }}
+              </button>
+            {%- endif -%}
+
+            <p class="collection__count text-small text-muted" data-facets-count>
+              {%- if search.results_count > 0 -%}
+                {{ 'search.results_for_html' | t: terms: safe_terms, count: search.results_count }}
+              {%- else -%}
+                {{ 'search.no_results_html' | t: terms: safe_terms }}
+              {%- endif -%}
+            </p>
+
+            {%- if section.settings.enable_sorting and search.results_count > 0 -%}
+              <div class="collection__sort">
+                <label class="text-small" for="SortBy-{{ section.id }}">{{ 'collections.sort.label' | t }}</label>
+                <select class="select" id="SortBy-{{ section.id }}" name="sort_by" form="FacetsForm-{{ section.id }}" data-facets-sort>
+                  {%- for option in search.sort_options -%}
+                    <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>
+                      {{- option.name | escape -}}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- if show_filters -%}
+            {% render 'facets', results: search, section_id: section.id, action: routes.search_url, terms: search.terms, layout: section.settings.filter_layout %}
+          {%- else -%}
+            <form id="FacetsForm-{{ section.id }}" action="{{ routes.search_url }}" method="get" data-facets-form hidden>
+              <input type="hidden" name="q" value="{{ search.terms | escape }}">
+              <input type="hidden" name="options[prefix]" value="last">
+            </form>
+          {%- endif -%}
+
+          <div class="collection__results stack" data-facets-results>
+            {% render 'active-filters', results: search, clear_url: search_clear_url %}
+
+            {%- if search.results_count > 0 -%}
+              {%- liquid
+                assign has_products = false
+                assign has_other = false
+                for item in search.results
+                  if item.object_type == 'product'
+                    assign has_products = true
+                  else
+                    assign has_other = true
+                  endif
+                endfor
+              -%}
+
+              {%- if has_products -%}
+                <h2 class="h4">{{ 'search.products' | t }}</h2>
+                <ul class="product-grid" role="list" style="--columns: 4">
+                  {%- for item in search.results -%}
+                    {%- if item.object_type == 'product' -%}
+                      <li class="product-grid__item">
+                        {% render 'product-card', product: item, sizes: '(min-width: 990px) 25vw, 50vw' %}
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+
+              {%- if has_other -%}
+                <h2 class="h4">{{ 'search.pages_and_articles' | t }}</h2>
+                <ul class="search__list" role="list">
+                  {%- for item in search.results -%}
+                    {%- unless item.object_type == 'product' -%}
+                      <li class="search__list-item">
+                        <p class="label text-muted">
+                          {%- if item.object_type == 'article' -%}{{ 'search.article' | t }}{%- else -%}{{ 'search.page' | t }}{%- endif -%}
+                        </p>
+                        <a class="h4" href="{{ item.url }}">{{ item.title | escape }}</a>
+                        <p class="text-small text-muted">{{ item.content | strip_html | truncatewords: 28 }}</p>
+                      </li>
+                    {%- endunless -%}
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+
+              {%- if section.settings.pagination_style == 'numbered' -%}
+                {% render 'pagination', paginate: paginate %}
+              {%- else -%}
+                {% render 'load-more', paginate: paginate, style: section.settings.pagination_style, page_size: search.results.size %}
+              {%- endif -%}
+            {%- else -%}
+              <div class="collection__empty search-empty stack">
+                <p class="h3">{{ 'search.no_results_title' | t }}</p>
+                <p class="text-muted">{{ 'search.no_results_hint' | t }}</p>
+
+                {%- if section.settings.empty_menu.links.size > 0 -%}
+                  {%- liquid
+                    assign empty_menu_heading = section.settings.empty_menu_heading | strip
+                    if empty_menu_heading == blank
+                      assign empty_menu_heading = 'search.trending' | t
+                    endif
+                  -%}
+                  <div class="search-empty__group stack">
+                    <h2 class="label">{{ empty_menu_heading | escape }}</h2>
+                    <ul class="search-empty__chips" role="list">
+                      {%- for link in section.settings.empty_menu.links -%}
+                        <li><a class="search-empty__chip" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                {%- endif -%}
+
+                {%- assign empty_products = section.settings.empty_collection -%}
+                {%- if empty_products != blank and empty_products.products_count > 0 -%}
+                  {%- liquid
+                    assign empty_heading = section.settings.empty_heading | strip
+                    if empty_heading == blank
+                      assign empty_heading = 'search.empty_products' | t
+                    endif
+                    assign empty_count = section.settings.empty_products_count | default: 4
+                  -%}
+                  <div class="search-empty__group search-empty__products stack">
+                    <h2 class="h3">{{ empty_heading | escape }}</h2>
+                    <ul class="product-grid" role="list" style="--columns: {{ empty_count | at_most: 4 }}">
+                      {%- for product in empty_products.products limit: empty_count -%}
+                        <li>{% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw' %}</li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                {%- else -%}
+                  <p><a class="button button--secondary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue_shopping' | t }}</a></p>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </facet-filters>
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.search.name",
+  "class": "section-search",
+  "settings": [
+    { "type": "range", "id": "results_per_page", "label": "t:sections.search.settings.results_per_page.label", "min": 8, "max": 48, "step": 4, "default": 24 },
+    {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "t:sections.collection.settings.pagination_style.label",
+      "info": "t:sections.collection.settings.pagination_style.info",
+      "options": [
+        { "value": "numbered", "label": "t:sections.collection.settings.pagination_style.options__numbered.label" },
+        { "value": "load_more", "label": "t:sections.collection.settings.pagination_style.options__load_more.label" },
+        { "value": "infinite", "label": "t:sections.collection.settings.pagination_style.options__infinite.label" }
+      ],
+      "default": "load_more"
+    },
+    { "type": "checkbox", "id": "enable_filtering", "label": "t:sections.collection.settings.enable_filtering.label", "default": true },
+    {
+      "type": "select",
+      "id": "filter_layout",
+      "label": "t:sections.collection.settings.filter_layout.label",
+      "options": [
+        { "value": "sidebar", "label": "t:sections.collection.settings.filter_layout.options__sidebar.label" },
+        { "value": "drawer", "label": "t:sections.collection.settings.filter_layout.options__drawer.label" },
+        { "value": "horizontal", "label": "t:sections.collection.settings.filter_layout.options__horizontal.label" }
+      ],
+      "default": "horizontal"
+    },
+    { "type": "checkbox", "id": "enable_sorting", "label": "t:sections.collection.settings.enable_sorting.label", "default": true },
+    { "type": "header", "content": "t:sections.search.settings.header__empty.content", "info": "t:sections.search.settings.header__empty.info" },
+    { "type": "link_list", "id": "empty_menu", "label": "t:sections.search.settings.empty_menu.label", "info": "t:sections.search.settings.empty_menu.info" },
+    { "type": "text", "id": "empty_menu_heading", "label": "t:sections.search.settings.empty_menu_heading.label", "info": "t:sections.search.settings.empty_menu_heading.info" },
+    { "type": "collection", "id": "empty_collection", "label": "t:sections.search.settings.empty_collection.label" },
+    { "type": "text", "id": "empty_heading", "label": "t:sections.search.settings.empty_heading.label", "info": "t:sections.search.settings.empty_heading.info" },
+    { "type": "range", "id": "empty_products_count", "label": "t:sections.search.settings.empty_products_count.label", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

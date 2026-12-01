@@ -1,0 +1,31 @@
+{% doc %}
+  One icon with a heading and optional text, for trust badges and the
+  icons row. Icons are inline SVG from assets/icon-*.svg (decorative).
+
+  @param {string} icon - truck, return, lock, leaf, heart, chat, star, gift or none
+  @param {string} heading - Short heading
+  @param {string} [text] - Optional rich text
+  @param {string} [attributes] - Block editor attributes
+
+  @example
+  {% render 'icon-text', icon: 'truck', heading: 'Free delivery' %}
+{% enddoc %}
+
+<div class="icon-text" {{ attributes }}>
+  {%- if icon != blank and icon != 'none' -%}
+    {%- assign icon_file = 'icon-' | append: icon | append: '.svg' -%}
+    {%- capture icon_svg -%}{{ icon_file | inline_asset_content }}{%- endcapture -%}
+    {%- comment -%} An icon name saved by an older version may have no file: no empty slot. {%- endcomment -%}
+    {%- if icon_svg contains '<svg' -%}
+      <span class="icon-text__icon">{{ icon_svg }}</span>
+    {%- endif -%}
+  {%- endif -%}
+  <div class="icon-text__body">
+    {%- if heading != blank -%}
+      <p class="icon-text__heading">{{ heading | escape }}</p>
+    {%- endif -%}
+    {%- if text != blank -%}
+      <div class="icon-text__text rte text-small text-muted">{{ text }}</div>
+    {%- endif -%}
+  </div>
+</div>

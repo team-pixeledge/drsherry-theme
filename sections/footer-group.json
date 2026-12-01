@@ -1,0 +1,81 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "t:general.footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "logo_1": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/drsherry-logo_85bca029-d58c-4986-bd1b-d0092d6df89e.png",
+            "logo_width": 150,
+            "text": "<p>Judgment-free education and doctor-designed products for women's intimate health, from puberty to menopause.</p>"
+          }
+        },
+        "menu_2": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "menu_3": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer"
+          }
+        },
+        "newsletter_4": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Stay connected"
+          }
+        },
+        "social_5": {
+          "type": "social",
+          "settings": {
+            "alignment": "start"
+          }
+        },
+        "text_6": {
+          "type": "text",
+          "settings": {
+            "heading": "Disclaimer",
+            "text": "<p>The information on this website is provided for general informational and educational purposes only and is not a substitute for professional medical advice, diagnosis or treatment. Never disregard or delay seeking medical advice because of something you read on this site. Use of this website does not create a doctor–patient relationship.</p>",
+            "column_width": "2"
+          }
+        }
+      },
+      "block_order": [
+        "logo_1",
+        "menu_2",
+        "menu_3",
+        "newsletter_4",
+        "social_5",
+        "text_6"
+      ],
+      "settings": {
+        "enable_follow_on_shop": true,
+        "show_policies": true,
+        "show_payment_icons": true,
+        "copyright_text": "",
+        "show_powered_by": false,
+        "color_scheme": "scheme-4"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

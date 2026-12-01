@@ -1,0 +1,478 @@
+{% doc %}
+  Product card: image (second image on hover), badges, vendor, title,
+  price, color swatches, quick add, the quick view button (opens the quick
+  add drawer with a gallery and description) and the compare toggle.
+
+  Quick add ("Sizes on card"): size buttons are real submit buttons of a
+  cart form, so they work without JavaScript; assets/product-card.js adds
+  them without a page load and opens the cart drawer. Color swatches switch
+  the image and the sizes shown. Products with other option combinations
+  open the quick add drawer instead.
+
+  Product video (Theme settings > Product video): the product's first
+  Shopify-hosted video plays muted over the first image while the card is on
+  screen (assets/autoplay-video.js).
+
+  Styles: assets/component-product-card.css, loaded by the section.
+
+  @param {product} [product] - The product; when blank, renders a placeholder card
+  @param {string} [sizes] - The image sizes attribute
+  @param {boolean} [eager] - Load the image eagerly (first cards above the fold)
+  @param {string} [image_ratio] - Section override: portrait, square, natural; blank or 'theme' = theme setting
+  @param {string} [quick_add] - Section override: sizes, button, none; blank or 'theme' = theme setting
+  @param {string} [quick_view] - Section override: show, hide; blank or 'theme' = theme setting
+  @param {string} [hover_image] - Section override: show, hide; blank or 'theme' = theme setting
+  @param {boolean} [show_excerpt] - Output a short description (shown in the collection's list layout)
+
+  @example
+  {% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
+{% enddoc %}
+
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  # A card is its share of the screen less page margins and grid gaps, so each
+  # vw value becomes calc(Nvw - 1.5rem): without it a 2-column phone grid asked
+  # for one image size up (Lighthouse "properly size images"). Still a slight
+  # overestimate everywhere, so images never come out soft.
+  unless sizes contains 'calc'
+    assign size_parts = sizes | split: ', '
+    assign sizes = ''
+    for part in size_parts
+      assign size_value = part | split: ' ' | last
+      assign size_media = part | remove_last: size_value
+      if size_value contains 'vw'
+        assign size_value = 'calc(' | append: size_value | append: ' - 1.5rem)'
+      endif
+      unless forloop.first
+        assign sizes = sizes | append: ', '
+      endunless
+      assign sizes = sizes | append: size_media | append: size_value
+    endfor
+  endunless
+
+  # Per-section overrides (featured collection, shop the look); 'theme' or
+  # blank keeps the theme setting, so one section's choice never changes
+  # the cards elsewhere.
+  assign card_ratio = image_ratio
+  if card_ratio == blank or card_ratio == 'theme'
+    assign card_ratio = settings.card_image_ratio
+  endif
+  assign card_quick_add = quick_add
+  if card_quick_add == blank or card_quick_add == 'theme'
+    assign card_quick_add = settings.quick_add
+  endif
+  assign card_quick_view = settings.card_quick_view
+  if quick_view == 'show'
+    assign card_quick_view = true
+  elsif quick_view == 'hide'
+    assign card_quick_view = false
+  endif
+  assign card_hover = settings.card_hover_image
+  if hover_image == 'show'
+    assign card_hover = true
+  elsif hover_image == 'hide'
+    assign card_hover = false
+  endif
+
+  case card_ratio
+    when 'square'
+      assign ratio = '1 / 1'
+    when 'natural'
+      assign ratio = product.featured_media.aspect_ratio | default: 0.75
+    else
+      assign ratio = '3 / 4'
+  endcase
+  if eager
+    assign loading = 'eager'
+  else
+    assign loading = 'lazy'
+  endif
+-%}
+
+{%- if product != blank -%}
+  {%- liquid
+    assign variant = product.selected_or_first_available_variant
+    assign second_image = product.media[1]
+
+    # Theme settings > Product video: the product's first Shopify-hosted video
+    # plays over the first image (YouTube/Vimeo would mean an iframe per card).
+    # The smallest MP4 at least 480px tall, else the largest. A card with a
+    # video doesn't swap to the second image on hover.
+    assign video_src = blank
+    if settings.card_video
+      assign card_video = product.media | where: 'media_type', 'video' | first
+      if card_video
+        assign best_height = 100000
+        # source.height can come back as text: "| plus: 0" makes it a number,
+        # or "1080" >= 480 never matches and every card got the largest file.
+        for source in card_video.sources
+          assign source_height = source.height | plus: 0
+          if source.format == 'mp4' and source_height >= 480 and source_height < best_height
+            assign video_src = source.url
+            assign best_height = source_height
+          endif
+        endfor
+        if video_src == blank
+          assign best_height = 0
+          for source in card_video.sources
+            assign source_height = source.height | plus: 0
+            if source.format == 'mp4' and source_height > best_height
+              assign video_src = source.url
+              assign best_height = source_height
+            endif
+          endfor
+        endif
+      endif
+    endif
+    # Liquid lists only the HLS stream and the 1080p MP4 of a video, though
+    # Shopify also encodes 720p and 480p files named alike. A card asks for
+    # the 480p one first and falls back to the listed file if it's missing
+    # (assets/autoplay-video.js, data-src-fallback).
+    assign video_fallback = blank
+    if video_src contains 'HD-1080p-2.5Mbps'
+      assign video_fallback = video_src
+      assign video_src = video_src | replace: 'HD-1080p-2.5Mbps', 'SD-480p-0.9Mbps'
+    endif
+    if video_src != blank
+      assign card_hover = false
+    endif
+
+    assign color_index = -1
+    for option in product.options_with_values
+      assign option_name = option.name | downcase
+      if option_name == 'color' or option_name == 'colour' or option.values.first.swatch
+        assign color_index = forloop.index0
+        break
+      endif
+    endfor
+    assign option_count = product.options.size
+
+    # Quick add mode for this product: none, add (nothing to choose, or color
+    # only with swatches on the card picking it), sizes (buttons), drawer.
+    assign quick_mode = 'none'
+    assign color_only = false
+    if option_count == 1 and color_index == 0 and settings.card_swatches
+      assign color_only = true
+    endif
+    if card_quick_add != 'none' and product.available
+      if product.has_only_default_variant or product.variants.size == 1
+        assign quick_mode = 'add'
+      elsif color_only
+        assign quick_mode = 'add'
+      elsif card_quick_add == 'sizes' and option_count == 1 and color_index == -1
+        assign quick_mode = 'sizes'
+      elsif card_quick_add == 'sizes' and option_count == 2 and color_index != -1
+        assign quick_mode = 'sizes'
+      else
+        assign quick_mode = 'drawer'
+      endif
+    endif
+    if color_index == 0
+      assign size_index = 1
+    else
+      assign size_index = 0
+    endif
+    assign selected_color = variant.options[color_index]
+    if option_count == 1
+      assign size_label = product.options.first
+    else
+      assign size_label = product.options[size_index]
+    endif
+  -%}
+  <article
+    class="product-card{% if card_hover and second_image %} product-card--hover{% endif %}{% if settings.card_dim_sold_out and product.available == false %} product-card--sold-out{% endif %}"
+    data-product-card
+    {% if settings.card_swatch_trigger == 'hover' %}
+      data-swatch-hover
+    {% endif %}
+    data-product-url="{{ product.url }}"
+    data-available="{{ product.available }}"
+  >
+    <div class="product-card__media media" style="aspect-ratio: {{ ratio }}">
+      {%- if product.featured_media -%}
+        {{
+          product.featured_media.preview_image
+          | image_url: width: 1200
+          | image_tag:
+            widths: '240, 360, 480, 600, 800, 1000, 1200',
+            sizes: sizes,
+            loading: loading,
+            class: 'product-card__image',
+            alt: product.featured_media.alt,
+            data-card-image: ''
+        }}
+        {%- if card_hover and second_image -%}
+          {{
+            second_image.preview_image
+            | image_url: width: 1200
+            | image_tag:
+              widths: '240, 360, 480, 600, 800, 1000, 1200',
+              sizes: sizes,
+              loading: 'lazy',
+              class: 'product-card__image product-card__image--hover',
+              alt: ''
+          }}
+        {%- endif -%}
+        {%- if video_src != blank -%}
+          <autoplay-video class="product-card__video">
+            <video
+              class="product-card__image"
+              data-src="{{ video_src }}"
+              {% if video_fallback != blank %}
+                data-src-fallback="{{ video_fallback }}"
+              {% endif %}
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-hidden="true"
+              tabindex="-1"
+            ></video>
+            <button
+              type="button"
+              class="icon-button product-card__video-toggle"
+              data-video-toggle
+              aria-pressed="false"
+              hidden
+            >
+              <span class="product-card__video-pause">{{- 'icon-pause.svg' | inline_asset_content -}}</span>
+              <span class="product-card__video-play">{{- 'icon-play.svg' | inline_asset_content -}}</span>
+              <span class="visually-hidden">{{ 'products.product.pause_video' | t }}: {{ product.title | escape }}</span>
+            </button>
+          </autoplay-video>
+        {%- endif -%}
+      {%- else -%}
+        {% render 'placeholder-svg', name: 'product-apparel-1', class: 'product-card__placeholder' %}
+      {%- endif -%}
+
+      {% render 'product-badges', product: product, class: 'product-card__badges' %}
+
+      {%- if card_quick_view -%}
+        <button
+          type="button"
+          class="icon-button product-card__quick-view"
+          data-quick-add-open="{{ product.url }}"
+          aria-haspopup="dialog"
+          aria-label="{{ 'products.product.quick_view_for' | t: product: product.title | escape }}"
+        >
+          {{- 'icon-eye.svg' | inline_asset_content -}}
+        </button>
+      {%- endif -%}
+
+      {%- if quick_mode != 'none' -%}
+        <div class="quick-add quick-add--{{ quick_mode }}">
+          {%- case quick_mode -%}
+            {%- when 'add' -%}
+              <form action="{{ routes.cart_add_url }}" method="post" class="quick-add__form" data-quick-add-form>
+                <input type="hidden" name="form_type" value="product">
+                <input type="hidden" name="utf8" value="✓">
+                <input type="hidden" name="quantity" value="1">
+                {%- if product.variants.size > 1 -%}
+                  {%- comment -%} Color only: one button per color, the swatch shows its button. {%- endcomment -%}
+                  {%- for color in product.options_with_values[color_index].values -%}
+                    {%- assign color_variant = color.variant -%}
+                    <button
+                      type="submit"
+                      name="id"
+                      value="{{ color_variant.id }}"
+                      class="button button--small quick-add__single"
+                      data-size-group="{{ forloop.index0 }}"
+                      {% if color.name != selected_color %}
+                        hidden
+                      {% endif %}
+                      {% unless color_variant.available %}
+                        disabled
+                      {% endunless %}
+                    >
+                      <span class="quick-add__icon" aria-hidden="true"><span class="quick-add__icon-bag">{{- 'icon-cart.svg' | inline_asset_content -}}</span><span class="quick-add__icon-close">{{- 'icon-close.svg' | inline_asset_content -}}</span></span>
+                      <span class="quick-add__text">
+                      {%- if color_variant.available -%}
+                        {%- if settings.preorder_enable and color_variant.inventory_management == 'shopify' and color_variant.inventory_policy == 'continue' and color_variant.inventory_quantity <= 0 -%}
+                          {{- 'products.product.preorder_button' | t -}}
+                        {%- else -%}
+                          {{- 'products.product.quick_add' | t -}}
+                        {%- endif -%}
+                      {%- else -%}
+                        {{- 'products.product.sold_out' | t -}}
+                      {%- endif -%}
+                      </span>
+                      <span class="visually-hidden">: {{ product.title | escape }}, {{ color.name | escape }}</span>
+                    </button>
+                  {%- endfor -%}
+                {%- else -%}
+                  <button type="submit" name="id" value="{{ variant.id }}" class="button button--small quick-add__single">
+                    <span class="quick-add__icon" aria-hidden="true"><span class="quick-add__icon-bag">{{- 'icon-cart.svg' | inline_asset_content -}}</span><span class="quick-add__icon-close">{{- 'icon-close.svg' | inline_asset_content -}}</span></span>
+                    <span class="quick-add__text">
+                    {%- if settings.preorder_enable and variant.inventory_management == 'shopify' and variant.inventory_policy == 'continue' and variant.inventory_quantity <= 0 -%}
+                      {{- 'products.product.preorder_button' | t -}}
+                    {%- else -%}
+                      {{- 'products.product.quick_add' | t -}}
+                    {%- endif -%}
+                    </span>
+                    <span class="visually-hidden">: {{ product.title | escape }}</span>
+                  </button>
+                {%- endif -%}
+              </form>
+
+            {%- when 'sizes' -%}
+              {%- comment -%}
+                At most settings.quick_add_max_sizes size buttons per color; the
+                rest sit behind "+N more", which opens the quick add drawer with
+                every option (a plain link to the product without JavaScript).
+              {%- endcomment -%}
+              {%- assign max_sizes = settings.quick_add_max_sizes | default: 6 -%}
+              <button type="button" class="quick-add__toggle button button--small" aria-expanded="false" data-quick-add-toggle>
+                <span class="quick-add__icon" aria-hidden="true"><span class="quick-add__icon-bag">{{- 'icon-cart.svg' | inline_asset_content -}}</span><span class="quick-add__icon-close">{{- 'icon-close.svg' | inline_asset_content -}}</span></span>
+                <span class="quick-add__text">{{- 'products.product.quick_add' | t -}}</span>
+                <span class="visually-hidden">: {{ product.title | escape }}</span>
+              </button>
+                <form action="{{ routes.cart_add_url }}" method="post" class="quick-add__form quick-add__panel" data-quick-add-form>
+                  <input type="hidden" name="form_type" value="product">
+                  <input type="hidden" name="utf8" value="✓">
+                  <input type="hidden" name="quantity" value="1">
+                  <p class="quick-add__label label" aria-hidden="true">{{ size_label | escape }}</p>
+                  {%- if color_index == -1 -%}
+                    <div class="quick-add__sizes" role="group" aria-label="{{ size_label | escape }}">
+                      {%- for v in product.variants limit: max_sizes -%}
+                        <button type="submit" name="id" value="{{ v.id }}" class="quick-add__size" {% unless v.available %}disabled{% endunless %}>
+                          {{- v.title | escape -}}
+                          {%- unless v.available %}<span class="visually-hidden">, {{ 'products.product.sold_out' | t }}</span>{% endunless -%}
+                        </button>
+                      {%- endfor -%}
+                      {%- assign more = product.variants.size | minus: max_sizes -%}
+                      {%- if more > 0 -%}
+                        {% render 'quick-add-more', product: product, count: more, size_label: size_label %}
+                      {%- endif -%}
+                    </div>
+                  {%- else -%}
+                    {%- assign colors = product.options_with_values[color_index].values -%}
+                    {%- for color in colors -%}
+                      <div
+                        class="quick-add__sizes"
+                        role="group"
+                        aria-label="{{ size_label | escape }}"
+                        data-size-group="{{ forloop.index0 }}"
+                        {% if color.name != selected_color %}
+                          hidden
+                        {% endif %}
+                      >
+                        {%- assign shown = 0 -%}
+                        {%- assign more = 0 -%}
+                        {%- for v in product.variants -%}
+                          {%- if v.options[color_index] == color.name -%}
+                            {%- if shown < max_sizes -%}
+                              <button type="submit" name="id" value="{{ v.id }}" class="quick-add__size" {% unless v.available %}disabled{% endunless %}>
+                                {{- v.options[size_index] | escape -}}
+                                {%- unless v.available %}<span class="visually-hidden">, {{ 'products.product.sold_out' | t }}</span>{% endunless -%}
+                              </button>
+                              {%- assign shown = shown | plus: 1 -%}
+                            {%- else -%}
+                              {%- assign more = more | plus: 1 -%}
+                            {%- endif -%}
+                          {%- endif -%}
+                        {%- endfor -%}
+                        {%- if more > 0 -%}
+                          {% render 'quick-add-more', product: product, count: more, size_label: size_label %}
+                        {%- endif -%}
+                      </div>
+                    {%- endfor -%}
+                  {%- endif -%}
+                </form>
+
+
+            {%- when 'drawer' -%}
+              <button
+                type="button"
+                class="button button--small quick-add__single"
+                data-quick-add-open="{{ product.url }}"
+                aria-haspopup="dialog"
+              >
+                <span class="quick-add__icon" aria-hidden="true"><span class="quick-add__icon-bag">{{- 'icon-cart.svg' | inline_asset_content -}}</span><span class="quick-add__icon-close">{{- 'icon-close.svg' | inline_asset_content -}}</span></span>
+                <span class="quick-add__text">{{- 'products.product.choose_options' | t -}}</span>
+                <span class="visually-hidden">: {{ product.title | escape }}</span>
+              </button>
+          {%- endcase -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="product-card__info">
+      {%- if settings.card_show_vendor -%}
+        <p class="product-card__vendor label text-muted">
+          <span class="visually-hidden">{{ 'products.product.vendor' | t }}</span>
+          {{ product.vendor }}
+        </p>
+      {%- endif -%}
+      <h3 class="product-card__title">
+        <a class="product-card__link" href="{{ product.url }}">{{ product.title }}</a>
+      </h3>
+      {%- if show_excerpt and product.description != blank -%}
+        <p class="product-card__excerpt text-small text-muted">{{ product.description | strip_html | truncatewords: 24 }}</p>
+      {%- endif -%}
+      {% render 'price', product: product, show_range: true %}
+
+      {%- if settings.card_swatches and color_index != -1 -%}
+        {%- assign color_option = product.options_with_values[color_index] -%}
+        <ul class="card-swatches" role="list" aria-label="{{ color_option.name | escape }}">
+          {%- for value in color_option.values -%}
+            {%- if forloop.index > settings.card_swatch_limit -%}
+              {%- assign extra = color_option.values.size | minus: settings.card_swatch_limit -%}
+              <li><a class="card-swatches__more text-small" href="{{ product.url }}">+{{ extra }}<span class="visually-hidden"> {{ 'products.product.more_colors' | t }}</span></a></li>
+              {%- break -%}
+            {%- endif -%}
+            {%- liquid
+              assign swatch_style = ''
+              if value.swatch.image
+                assign swatch_image = value.swatch.image | image_url: width: 48
+                assign swatch_style = 'background-image: url(' | append: swatch_image | append: ')'
+              elsif value.swatch.color
+                assign swatch_style = 'background-color: ' | append: value.swatch.color
+              endif
+              assign image_srcset = ''
+              assign value_media = value.variant.featured_media
+              if value_media
+                # Two assigns: a filter chain applies every filter to the whole
+                # string so far, so a second image_url in one chain returns nothing.
+                assign srcset_small = value_media.preview_image | image_url: width: 600
+                assign srcset_large = value_media.preview_image | image_url: width: 1000
+                assign image_srcset = srcset_small | append: ' 600w, ' | append: srcset_large | append: ' 1000w'
+              endif
+            -%}
+            <li>
+              <button
+                type="button"
+                class="card-swatches__swatch swatch"
+                style="{{ swatch_style }}"
+                aria-label="{{ value.name | escape }}"
+                aria-pressed="{% if value.name == selected_color %}true{% else %}false{% endif %}"
+                data-swatch-index="{{ forloop.index0 }}"
+                {% if image_srcset != blank %}
+                  data-srcset="{{ image_srcset }}"
+                {% endif %}
+                data-swatch-tip="{{ value.name | escape }}"
+              ></button>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if settings.enable_compare -%}
+        <label class="compare-toggle text-small">
+          <input type="checkbox" data-compare-toggle="{{ product.handle }}">
+          {{ 'products.compare.add' | t }}
+          <span class="visually-hidden">{{ product.title | escape }}</span>
+        </label>
+      {%- endif -%}
+    </div>
+  </article>
+{%- else -%}
+  <article class="product-card">
+    <div class="product-card__media media" style="aspect-ratio: {{ ratio }}">
+      {% render 'placeholder-svg', name: 'product-apparel-1', class: 'product-card__placeholder' %}
+    </div>
+    <div class="product-card__info">
+      <h3 class="product-card__title">{{ 'products.product.placeholder_title' | t }}</h3>
+      <div class="price"><span class="price__current">{{ 1999 | money }}</span></div>
+    </div>
+  </article>
+{%- endif -%}

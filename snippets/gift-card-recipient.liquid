@@ -1,0 +1,47 @@
+{% doc %}
+  Gift card recipient fields (Theme Store requirement): send the gift card
+  to someone else by email, with their name, a message and a send date.
+
+  @param {string} form_id - The product form id, for unique field ids
+
+  @example
+  {% render 'gift-card-recipient', form_id: form_id %}
+{% enddoc %}
+
+{%- liquid
+  assign id = form_id | append: '-Recipient'
+-%}
+
+<div class="gift-recipient">
+  <label class="gift-recipient__label" for="{{ id }}-toggle">
+    <input
+      type="checkbox"
+      class="gift-recipient__toggle"
+      id="{{ id }}-toggle"
+      name="properties[__shopify_send_gift_card_to_recipient]"
+      value="on"
+      aria-controls="{{ id }}-fields"
+      data-gift-toggle
+    >
+    {{ 'gift_card.recipient.toggle' | t }}
+  </label>
+  <div class="gift-recipient__fields stack" id="{{ id }}-fields">
+    <div class="field">
+      <label for="{{ id }}-email">{{ 'gift_card.recipient.email' | t }}</label>
+      <input class="input" id="{{ id }}-email" type="email" name="properties[Recipient email]" autocomplete="off" data-gift-field>
+    </div>
+    <div class="field">
+      <label for="{{ id }}-name">{{ 'gift_card.recipient.name' | t }}</label>
+      <input class="input" id="{{ id }}-name" type="text" name="properties[Recipient name]" autocomplete="off" data-gift-field>
+    </div>
+    <div class="field">
+      <label for="{{ id }}-message">{{ 'gift_card.recipient.message' | t }}</label>
+      <textarea class="textarea" id="{{ id }}-message" name="properties[Message]" maxlength="200" data-gift-field></textarea>
+      <p class="text-small text-muted">{{ 'gift_card.recipient.max_characters' | t: count: 200 }}</p>
+    </div>
+    <div class="field">
+      <label for="{{ id }}-date">{{ 'gift_card.recipient.send_on' | t }}</label>
+      <input class="input" id="{{ id }}-date" type="date" name="properties[Send on]" pattern="\d{4}-\d{2}-\d{2}" data-gift-field>
+    </div>
+  </div>
+</div>

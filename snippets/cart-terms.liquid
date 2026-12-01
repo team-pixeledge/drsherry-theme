@@ -1,0 +1,19 @@
+{% doc %}
+  Terms checkbox before checkout (Theme settings > Cart > Terms checkbox).
+  Required, so the browser stops the checkout button until it's ticked;
+  the acceptance is saved on the order as the cart attribute "Terms
+  accepted". Accelerated checkout buttons (Shop Pay and others) go straight
+  to checkout and can't be held back by it.
+
+  @param {string} id - Unique id for the checkbox
+
+  @example
+  {% render 'cart-terms', id: 'CartDrawer' %}
+{% enddoc %}
+
+{%- if settings.cart_terms and settings.cart_terms_text != blank -%}
+  <div class="cart-terms text-small">
+    <input type="checkbox" id="{{ id }}-Terms" name="attributes[Terms accepted]" value="{{ 'cart.terms_accepted' | t }}" required>
+    <label for="{{ id }}-Terms" class="cart-terms__label rte">{{ settings.cart_terms_text }}</label>
+  </div>
+{%- endif -%}

@@ -1,0 +1,70 @@
+/* Collection tabs. Grid and cards come from section-featured-collection.css. */
+.collection-tabs__heading {
+  margin: 0;
+}
+
+.collection-tabs--center .collection-tabs__heading {
+  text-align: center;
+}
+
+.collection-tabs__list {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 0.25rem;
+}
+
+.collection-tabs--center .collection-tabs__list {
+  justify-content: safe center;
+}
+
+.collection-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+
+.collection-tabs__tab {
+  flex: none;
+  min-block-size: 2.75rem;
+  padding-inline: 1.25rem;
+  border: var(--border-width, 1px) solid var(--color-border);
+  border-radius: 2rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.collection-tabs__tab:hover {
+  border-color: var(--color-foreground);
+}
+
+.collection-tabs__tab[aria-selected='true'] {
+  border-color: var(--color-foreground);
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.collection-tabs__tab:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+.collection-tabs__panel {
+  --stack-gap: 2rem;
+}
+
+.collection-tabs__panel[hidden] {
+  display: none;
+}
+
+.collection-tabs__panel:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 0.5rem;
+}
+
+.collection-tabs__view-all {
+  align-self: center;
+}

@@ -1,0 +1,86 @@
+{% doc %}
+  Option pickers as buttons (radio groups); color options with swatches.
+  Each value carries the id of the variant it leads to, given the other
+  current selections, so a change only needs to fetch that variant's
+  markup. Unavailable combinations are disabled; sold-out values are struck
+  through but stay selectable (to show their page and back-in-stock info).
+
+  @param {product} product - The product
+  @param {string} section_id - The section id
+  @param {object} [block] - The variant picker block (not passed by quick add
+    and featured product, which have no block of their own)
+
+  @example
+  {% render 'product-variant-picker', product: product, section_id: section.id, block: block %}
+{% enddoc %}
+
+{%- unless product.has_only_default_variant -%}
+  <div class="variant-picker" data-product-region="picker" {{ block.shopify_attributes }}>
+    {%- for option in product.options_with_values -%}
+      {%- liquid
+        assign option_id = 'Option-' | append: section_id | append: '-' | append: forloop.index
+        assign is_swatch = false
+        if option.values.first.swatch
+          assign is_swatch = true
+        endif
+      -%}
+      <fieldset class="variant-picker__option" data-option-position="{{ option.position }}">
+        <legend class="variant-picker__legend">
+          {{ option.name | escape }}<span class="text-muted">: <span data-selected-value>{{ option.selected_value | escape }}</span></span>
+        </legend>
+        <div class="variant-picker__values{% if is_swatch %} variant-picker__values--swatch{% endif %}">
+          {%- for value in option.values -%}
+            {%- liquid
+              assign value_id = option_id | append: '-' | append: forloop.index
+              assign unavailable = false
+              if value.variant == nil or value.exists == false
+                assign unavailable = true
+              endif
+              assign swatch_style = ''
+              if value.swatch.image
+                assign swatch_image = value.swatch.image | image_url: width: 80
+                assign swatch_style = 'background-image: url(' | append: swatch_image | append: ')'
+              elsif value.swatch.color
+                assign swatch_style = 'background-color: ' | append: value.swatch.color
+              endif
+            -%}
+            <input
+              class="visually-hidden"
+              type="radio"
+              id="{{ value_id }}"
+              name="{{ option_id }}"
+              value="{{ value.name | escape }}"
+              {% if value.selected %}
+                checked
+              {% endif %}
+              {% if unavailable %}
+                disabled
+              {% endif %}
+              {% if value.variant %}
+                data-variant-id="{{ value.variant.id }}"
+              {% endif %}
+              data-option-value
+            >
+            <label
+              class="variant-picker__value{% if value.available == false %} is-sold-out{% endif %}"
+              for="{{ value_id }}"
+              {% if is_swatch %}
+                data-swatch-tip="{{ value.name | escape }}"
+              {% endif %}
+            >
+              {%- if is_swatch -%}
+                <span class="swatch" style="{{ swatch_style }}" aria-hidden="true"></span>
+                <span class="visually-hidden">{{ value.name | escape }}</span>
+              {%- else -%}
+                {{ value.name | escape }}
+              {%- endif -%}
+              {%- if value.available == false -%}
+                <span class="visually-hidden">{{ 'products.product.sold_out' | t }}</span>
+              {%- endif -%}
+            </label>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+    {%- endfor -%}
+  </div>
+{%- endunless -%}

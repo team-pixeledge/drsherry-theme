@@ -1,0 +1,3263 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "404": "Not found",
+    "article": "Article",
+    "block": "Block",
+    "blog": "Blog",
+    "cart": "Cart",
+    "collection": "Collection",
+    "collections": "Collections",
+    "collection_card": "Collection card",
+    "collections_grid": "Collections grid",
+    "colors": "Colors",
+    "column": "Column",
+    "content": "Content",
+    "custom_section": "Custom section",
+    "fonts": "Fonts",
+    "footer": "Footer",
+    "group": "Group",
+    "header": "Header",
+    "layout": "Layout",
+    "main": "Main",
+    "page": "Page",
+    "password": "Password",
+    "primary": "Primary",
+    "product": "Product",
+    "row": "Row",
+    "search": "Search",
+    "secondary": "Secondary",
+    "section": "Section",
+    "settings": "Settings",
+    "sidebar": "Sidebar",
+    "text": "Text",
+    "theme": "Theme",
+    "typography": "Typography"
+  },
+  "labels": {
+    "alignment": "Alignment",
+    "background": "Background",
+    "foreground": "Foreground",
+    "grid_gap": "Grid spacing",
+    "grid_item_width": "Grid item width",
+    "input_corner_radius": "Input corner radius",
+    "layout_direction": "Layout direction",
+    "menu": "Menu",
+    "customer_account_menu": "Customer account menu",
+    "padding": "Padding",
+    "page_margin": "Page margin",
+    "page_width": "Page width",
+    "show_payment_icons": "Show payment icons",
+    "text_style": "Text style",
+    "text": "Text"
+  },
+  "options": {
+    "alignment": {
+      "left": "Left",
+      "center": "Center",
+      "right": "Right"
+    },
+    "direction": {
+      "horizontal": "Horizontal",
+      "vertical": "Vertical"
+    },
+    "page_width": {
+      "narrow": "Narrow",
+      "wide": "Wide"
+    },
+    "size": {
+      "large": "Large",
+      "small": "Small"
+    },
+    "text_style": {
+      "title": "Title",
+      "subtitle": "Subtitle",
+      "normal": "Normal text"
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Colors",
+      "settings": {
+        "background": {
+          "label": "Background"
+        },
+        "foreground": {
+          "label": "Text"
+        },
+        "heading": {
+          "label": "Headings"
+        },
+        "muted": {
+          "label": "Secondary text"
+        },
+        "border": {
+          "label": "Borders"
+        },
+        "link": {
+          "label": "Links"
+        },
+        "header__buttons": {
+          "content": "Buttons"
+        },
+        "button": {
+          "label": "Primary button"
+        },
+        "button_label": {
+          "label": "Primary button text"
+        },
+        "secondary_button": {
+          "label": "Secondary button"
+        },
+        "secondary_button_label": {
+          "label": "Secondary button text and border"
+        }
+      }
+    },
+    "typography": {
+      "name": "Typography",
+      "settings": {
+        "header__headings": {
+          "content": "Headings"
+        },
+        "type_heading_font": {
+          "label": "Font"
+        },
+        "heading_scale": {
+          "label": "Size"
+        },
+        "heading_case": {
+          "label": "Letter case",
+          "options__none": {
+            "label": "As typed"
+          },
+          "options__uppercase": {
+            "label": "Uppercase"
+          }
+        },
+        "heading_letter_spacing": {
+          "label": "Letter spacing"
+        },
+        "header__body": {
+          "content": "Body"
+        },
+        "type_body_font": {
+          "label": "Font"
+        },
+        "body_scale": {
+          "label": "Size"
+        },
+        "header__accent": {
+          "content": "Accent"
+        },
+        "paragraph__accent": {
+          "content": "Used for buttons, labels, navigation and badges."
+        },
+        "type_accent_font": {
+          "label": "Font"
+        },
+        "accent_uppercase": {
+          "label": "Use uppercase"
+        }
+      }
+    },
+    "layout": {
+      "name": "Layout",
+      "settings": {
+        "page_width": {
+          "label": "Page width",
+          "options__narrow": {
+            "label": "Narrow"
+          },
+          "options__normal": {
+            "label": "Normal"
+          },
+          "options__wide": {
+            "label": "Wide"
+          }
+        },
+        "page_margin": {
+          "label": "Page margin"
+        },
+        "section_spacing": {
+          "label": "Space between sections"
+        },
+        "grid_gap": {
+          "label": "Grid spacing"
+        },
+        "header__corners": {
+          "content": "Corner radius"
+        },
+        "button_shape": {
+          "label": "Button shape",
+          "options__square": {
+            "label": "Square"
+          },
+          "options__soft": {
+            "label": "Slightly rounded"
+          },
+          "options__rounded": {
+            "label": "Rounded"
+          },
+          "options__pill": {
+            "label": "Pill"
+          },
+          "options__custom": {
+            "label": "Custom (set the corner radius below)"
+          }
+        },
+        "button_radius": {
+          "label": "Button corner radius"
+        },
+        "input_radius": {
+          "label": "Inputs"
+        },
+        "media_radius": {
+          "label": "Images and cards"
+        }
+      }
+    },
+    "animations": {
+      "name": "Navigation and motion",
+      "settings": {
+        "reveal_on_scroll": {
+          "label": "Reveal sections on scroll",
+          "info": "Turned off automatically for visitors who prefer reduced motion."
+        },
+        "back_to_top": {
+          "label": "Show back to top button"
+        },
+        "show_breadcrumbs": {
+          "label": "Show breadcrumbs",
+          "info": "On product, collection, blog, article and page templates."
+        }
+      }
+    },
+    "accessibility_panel": {
+      "name": "Accessibility",
+      "settings": {
+        "paragraph": {
+          "content": "A floating button opens a panel where visitors can choose text size, high contrast, underlined links, a readable font, reduced motion, a bigger focus outline and a larger cursor. It only changes how the theme is presented to that visitor; it doesn't replace accessible content."
+        },
+        "accessibility_panel": {
+          "label": "Show accessibility preferences button",
+          "info": "Visitors' choices are saved in their browser."
+        },
+        "accessibility_panel_position": {
+          "label": "Button position",
+          "options__bottom_left": {
+            "label": "Bottom left"
+          },
+          "options__bottom_right": {
+            "label": "Bottom right"
+          }
+        },
+        "accessibility_panel_offset": {
+          "label": "Distance from screen edge"
+        },
+        "accessibility_panel_mobile": {
+          "label": "Show on mobile"
+        }
+      }
+    },
+    "favicon": {
+      "name": "Favicon",
+      "settings": {
+        "favicon": {
+          "label": "Favicon image",
+          "info": "64 x 64px recommended"
+        }
+      }
+    },
+    "cart": {
+      "name": "Cart",
+      "settings": {
+        "cart_type": {
+          "label": "Cart type",
+          "options__drawer": {
+            "label": "Drawer"
+          },
+          "options__page": {
+            "label": "Page"
+          }
+        },
+        "cart_drawer_note": {
+          "label": "Show order note in drawer"
+        },
+        "header__free_shipping": {
+          "content": "Free shipping bar"
+        },
+        "free_shipping_enable": {
+          "label": "Show free shipping progress"
+        },
+        "free_shipping_threshold": {
+          "label": "Free shipping minimum",
+          "info": "Amount in your store's default currency. Converted for other currencies. Set up the matching free shipping rate in Settings > Shipping and delivery."
+        },
+        "header__gift_wrap": {
+          "content": "Gift wrapping"
+        },
+        "gift_wrap_product": {
+          "label": "Gift wrap product",
+          "info": "Shoppers add it with a checkbox in the cart. Create a product for the wrapping and choose it here."
+        },
+        "header__empty": {
+          "content": "Empty cart"
+        },
+        "cart_empty_button_label": {
+          "label": "Empty cart button label",
+          "info": "Leave empty for \"Continue shopping\"."
+        },
+        "cart_empty_button_link": {
+          "label": "Empty cart button link",
+          "info": "Leave empty to link to all products."
+        },
+        "header__terms": {
+          "content": "Terms checkbox"
+        },
+        "cart_terms": {
+          "label": "Ask shoppers to accept terms before checkout",
+          "info": "Shows a required checkbox above the checkout button on the cart page and in the cart drawer. Accelerated checkout buttons (Shop Pay and others) skip it."
+        },
+        "cart_terms_text": {
+          "label": "Checkbox text"
+        },
+        "cart_discount_field": {
+          "label": "Show discount code field",
+          "info": "In the cart drawer and on the cart page. Codes can also be entered at checkout."
+        },
+        "header__recommendations": {
+          "content": "Cart recommendations"
+        },
+        "cart_drawer_recommendations": {
+          "label": "Show recommendations in the cart drawer",
+          "info": "Products from Search & Discovery: complementary products first, then related ones, for the item added last. Products already in the cart are left out."
+        },
+        "cart_drawer_recommendations_heading": {
+          "label": "Heading",
+          "info": "Leave blank for “You may also like”."
+        },
+        "cart_drawer_recommendations_count": {
+          "label": "Products shown"
+        }
+      }
+    },
+    "product_cards": {
+      "name": "Product cards",
+      "settings": {
+        "card_image_ratio": {
+          "label": "Image ratio",
+          "options__portrait": {
+            "label": "Portrait (3:4)"
+          },
+          "options__square": {
+            "label": "Square"
+          },
+          "options__natural": {
+            "label": "Natural"
+          }
+        },
+        "card_hover_image": {
+          "label": "Show second image on hover"
+        },
+        "card_show_vendor": {
+          "label": "Show vendor"
+        },
+        "header__quick_add": {
+          "content": "Quick add"
+        },
+        "quick_add": {
+          "label": "Quick add",
+          "info": "Sizes on card: size buttons add straight to the cart. Products with more options open a quick add drawer.",
+          "options__sizes": {
+            "label": "Sizes on card"
+          },
+          "options__button": {
+            "label": "Button"
+          },
+          "options__none": {
+            "label": "Off"
+          }
+        },
+        "card_swatches": {
+          "label": "Show color swatches"
+        },
+        "card_swatch_limit": {
+          "label": "Swatches shown before \"+N\""
+        },
+        "header__compare": {
+          "content": "Compare"
+        },
+        "enable_compare": {
+          "label": "Enable product compare",
+          "info": "Shoppers pick up to 4 products and compare them side by side. Saved in the shopper's browser."
+        },
+        "card_quick_view": {
+          "label": "Show quick view button",
+          "info": "An eye button on each card opens the product in a drawer: images, short description, options and Add to cart."
+        },
+        "quick_view_gallery_nav": {
+          "label": "Quick view images",
+          "info": "Used when a product has more than one image.",
+          "options__dots": {
+            "label": "Dots"
+          },
+          "options__scrollbar": {
+            "label": "Scroll bar"
+          }
+        },
+        "header__collection_pages": {
+          "content": "Collection pages"
+        },
+        "sold_out_last": {
+          "label": "Show sold-out products last",
+          "info": "In-stock products come first wherever a collection shows: collection pages (across every page, with numbered pages, load more and infinite scroll), Featured collection sections and popular products in search. Uses the Availability filter of the Search and Discovery app (keep it on); shoppers no longer see that filter."
+        },
+        "quick_add_max_sizes": {
+          "label": "Sizes shown before “more”",
+          "info": "Further sizes appear as “+3 more”, which opens quick add with every option."
+        },
+        "swatch_shape": {
+          "label": "Swatch shape",
+          "info": "Colour swatches on product pages, cards and filters.",
+          "options__circle": {
+            "label": "Circle"
+          },
+          "options__rounded": {
+            "label": "Rounded square"
+          },
+          "options__square": {
+            "label": "Square"
+          }
+        },
+        "card_swatch_trigger": {
+          "label": "Swatch changes the image on",
+          "info": "With Hover, pointing at a color with a mouse shows its image; touch screens and keyboards still use a tap or click.",
+          "options__click": {
+            "label": "Click"
+          },
+          "options__hover": {
+            "label": "Hover"
+          }
+        },
+        "card_dim_sold_out": {
+          "label": "Dim sold-out products",
+          "info": "Fades the image of a sold-out product; hover or focus shows it in full. The Sold out badge stays."
+        }
+      }
+    },
+    "social": {
+      "name": "Social media",
+      "settings": {
+        "social_icon_style": {
+          "label": "Icon style",
+          "info": "Applies to the social links and the blog's share links.",
+          "options__brand": {
+            "label": "Brand colors"
+          },
+          "options__mono": {
+            "label": "Monochrome"
+          }
+        },
+        "header": {
+          "content": "Social accounts"
+        },
+        "social_instagram": {
+          "label": "Instagram",
+          "info": "https://instagram.com/shopify"
+        },
+        "social_facebook": {
+          "label": "Facebook",
+          "info": "https://facebook.com/shopify"
+        },
+        "social_tiktok": {
+          "label": "TikTok",
+          "info": "https://tiktok.com/@shopify"
+        },
+        "social_pinterest": {
+          "label": "Pinterest",
+          "info": "https://pinterest.com/shopify"
+        },
+        "social_youtube": {
+          "label": "YouTube",
+          "info": "https://youtube.com/@shopify"
+        },
+        "social_x": {
+          "label": "X",
+          "info": "https://x.com/shopify"
+        },
+        "social_threads": {
+          "label": "Threads",
+          "info": "https://threads.net/@shopify"
+        },
+        "social_snapchat": {
+          "label": "Snapchat",
+          "info": "https://snapchat.com/add/shopify"
+        },
+        "social_tumblr": {
+          "label": "Tumblr",
+          "info": "https://shopify.tumblr.com"
+        },
+        "social_vimeo": {
+          "label": "Vimeo",
+          "info": "https://vimeo.com/shopify"
+        }
+      }
+    },
+    "style": {
+      "name": "Style",
+      "settings": {
+        "button_style": {
+          "label": "Button style",
+          "options__shadow": {
+            "label": "Hard shadow"
+          },
+          "options__solid": {
+            "label": "Solid"
+          },
+          "options__outline": {
+            "label": "Outline"
+          }
+        },
+        "card_style": {
+          "label": "Card style",
+          "options__bordered": {
+            "label": "Bordered"
+          },
+          "options__raised": {
+            "label": "Raised"
+          },
+          "options__plain": {
+            "label": "Plain"
+          }
+        },
+        "badge_style": {
+          "label": "Badge style",
+          "options__sticker": {
+            "label": "Sticker"
+          },
+          "options__pill": {
+            "label": "Pill"
+          },
+          "options__square": {
+            "label": "Square"
+          }
+        },
+        "border_width": {
+          "label": "Border weight"
+        }
+      }
+    },
+    "product_video": {
+      "name": "Product video",
+      "settings": {
+        "paragraph": {
+          "content": "Uses the videos uploaded to each product in the Shopify admin. Videos are muted, loop, start only when on screen, and never play for visitors who prefer reduced motion or save data."
+        },
+        "card_video": {
+          "label": "Show video on product cards",
+          "info": "A product's first uploaded video plays over its first image. YouTube and Vimeo videos stay on the product page."
+        },
+        "product_video_first": {
+          "label": "Show video first on product page",
+          "info": "A product's first video moves to the front of the gallery. Uploaded videos play muted, with controls."
+        }
+      }
+    },
+    "badges": {
+      "name": "Badges",
+      "settings": {
+        "badge_limit": {
+          "label": "Badges per product"
+        },
+        "header__sold_out": {
+          "content": "Sold out"
+        },
+        "badge_sold_out_enable": {
+          "label": "Show sold out badge",
+          "info": "Shown on cards and product pages when no variant is available. When off, sold out products still can't be added to the cart."
+        },
+        "background": {
+          "label": "Background"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "header__sale": {
+          "content": "Sale"
+        },
+        "sale_badge": {
+          "label": "Sale badge",
+          "options__percent": {
+            "label": "Percent off"
+          },
+          "options__amount": {
+            "label": "Amount off"
+          },
+          "options__text": {
+            "label": "Text"
+          },
+          "options__none": {
+            "label": "Hidden"
+          }
+        },
+        "header__new": {
+          "content": "New arrival"
+        },
+        "badge_new_enable": {
+          "label": "Show new arrival badge"
+        },
+        "badge_new_days": {
+          "label": "New for",
+          "info": "Products published within this many days, or tagged \"new\". Set to 0 to use the tag only."
+        },
+        "header__bestseller": {
+          "content": "Best seller"
+        },
+        "badge_bestseller_enable": {
+          "label": "Show best seller badge"
+        },
+        "badge_bestseller_collection": {
+          "label": "Best sellers collection",
+          "info": "Products in this collection, or tagged \"bestseller\", get the badge. Tip: an automated collection sorted by best selling."
+        },
+        "header__low_stock": {
+          "content": "Low stock"
+        },
+        "badge_low_stock_enable": {
+          "label": "Show low stock badge",
+          "info": "Uses real inventory: shows when stock is at or below the threshold."
+        },
+        "badge_low_stock_threshold": {
+          "label": "Low stock threshold"
+        },
+        "header__custom": {
+          "content": "Custom badges"
+        },
+        "badge_custom_enable": {
+          "label": "Show custom badges",
+          "info": "Tag a product \"badge:Limited drop\" to show \"Limited drop\"."
+        },
+        "header__preorder": {
+          "content": "Pre-orders"
+        },
+        "preorder_enable": {
+          "label": "Show pre-order badge and button",
+          "info": "For the Pre-order button: track inventory and tick \"Continue selling when out of stock\" on the variant (Products > variant > Inventory). It shows when stock is 0 or below. The custom.preorder_note metafield only sets the note, it doesn't turn pre-order on."
+        },
+        "preorder_note": {
+          "label": "Pre-order note",
+          "info": "Shown under the button, for example the expected shipping date."
+        },
+        "header__back_in_stock": {
+          "content": "Back in stock requests"
+        },
+        "back_in_stock_enable": {
+          "label": "Show \"Email me when it's back\" on sold-out variants",
+          "info": "Requests reach you through the contact form email, tagged back-in-stock. Email the shopper when it returns."
+        }
+      }
+    },
+    "product_countdown": {
+      "name": "Product countdown",
+      "settings": {
+        "paragraph": {
+          "content": "A countdown on the product page to a real end time. A product's own end time comes from its metafield custom.countdown_end (type: Date and time); otherwise every product in the collection below uses the date set here. At zero it disappears; it never restarts."
+        },
+        "enable": {
+          "label": "Show countdown on product pages"
+        },
+        "header__timing": {
+          "content": "End time for a whole collection"
+        },
+        "collection": {
+          "label": "Collection",
+          "info": "Products with their own custom.countdown_end metafield use that instead."
+        },
+        "end_date": {
+          "label": "End date",
+          "info": "YYYY-MM-DD, in your store's time zone."
+        },
+        "end_time": {
+          "label": "End time",
+          "info": "HH:MM, 24-hour. Leave empty for 23:59."
+        },
+        "header__display": {
+          "content": "Display"
+        },
+        "position": {
+          "label": "Position",
+          "options__below_price": {
+            "label": "Below the price"
+          },
+          "options__below_buttons": {
+            "label": "Below the buy buttons"
+          },
+          "options__on_image": {
+            "label": "Over the main image"
+          },
+          "options__on_image_and_price": {
+            "label": "Over the main image and below the price"
+          }
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "hide_sold_out": {
+          "label": "Hide when the product is sold out"
+        }
+      }
+    }
+  },
+  "sections": {
+    "contact_form": {
+      "name": "Contact form",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "show_phone": {
+          "label": "Show phone field"
+        },
+        "layout": {
+          "label": "Layout",
+          "info": "Support hub centers the column and adds an FAQ tab when the section has question blocks.",
+          "options__standard": {
+            "label": "Standard"
+          },
+          "options__support_hub": {
+            "label": "Support hub"
+          }
+        },
+        "name_required": {
+          "label": "Require name"
+        },
+        "show_order_number": {
+          "label": "Show order number field"
+        },
+        "show_placeholders": {
+          "label": "Show placeholder text"
+        }
+      },
+      "presets": {
+        "name": "Contact form"
+      },
+      "blocks": {
+        "field": {
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "required": {
+              "label": "Required"
+            }
+          }
+        },
+        "text": {
+          "name": "Text field"
+        },
+        "textarea": {
+          "name": "Long text field"
+        },
+        "dropdown": {
+          "name": "Dropdown",
+          "settings": {
+            "choices": {
+              "label": "Choices",
+              "info": "Separate choices with commas."
+            }
+          }
+        },
+        "checkbox": {
+          "name": "Checkbox"
+        },
+        "question": {
+          "settings": {
+            "paragraph": {
+              "content": "Shown in an FAQ tab when the layout is Support hub."
+            }
+          }
+        }
+      }
+    },
+    "cart_drawer": {
+      "name": "Cart drawer"
+    },
+    "all": {
+      "color_scheme": {
+        "label": "Color scheme"
+      },
+      "heading": {
+        "label": "Heading"
+      },
+      "padding": {
+        "label": "Padding"
+      },
+      "description": {
+        "label": "Description"
+      },
+      "heading_size": {
+        "label": "Heading size",
+        "options__small": {
+          "label": "Small"
+        },
+        "options__medium": {
+          "label": "Medium"
+        },
+        "options__large": {
+          "label": "Large"
+        }
+      },
+      "heading_alignment": {
+        "label": "Heading alignment"
+      },
+      "alignment": {
+        "options__start": {
+          "label": "Start"
+        },
+        "options__center": {
+          "label": "Center"
+        }
+      },
+      "header__layout": {
+        "content": "Layout"
+      },
+      "header__spacing": {
+        "content": "Spacing"
+      },
+      "padding_top": {
+        "label": "Top padding"
+      },
+      "padding_bottom": {
+        "label": "Bottom padding"
+      },
+      "button_style": {
+        "label": "Button style",
+        "options__primary": {
+          "label": "Solid"
+        },
+        "options__secondary": {
+          "label": "Outline"
+        }
+      },
+      "header__product_cards": {
+        "content": "Product cards",
+        "info": "Only for this section. Other sections keep using Theme settings > Product cards."
+      },
+      "card_override": {
+        "options__theme": {
+          "label": "Same as theme settings"
+        },
+        "options__show": {
+          "label": "Show"
+        },
+        "options__hide": {
+          "label": "Hide"
+        }
+      },
+      "card_quick_view": {
+        "label": "Quick view button"
+      },
+      "card_hover_image": {
+        "label": "Second image on hover"
+      },
+      "hide_sold_out": {
+        "label": "Hide sold-out products",
+        "info": "Only products with stock to sell are shown here."
+      }
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "logo": {
+          "label": "Logo"
+        },
+        "logo_width": {
+          "label": "Logo width"
+        },
+        "desktop_layout": {
+          "label": "Desktop layout",
+          "info": "On phones the logo is always centred, with the menu in a drawer. A split menu suits up to 6 short links.",
+          "options__logo_left": {
+            "label": "Logo left"
+          },
+          "options__center_menu_left": {
+            "label": "Logo centred, menu left"
+          },
+          "options__center_split": {
+            "label": "Logo centred, menu split either side"
+          },
+          "options__center_below": {
+            "label": "Logo centred, menu below"
+          },
+          "options__rail": {
+            "label": "Rail (sidebar on wide screens)"
+          }
+        },
+        "menu": {
+          "label": "Menu"
+        },
+        "show_previews": {
+          "label": "Show image previews in menus",
+          "info": "Uses the image of each linked collection or product."
+        },
+        "mobile_cards": {
+          "label": "Show menu cards in the mobile menu",
+          "info": "Cards appear in a row you can swipe, under the menu item's links."
+        },
+        "customer_account_menu": {
+          "label": "Customer account menu"
+        },
+        "sticky": {
+          "label": "Keep header visible while scrolling"
+        },
+        "header__search": {
+          "content": "Search"
+        },
+        "search_menu": {
+          "label": "Trending searches menu",
+          "info": "Links shown as chips before the shopper types, for example \"Cargo pants\" linked to a search or collection."
+        },
+        "search_collection": {
+          "label": "Popular products",
+          "info": "Uses all products when empty."
+        },
+        "search_color_scheme": {
+          "label": "Search color scheme"
+        },
+        "header__layout": {
+          "content": "Layout"
+        },
+        "show_localization": {
+          "label": "Show country and language pickers",
+          "info": "Shown when you sell in more than one country or language. Add them in Settings > Markets and Settings > Languages."
+        },
+        "header__icons": {
+          "content": "Icons"
+        },
+        "show_search": {
+          "label": "Show search icon",
+          "info": "When off, a search link stays in the mobile menu. Add search to your menus so desktop shoppers can still find it."
+        },
+        "show_account": {
+          "label": "Show account icon",
+          "info": "Shown when customer accounts are turned on in Settings > Customer accounts."
+        },
+        "cart_icon": {
+          "label": "Cart icon",
+          "options__bag": {
+            "label": "Bag"
+          },
+          "options__cart": {
+            "label": "Cart"
+          }
+        },
+        "mark_current": {
+          "label": "Underline the current page in the menu"
+        },
+        "show_shop_all": {
+          "label": "Show \"Shop all\" links in menus",
+          "info": "A link to the parent menu item at the end of each dropdown and in the mobile menu."
+        },
+        "shop_all_label": {
+          "label": "\"Shop all\" link text",
+          "info": "Leave empty for \"Shop all [title]\". Use [title] for the menu item's name, for example \"View all [title]\"."
+        },
+        "hide_on_scroll": {
+          "label": "Hide while scrolling down",
+          "info": "Sticky header only. It comes back as soon as the shopper scrolls up."
+        },
+        "transparent_home": {
+          "label": "Transparent over the first section on the home page",
+          "info": "White text on a dark gradient over your hero or slideshow; solid again once scrolled past or when a menu opens."
+        },
+        "transparent_logo": {
+          "label": "Logo for the transparent header",
+          "info": "Optional light version of your logo. Same width as the main logo."
+        },
+        "highlight_item": {
+          "label": "Highlighted menu item",
+          "info": "Type the name of a top-level menu item, for example Sale."
+        },
+        "highlight_style": {
+          "label": "Highlight style",
+          "options__pill": {
+            "label": "Pill in the sale badge colors"
+          },
+          "options__bold": {
+            "label": "Bold and underlined"
+          }
+        },
+        "search_trending_heading": {
+          "label": "Trending searches heading"
+        },
+        "search_heading_default": {
+          "info": "Leave empty for the default heading."
+        },
+        "search_popular_show": {
+          "label": "Show popular products",
+          "info": "Products shown before the shopper types."
+        },
+        "search_popular_heading": {
+          "label": "Popular products heading"
+        },
+        "search_popular_count": {
+          "label": "Number of popular products"
+        },
+        "search_popular_hide_sold_out": {
+          "label": "Hide sold-out products"
+        },
+        "search_popular_show_price": {
+          "label": "Show price"
+        },
+        "search_results_count": {
+          "label": "Products while typing",
+          "info": "How many products the live results show (up to 10)."
+        },
+        "search_show_suggestions": {
+          "label": "Show search suggestions while typing"
+        },
+        "search_show_pages": {
+          "label": "Show pages while typing"
+        },
+        "search_show_collections": {
+          "label": "Show collections while typing"
+        },
+        "search_show_articles": {
+          "label": "Show blog posts while typing"
+        },
+        "search_layout": {
+          "label": "Search layout",
+          "info": "Half screen opens a panel from the top with the page dimmed below it. Phones always use the full screen.",
+          "options__full": {
+            "label": "Full screen"
+          },
+          "options__half": {
+            "label": "Half screen"
+          }
+        },
+        "menu_open_on": {
+          "label": "Open menus on",
+          "info": "Hover works with a mouse. Touch screens and keyboards still open menus with a tap or Enter.",
+          "options__click": {
+            "label": "Click"
+          },
+          "options__hover": {
+            "label": "Hover"
+          }
+        }
+      },
+      "blocks": {
+        "menu_promo": {
+          "name": "Menu promo",
+          "settings": {
+            "menu_item": {
+              "label": "Menu item",
+              "info": "The title of a main menu item. The promo replaces the image previews in its panel. Add up to four blocks with the same menu item to show cards side by side."
+            },
+            "image": {
+              "label": "Image"
+            },
+            "link_label": {
+              "label": "Link label"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "image_ratio": {
+              "label": "Image shape",
+              "options__portrait": {
+                "label": "Portrait"
+              },
+              "options__square": {
+                "label": "Square"
+              },
+              "options__landscape": {
+                "label": "Landscape"
+              }
+            },
+            "card_style": {
+              "label": "Card style",
+              "options__classic": {
+                "label": "Image with text below"
+              },
+              "options__overlay_bar": {
+                "label": "Image with label bar"
+              }
+            },
+            "bar_style": {
+              "label": "Label bar",
+              "options__dark": {
+                "label": "Translucent dark"
+              },
+              "options__scheme": {
+                "label": "Color scheme"
+              }
+            },
+            "heading": {
+              "info": "With the label bar style, the heading is the card's label."
+            },
+            "cards_only": {
+              "label": "Show only cards in this menu",
+              "info": "Hides the link columns. A menu item without child links then opens a panel with its cards."
+            }
+          }
+        }
+      }
+    },
+    "announcement_bar": {
+      "name": "Announcement bar",
+      "blocks": {
+        "message": {
+          "name": "Message",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        },
+        "countdown": {
+          "name": "Countdown",
+          "settings": {
+            "end_date": {
+              "label": "End date",
+              "info": "Format: YYYY-MM-DD. The message hides itself after this date."
+            },
+            "end_time": {
+              "label": "End time",
+              "info": "Format: HH:MM, 24-hour, in your store’s time zone. Default 23:59."
+            }
+          }
+        }
+      },
+      "settings": {
+        "layout": {
+          "label": "Layout",
+          "options__static": {
+            "label": "Static"
+          },
+          "options__scroll": {
+            "label": "Scrolling"
+          }
+        },
+        "duration": {
+          "label": "Scrolling speed",
+          "info": "Time for one full loop. Visitors can pause it, and it stays still for visitors who prefer reduced motion."
+        }
+      }
+    },
+    "footer": {
+      "name": "Footer",
+      "settings": {
+        "show_payment_icons": {
+          "label": "Show payment icons"
+        },
+        "enable_follow_on_shop": {
+          "label": "Show Follow on Shop",
+          "info": "Customers can follow your store in the Shop app. Shop Pay must be turned on."
+        },
+        "show_policies": {
+          "label": "Show policy links"
+        },
+        "copyright_text": {
+          "label": "Copyright text",
+          "info": "Leave empty for \"© [year], store name\". Use [year] for the current year."
+        },
+        "show_powered_by": {
+          "label": "Show \"Powered by Shopify\""
+        },
+        "desktop_columns": {
+          "label": "Desktop columns",
+          "info": "The first column is a little wider. More columns wrap to a new row.",
+          "options__3": {
+            "label": "3 columns"
+          },
+          "options__4": {
+            "label": "4 columns"
+          }
+        },
+        "menu_style": {
+          "label": "Menu link style",
+          "options__default": {
+            "label": "Default"
+          },
+          "options__uppercase": {
+            "label": "Uppercase"
+          }
+        }
+      },
+      "blocks": {
+        "menu": {
+          "name": "Menu",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "menu": {
+              "label": "Menu"
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "newsletter": {
+          "name": "Email signup",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "paragraph": {
+              "content": "Subscribers are added to your customer list with the tag \"newsletter\"."
+            },
+            "heading_style": {
+              "label": "Heading style",
+              "options__heading": {
+                "label": "Heading"
+              },
+              "options__label": {
+                "label": "Small label"
+              }
+            },
+            "button_style": {
+              "label": "Button style",
+              "options__solid": {
+                "label": "Filled"
+              },
+              "options__outline": {
+                "label": "Outline"
+              }
+            },
+            "show_localization": {
+              "label": "Show country and language pickers",
+              "info": "Places them under the signup form instead of the bottom row."
+            }
+          }
+        },
+        "social": {
+          "name": "Social media",
+          "settings": {
+            "paragraph": {
+              "content": "Add your accounts in Theme settings > Social media."
+            },
+            "alignment": {
+              "label": "Alignment",
+              "options__start": {
+                "label": "Left"
+              },
+              "options__center": {
+                "label": "Center"
+              },
+              "options__end": {
+                "label": "Right"
+              }
+            },
+            "vertical_position": {
+              "label": "Vertical position",
+              "options__top": {
+                "label": "Top"
+              },
+              "options__middle": {
+                "label": "Middle"
+              },
+              "options__bottom": {
+                "label": "Bottom"
+              }
+            },
+            "icon_style": {
+              "label": "Icon style",
+              "options__theme": {
+                "label": "Theme setting"
+              },
+              "options__mono": {
+                "label": "Monochrome"
+              },
+              "options__brand": {
+                "label": "Brand colors"
+              }
+            }
+          }
+        },
+        "logo": {
+          "name": "Logo",
+          "settings": {
+            "logo": {
+              "info": "Leave empty to show the store name."
+            }
+          }
+        },
+        "layout": {
+          "header": {
+            "content": "Layout"
+          },
+          "stack_with_previous": {
+            "label": "Stack under the previous block",
+            "info": "Places this block in the same column as the block before it. Drag blocks to change the order."
+          },
+          "column_width": {
+            "label": "Column width",
+            "info": "Set on the first block of a column. Auto and 1 column take one grid column, 2 columns take two.",
+            "options__auto": {
+              "label": "Auto"
+            },
+            "options__1": {
+              "label": "1 column"
+            },
+            "options__2": {
+              "label": "2 columns"
+            }
+          }
+        }
+      }
+    },
+    "hero": {
+      "name": "Hero",
+      "settings": {
+        "image": {
+          "label": "Image",
+          "info": "Use a landscape image, at least 2400 px wide."
+        },
+        "mobile_image": {
+          "label": "Mobile image"
+        },
+        "height": {
+          "label": "Height",
+          "options__small": {
+            "label": "Small"
+          },
+          "options__medium": {
+            "label": "Medium"
+          },
+          "options__large": {
+            "label": "Large"
+          },
+          "options__full": {
+            "label": "Full screen"
+          }
+        },
+        "position": {
+          "label": "Content position",
+          "options__bottom_start": {
+            "label": "Bottom start"
+          },
+          "options__center": {
+            "label": "Center"
+          },
+          "options__bottom_center": {
+            "label": "Bottom center"
+          }
+        },
+        "overlay": {
+          "label": "Image overlay"
+        },
+        "color_scheme": {
+          "info": "Pick a scheme whose text color reads well on your image."
+        },
+        "header__video": {
+          "content": "Background video"
+        },
+        "video": {
+          "label": "Video",
+          "info": "Upload in Content > Files. Plays muted and on a loop behind the text, starting after the page loads. The image above is shown first and stays for visitors who prefer reduced motion. Keep it short (under 20 s) and small (under 10 MB)."
+        }
+      },
+      "blocks": {
+        "heading": {
+          "name": "Heading",
+          "settings": {
+            "size": {
+              "label": "Size",
+              "options__medium": {
+                "label": "Medium"
+              },
+              "options__large": {
+                "label": "Large"
+              },
+              "options__extra_large": {
+                "label": "Extra large"
+              }
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "buttons": {
+          "name": "Buttons",
+          "settings": {
+            "label_1": {
+              "label": "First button label"
+            },
+            "link_1": {
+              "label": "First button link"
+            },
+            "label_2": {
+              "label": "Second button label"
+            },
+            "link_2": {
+              "label": "Second button link"
+            }
+          }
+        }
+      }
+    },
+    "featured_collection": {
+      "name": "Featured collection",
+      "settings": {
+        "collection": {
+          "label": "Collection",
+          "info": "Shows all products when empty."
+        },
+        "products_to_show": {
+          "label": "Products to show"
+        },
+        "columns": {
+          "label": "Columns on desktop"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__grid": {
+            "label": "Grid"
+          },
+          "options__row": {
+            "label": "Swipeable row"
+          }
+        },
+        "show_view_all": {
+          "label": "Show \"View all\" link"
+        },
+        "columns_mobile": {
+          "label": "Columns on mobile",
+          "options__1": {
+            "label": "1"
+          },
+          "options__2": {
+            "label": "2"
+          }
+        }
+      }
+    },
+    "collection_list": {
+      "name": "Collection list",
+      "settings": {
+        "layout": {
+          "label": "Layout",
+          "options__grid": {
+            "label": "Grid"
+          },
+          "options__row": {
+            "label": "Slider"
+          }
+        },
+        "columns": {
+          "label": "Columns on desktop",
+          "info": "Up to 8 suits circles; tiles look best with 6 or fewer."
+        },
+        "columns_mobile": {
+          "label": "Columns on mobile",
+          "options__3": {
+            "label": "3"
+          },
+          "options__4": {
+            "label": "4"
+          }
+        },
+        "image_ratio": {
+          "label": "Image ratio",
+          "options__portrait": {
+            "label": "Portrait (4:5)"
+          },
+          "options__tall": {
+            "label": "Tall (2:3)"
+          },
+          "options__square": {
+            "label": "Square"
+          },
+          "options__landscape": {
+            "label": "Landscape (4:3)"
+          },
+          "options__circle": {
+            "label": "Circle"
+          },
+          "info": "Circle always shows the title below the image."
+        },
+        "title_position": {
+          "label": "Title position",
+          "options__below": {
+            "label": "Below image"
+          },
+          "options__overlay": {
+            "label": "On image"
+          }
+        },
+        "show_count": {
+          "label": "Show product count"
+        }
+      },
+      "blocks": {
+        "collection": {
+          "name": "Collection",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            },
+            "image": {
+              "label": "Custom image",
+              "info": "Replaces the collection's own image."
+            },
+            "title": {
+              "label": "Custom title",
+              "info": "Replaces the collection's title."
+            },
+            "subtitle": {
+              "label": "Subtitle"
+            },
+            "link": {
+              "label": "Custom link",
+              "info": "Defaults to the collection page."
+            },
+            "fallback_title": {
+              "label": "Title when no collection is set"
+            },
+            "color_scheme": {
+              "label": "Title color scheme",
+              "info": "With the circle shape, colors the circle behind the image."
+            },
+            "header__circle": {
+              "content": "Circle shape"
+            },
+            "image_fit": {
+              "label": "Image fit",
+              "options__cover": {
+                "label": "Fill the circle"
+              },
+              "options__contain": {
+                "label": "Fit inside the circle"
+              },
+              "info": "Use Fit for product cut-outs on a transparent background."
+            },
+            "badge": {
+              "label": "Badge",
+              "info": "Short text inside the circle, for example Free shipping."
+            },
+            "circle_text": {
+              "label": "Circle text",
+              "info": "Shown large in the circle when there is no image, for example Under $50. Defaults to the title."
+            }
+          }
+        }
+      },
+      "presets": {
+        "circles": {
+          "name": "Category circles"
+        }
+      }
+    },
+    "image_with_text": {
+      "name": "Image with text",
+      "settings": {
+        "image": {
+          "label": "Image"
+        },
+        "image_position": {
+          "label": "Image position",
+          "options__start": {
+            "label": "First"
+          },
+          "options__end": {
+            "label": "Second"
+          }
+        },
+        "subheading": {
+          "label": "Subheading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "image_ratio": {
+          "label": "Image ratio",
+          "options__adapt": {
+            "label": "Adapt to image"
+          },
+          "options__portrait": {
+            "label": "Portrait"
+          },
+          "options__square": {
+            "label": "Square"
+          },
+          "options__landscape": {
+            "label": "Landscape"
+          }
+        },
+        "image_2": {
+          "label": "Second image",
+          "info": "Optional. Makes a collage: a smaller image overlapping the first one on the text side."
+        },
+        "image_2_ratio": {
+          "label": "Second image ratio",
+          "options__square": {
+            "label": "Square"
+          },
+          "options__portrait": {
+            "label": "Portrait"
+          },
+          "options__landscape": {
+            "label": "Landscape"
+          }
+        }
+      }
+    },
+    "scrolling_text": {
+      "name": "Scrolling text",
+      "settings": {
+        "size": {
+          "label": "Text size",
+          "options__small": {
+            "label": "Small"
+          },
+          "options__medium": {
+            "label": "Medium"
+          },
+          "options__large": {
+            "label": "Large"
+          }
+        },
+        "duration": {
+          "label": "Time for one loop"
+        },
+        "direction": {
+          "label": "Direction",
+          "options__forward": {
+            "label": "Forward"
+          },
+          "options__reverse": {
+            "label": "Reverse"
+          }
+        }
+      },
+      "blocks": {
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        }
+      }
+    },
+    "newsletter": {
+      "name": "Email signup",
+      "settings": {
+        "text": {
+          "label": "Text"
+        },
+        "paragraph": {
+          "content": "Subscribers are added to your customer list with the tag \"newsletter\"."
+        }
+      }
+    },
+    "rich_text": {
+      "name": "Rich text",
+      "settings": {
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "alignment": {
+          "label": "Alignment"
+        }
+      }
+    },
+    "testimonials": {
+      "name": "Testimonials",
+      "settings": {
+        "subheading": {
+          "label": "Subheading"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__grid": {
+            "label": "Grid"
+          },
+          "options__row": {
+            "label": "Swipeable row"
+          }
+        },
+        "columns": {
+          "label": "Columns on desktop"
+        }
+      },
+      "blocks": {
+        "testimonial": {
+          "name": "Testimonial",
+          "settings": {
+            "quote": {
+              "label": "Quote"
+            },
+            "author": {
+              "label": "Customer name"
+            },
+            "detail": {
+              "label": "Detail"
+            },
+            "rating": {
+              "label": "Star rating",
+              "info": "Use the rating from a real review. Set to 0 to hide stars."
+            },
+            "image": {
+              "label": "Customer photo"
+            },
+            "product": {
+              "label": "Product purchased"
+            }
+          }
+        }
+      }
+    },
+    "collection": {
+      "name": "Collection",
+      "settings": {
+        "show_image": {
+          "label": "Show collection image"
+        },
+        "show_description": {
+          "label": "Show collection description"
+        },
+        "products_per_page": {
+          "label": "Products per page",
+          "info": "A promo or look tile set to show on every page takes its place from this number, so each page ends on a full row."
+        },
+        "columns": {
+          "label": "Columns on desktop"
+        },
+        "header__filters": {
+          "content": "Filtering and sorting"
+        },
+        "enable_filtering": {
+          "label": "Show filters",
+          "info": "Set up filters in the Search and Discovery app."
+        },
+        "filter_layout": {
+          "label": "Filter layout",
+          "options__sidebar": {
+            "label": "Sidebar"
+          },
+          "options__drawer": {
+            "label": "Drawer"
+          },
+          "options__horizontal": {
+            "label": "Horizontal bar"
+          }
+        },
+        "enable_sorting": {
+          "label": "Show sorting"
+        },
+        "pagination_style": {
+          "label": "Pagination",
+          "info": "Infinite scroll loads up to 3 pages automatically, then shows the Load more button so the footer stays reachable.",
+          "options__numbered": {
+            "label": "Numbered pages"
+          },
+          "options__load_more": {
+            "label": "Load more button"
+          },
+          "options__infinite": {
+            "label": "Infinite scroll"
+          }
+        },
+        "nav_menu": {
+          "label": "Collection navigation menu",
+          "info": "Shown above the products as links or image tiles. When the current collection has nested links in this menu, those show instead; on a nested link's own page, it and its siblings show."
+        },
+        "nav_style": {
+          "label": "Navigation style",
+          "options__links": {
+            "label": "Links"
+          },
+          "options__tiles": {
+            "label": "Image tiles"
+          }
+        },
+        "nav_tiles_ratio": {
+          "label": "Tile image shape",
+          "options__square": {
+            "label": "Square"
+          },
+          "options__portrait": {
+            "label": "Portrait"
+          },
+          "options__landscape": {
+            "label": "Landscape"
+          }
+        },
+        "nav_tiles_label": {
+          "label": "Tile label",
+          "options__below": {
+            "label": "Bar below the image"
+          },
+          "options__overlay": {
+            "label": "Bar over the image"
+          }
+        },
+        "nav_tiles_color_scheme": {
+          "label": "Tile label color scheme"
+        },
+        "nav_tiles_columns": {
+          "label": "Tiles visible on desktop",
+          "info": "On phones and tablets the tiles scroll sideways. In the grid, fewer tiles than this are centered."
+        },
+        "grid_layout": {
+          "label": "Product layout",
+          "info": "Masonry keeps each product image at its natural height: native masonry where the browser has it, a staggered grid elsewhere. List shows the image beside the details with a short description.",
+          "options__grid": {
+            "label": "Grid"
+          },
+          "options__masonry": {
+            "label": "Masonry"
+          },
+          "options__list": {
+            "label": "List"
+          }
+        },
+        "layout_switch": {
+          "label": "Let shoppers switch the layout",
+          "info": "Grid, large and list buttons next to sorting. The choice is remembered in the shopper's browser."
+        },
+        "header__seo": {
+          "content": "SEO content",
+          "info": "Shown on the first page of the collection. To write different text for each collection, connect these fields to a collection metafield (rich text) with the dynamic source button."
+        },
+        "seo_above": {
+          "label": "Above the product grid",
+          "info": "A short introduction under the collection title."
+        },
+        "seo_below": {
+          "label": "Below the product grid",
+          "info": "Longer text for search engines and shoppers: buying guides, fabrics, fit, care."
+        },
+        "seo_below_collapse": {
+          "label": "Show only the first paragraph below the grid, with Read more"
+        },
+        "banner_style": {
+          "label": "Banner style",
+          "options__stacked": {
+            "label": "Image above text"
+          },
+          "options__overlay": {
+            "label": "Text over image"
+          },
+          "options__split": {
+            "label": "Image beside text"
+          },
+          "options__text": {
+            "label": "Text only"
+          }
+        },
+        "banner_height": {
+          "label": "Banner height",
+          "options__small": {
+            "label": "Small"
+          },
+          "options__medium": {
+            "label": "Medium"
+          },
+          "options__large": {
+            "label": "Large"
+          }
+        },
+        "banner_alignment": {
+          "label": "Banner text alignment"
+        },
+        "banner_overlay": {
+          "label": "Image overlay",
+          "info": "Darkens the image under the text (Text over image). Keep it high enough for the text to stay readable."
+        },
+        "sticky_toolbar": {
+          "label": "Keep filter and sort bar visible on mobile",
+          "info": "Stays under the header while shoppers scroll the products."
+        },
+        "nav_tiles_layout": {
+          "label": "Tiles layout",
+          "info": "Slider: one row with arrows on desktop when there are more tiles than fit. Grid: tiles wrap onto more rows.",
+          "options__slider": {
+            "label": "Slider"
+          },
+          "options__grid": {
+            "label": "Grid"
+          }
+        }
+      },
+      "blocks": {
+        "promo": {
+          "name": "Promo tile",
+          "settings": {
+            "paragraph": {
+              "content": "Shown on the first page of the collection, before the product at the chosen position."
+            },
+            "position": {
+              "label": "Position in the grid"
+            },
+            "width": {
+              "label": "Width",
+              "options__1": {
+                "label": "One column"
+              },
+              "options__2": {
+                "label": "Two columns"
+              },
+              "options__full": {
+                "label": "Full row"
+              }
+            },
+            "image": {
+              "label": "Image"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "button_label": {
+              "label": "Button label"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "every_page": {
+              "label": "Show on every page",
+              "info": "The position then counts from the top of each page, including pages added by load more or infinite scroll."
+            }
+          }
+        },
+        "look": {
+          "name": "Look tile",
+          "settings": {
+            "paragraph": {
+              "content": "An outfit photo in the product grid with its pieces listed under it."
+            },
+            "products": {
+              "label": "Pieces"
+            }
+          }
+        }
+      }
+    },
+    "search": {
+      "name": "Search results",
+      "settings": {
+        "results_per_page": {
+          "label": "Results per page"
+        },
+        "header__empty": {
+          "content": "No results",
+          "info": "Shown when a search finds nothing, so shoppers have somewhere to go next."
+        },
+        "empty_menu": {
+          "label": "Popular searches menu",
+          "info": "Shown as buttons. Can be the same menu as the header's trending searches."
+        },
+        "empty_menu_heading": {
+          "label": "Popular searches heading",
+          "info": "Leave blank for “Trending”."
+        },
+        "empty_collection": {
+          "label": "Product collection"
+        },
+        "empty_heading": {
+          "label": "Products heading",
+          "info": "Leave blank for “You might like these”."
+        },
+        "empty_products_count": {
+          "label": "Products shown"
+        }
+      }
+    },
+    "product": {
+      "name": "Product information",
+      "settings": {
+        "gallery_layout": {
+          "label": "Gallery layout",
+          "info": "Thumbnail layouts show one image at a time; on phones the thumbnails sit below.",
+          "options__magazine": {
+            "label": "Magazine"
+          },
+          "options__thumbnails_below": {
+            "label": "Thumbnails below"
+          },
+          "options__thumbnails_side": {
+            "label": "Thumbnails beside"
+          },
+          "options__slider": {
+            "label": "Slider (arrows and counter)"
+          },
+          "options__stacked": {
+            "label": "Stacked (one column)"
+          }
+        },
+        "sticky_info": {
+          "label": "Keep details visible while scrolling"
+        },
+        "filter_media_by_color": {
+          "label": "Show only the selected color's media",
+          "info": "An image belongs to a color when it's that variant's image or its alt text names the color. Images that name no color always show."
+        },
+        "update_url": {
+          "label": "Update the page address when a variant is selected"
+        },
+        "sticky_add_to_cart": {
+          "label": "Show sticky add to cart bar",
+          "info": "Appears at the bottom of the screen once the Add to cart button scrolls out of view. Needs the Buy buttons block."
+        },
+        "sticky_color_scheme": {
+          "label": "Sticky bar color scheme"
+        },
+        "hover_zoom": {
+          "label": "Zoom images on hover",
+          "info": "On computers with a mouse. Clicking an image still opens the full-screen zoom."
+        },
+        "accordion_single_open": {
+          "label": "Open one tab at a time",
+          "info": "Opening a collapsible tab closes the one already open."
+        }
+      },
+      "blocks": {
+        "vendor": {
+          "name": "Vendor"
+        },
+        "title": {
+          "name": "Title"
+        },
+        "price": {
+          "name": "Price"
+        },
+        "sku": {
+          "name": "SKU"
+        },
+        "variant_picker": {
+          "name": "Variant picker"
+        },
+        "fit": {
+          "name": "Fit and size chart",
+          "settings": {
+            "fit_note": {
+              "label": "Fit note",
+              "info": "For example \"Runs small, size up\". Connect a product metafield to set it per product."
+            },
+            "size_chart": {
+              "label": "Size chart page"
+            }
+          }
+        },
+        "inventory": {
+          "name": "Inventory status",
+          "settings": {
+            "low_stock_threshold": {
+              "label": "Show low stock below"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Buy buttons",
+          "settings": {
+            "show_quantity": {
+              "label": "Show quantity selector"
+            },
+            "show_dynamic_checkout": {
+              "label": "Show dynamic checkout buttons",
+              "info": "Shows the payment methods available in your store, like Shop Pay or Apple Pay."
+            }
+          }
+        },
+        "description": {
+          "name": "Description"
+        },
+        "collapsible": {
+          "name": "Collapsible tab",
+          "settings": {
+            "content": {
+              "label": "Content"
+            },
+            "page": {
+              "label": "Content from a page"
+            },
+            "open": {
+              "label": "Open by default"
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "share": {
+          "name": "Share"
+        },
+        "worn_with": {
+          "name": "Worn with",
+          "settings": {
+            "paragraph": {
+              "content": "Shows the complementary products set for this product in the Search and Discovery app. Hidden when none are set."
+            },
+            "limit": {
+              "label": "Products to show"
+            }
+          }
+        },
+        "custom_liquid": {
+          "name": "Custom Liquid",
+          "settings": {
+            "custom_liquid": {
+              "label": "Liquid code"
+            }
+          }
+        },
+        "trust": {
+          "name": "Trust badges",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "layout": {
+              "label": "Layout",
+              "options__row": {
+                "label": "Row"
+              },
+              "options__stack": {
+                "label": "Stacked"
+              }
+            }
+          }
+        },
+        "quick_order": {
+          "name": "Quick order list",
+          "settings": {
+            "paragraph": {
+              "content": "Lists every variant with a quantity field, for wholesale buyers ordering several at once. Hidden on products with only one variant."
+            }
+          }
+        },
+        "siblings": {
+          "name": "Product siblings",
+          "settings": {
+            "paragraph": {
+              "content": "Links color versions that are separate products. Add a product metafield custom.siblings (list of products) listing every version, itself included. Optional: custom.sibling_color (color) for the swatch and custom.sibling_label (text) for its name."
+            }
+          }
+        }
+      }
+    },
+    "product_recommendations": {
+      "name": "Product recommendations",
+      "settings": {
+        "paragraph": {
+          "content": "Recommendations come from Shopify's Search and Discovery app."
+        },
+        "limit": {
+          "label": "Products to show"
+        }
+      }
+    },
+    "quick_add": {
+      "name": "Quick add"
+    },
+    "cart": {
+      "name": "Cart",
+      "settings": {
+        "show_note": {
+          "label": "Show order note"
+        },
+        "show_accelerated_checkout": {
+          "label": "Show accelerated checkout buttons"
+        },
+        "show_complete_the_look": {
+          "label": "Show \"Complete the look\"",
+          "info": "Complementary products for the first item, from the Search and Discovery app."
+        },
+        "show_shipping_estimator": {
+          "label": "Show shipping estimator",
+          "info": "Shoppers enter a country and postcode to see your shipping rates for this cart."
+        },
+        "header__empty": {
+          "content": "Empty cart"
+        },
+        "empty_alignment": {
+          "label": "Alignment",
+          "options__start": {
+            "label": "Left"
+          },
+          "options__center": {
+            "label": "Centre"
+          }
+        },
+        "empty_collection": {
+          "label": "Products to show",
+          "info": "Shown under an empty cart, for example your best sellers. Leave empty to show none."
+        },
+        "empty_heading": {
+          "label": "Heading",
+          "info": "Leave empty for “You might like”."
+        },
+        "empty_products_count": {
+          "label": "Number of products"
+        },
+        "empty_layout": {
+          "label": "Layout",
+          "options__grid": {
+            "label": "Grid"
+          },
+          "options__row": {
+            "label": "Slider"
+          }
+        }
+      }
+    },
+    "collections": {
+      "settings": {
+        "per_page": {
+          "label": "Collections per page"
+        },
+        "columns": {
+          "label": "Columns on desktop"
+        },
+        "columns_mobile": {
+          "label": "Columns on mobile",
+          "options__1": {
+            "label": "1"
+          },
+          "options__2": {
+            "label": "2"
+          }
+        },
+        "image_ratio": {
+          "label": "Image ratio",
+          "options__portrait": {
+            "label": "Portrait"
+          },
+          "options__square": {
+            "label": "Square"
+          },
+          "options__tall": {
+            "label": "Tall"
+          }
+        },
+        "show_count": {
+          "label": "Show product count"
+        }
+      }
+    },
+    "blog": {
+      "settings": {
+        "layout": {
+          "label": "Layout",
+          "options__grid": {
+            "label": "Grid"
+          },
+          "options__list": {
+            "label": "List"
+          },
+          "options__featured": {
+            "label": "Featured first"
+          }
+        },
+        "per_page": {
+          "label": "Posts per page"
+        },
+        "columns": {
+          "label": "Columns on desktop"
+        },
+        "show_tags": {
+          "label": "Show topic filter"
+        },
+        "show_image": {
+          "label": "Show featured image"
+        },
+        "image_ratio": {
+          "label": "Image ratio",
+          "options__landscape": {
+            "label": "Landscape"
+          },
+          "options__square": {
+            "label": "Square"
+          },
+          "options__portrait": {
+            "label": "Portrait"
+          }
+        },
+        "show_date": {
+          "label": "Show date"
+        },
+        "show_author": {
+          "label": "Show author"
+        },
+        "show_excerpt": {
+          "label": "Show excerpt"
+        }
+      }
+    },
+    "article": {
+      "settings": {
+        "layout": {
+          "label": "Layout",
+          "info": "A post without a featured image always uses Classic.",
+          "options__classic": {
+            "label": "Classic"
+          },
+          "options__overlay": {
+            "label": "Title over full-width image"
+          },
+          "options__split": {
+            "label": "Image beside title"
+          }
+        },
+        "content_width": {
+          "label": "Text width",
+          "options__narrow": {
+            "label": "Narrow"
+          },
+          "options__wide": {
+            "label": "Wide"
+          }
+        },
+        "show_image": {
+          "label": "Show featured image"
+        },
+        "show_date": {
+          "label": "Show date"
+        },
+        "show_author": {
+          "label": "Show author"
+        },
+        "show_share": {
+          "label": "Show share links"
+        },
+        "show_prev_next": {
+          "label": "Show previous and next posts"
+        }
+      }
+    },
+    "page": {
+      "settings": {
+        "content_width": {
+          "label": "Content width",
+          "options__narrow": {
+            "label": "Narrow"
+          },
+          "options__wide": {
+            "label": "Wide"
+          }
+        },
+        "show_title": {
+          "label": "Show title",
+          "info": "Turn off when a banner above already names the page. Screen readers still get the title."
+        }
+      }
+    },
+    "password": {
+      "settings": {
+        "logo": {
+          "label": "Logo"
+        },
+        "logo_width": {
+          "label": "Logo width"
+        },
+        "show_newsletter": {
+          "label": "Show email signup"
+        },
+        "newsletter_text": {
+          "label": "Email signup text"
+        },
+        "image": {
+          "label": "Background image",
+          "info": "The text sits on a panel in the section's color scheme."
+        },
+        "header__countdown": {
+          "content": "Launch countdown"
+        },
+        "show_countdown": {
+          "label": "Show countdown"
+        },
+        "launch_date": {
+          "label": "Launch date",
+          "info": "YYYY-MM-DD, in your store's time zone. At zero the clock goes away and the page reloads once, so visitors get in as soon as you remove the password. It never restarts."
+        },
+        "launch_time": {
+          "label": "Launch time",
+          "info": "HH:MM, 24-hour. Leave empty for midnight."
+        },
+        "countdown_heading": {
+          "label": "Countdown heading"
+        },
+        "header__background": {
+          "content": "Background"
+        }
+      }
+    },
+    "featured_product": {
+      "name": "Featured product",
+      "settings": {
+        "product": {
+          "label": "Product"
+        },
+        "heading": {
+          "label": "Eyebrow text"
+        },
+        "show_description": {
+          "label": "Show description"
+        },
+        "media_position": {
+          "label": "Image position on desktop",
+          "options__start": {
+            "label": "First"
+          },
+          "options__end": {
+            "label": "Second"
+          }
+        }
+      }
+    },
+    "custom_liquid": {
+      "name": "Custom Liquid",
+      "settings": {
+        "custom_liquid": {
+          "label": "Liquid code",
+          "info": "Add app snippets or other code to create advanced customizations."
+        },
+        "full_width": {
+          "label": "Use full page width"
+        }
+      }
+    },
+    "apps": {
+      "name": "Apps",
+      "settings": {
+        "include_margins": {
+          "label": "Keep content within the page width"
+        }
+      }
+    },
+    "icons_row": {
+      "name": "Icons row",
+      "settings": {
+        "icon": {
+          "label": "Icon",
+          "options__none": {
+            "label": "None"
+          },
+          "options__truck": {
+            "label": "Delivery truck"
+          },
+          "options__return": {
+            "label": "Return arrow"
+          },
+          "options__lock": {
+            "label": "Lock"
+          },
+          "options__leaf": {
+            "label": "Leaf"
+          },
+          "options__heart": {
+            "label": "Heart"
+          },
+          "options__chat": {
+            "label": "Chat bubble"
+          },
+          "options__star": {
+            "label": "Star"
+          },
+          "options__gift": {
+            "label": "Gift"
+          }
+        },
+        "columns": {
+          "label": "Columns on desktop"
+        },
+        "alignment": {
+          "label": "Alignment"
+        },
+        "item_style": {
+          "label": "Item style",
+          "options__plain": {
+            "label": "Plain"
+          },
+          "options__bordered": {
+            "label": "Bordered"
+          },
+          "options__filled": {
+            "label": "Filled"
+          }
+        },
+        "hover_effect": {
+          "label": "Hover effect",
+          "info": "On devices with a mouse. Lift is off for visitors who prefer reduced motion.",
+          "options__none": {
+            "label": "None"
+          },
+          "options__lift": {
+            "label": "Lift"
+          },
+          "options__outline": {
+            "label": "Outline"
+          },
+          "options__invert": {
+            "label": "Invert colors"
+          }
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Icon",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Link",
+              "info": "Optional. The whole item becomes clickable."
+            }
+          }
+        }
+      }
+    },
+    "recently_viewed": {
+      "name": "Recently viewed",
+      "card_name": "Recently viewed card",
+      "settings": {
+        "paragraph": {
+          "content": "Shows products this shopper viewed before, saved in their browser. It stays hidden until they've viewed a product."
+        },
+        "products_to_show": {
+          "label": "Products to show"
+        },
+        "columns": {
+          "label": "Columns on desktop"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__grid": {
+            "label": "Grid"
+          },
+          "options__row": {
+            "label": "Swipeable row"
+          }
+        }
+      }
+    },
+    "promo_popup": {
+      "name": "Promo popup",
+      "settings": {
+        "enable": {
+          "label": "Show popup",
+          "info": "Shown once after the delay, then not again for the chosen number of days. Off on the password page."
+        },
+        "style": {
+          "label": "Popup style",
+          "info": "Spin to win: shoppers sign up with their email, then spin a wheel once for a prize. Add 2 to 8 prizes as blocks. Discount codes are visible in the page source, so use low-value codes limited to one use per customer.",
+          "options__standard": {
+            "label": "Standard"
+          },
+          "options__spin": {
+            "label": "Spin to win"
+          }
+        },
+        "image": {
+          "label": "Image"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "show_newsletter": {
+          "label": "Show email signup"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "link": {
+          "label": "Button link"
+        },
+        "signup_label": {
+          "label": "Signup button label",
+          "info": "Leave empty to use \"Sign up to spin\"."
+        },
+        "delay": {
+          "label": "Delay before showing"
+        },
+        "frequency": {
+          "label": "Show again after",
+          "info": "Counted from when the shopper closes it or signs up."
+        },
+        "position": {
+          "label": "Position on screen",
+          "options__top": {
+            "label": "Top"
+          },
+          "options__center": {
+            "label": "Center"
+          },
+          "options__bottom": {
+            "label": "Bottom"
+          }
+        },
+        "trigger": {
+          "label": "Show the popup",
+          "info": "“Exit intent” opens it when the mouse leaves through the top of the window; touch screens use the scroll depth instead.",
+          "options__delay": {
+            "label": "After a delay"
+          },
+          "options__scroll": {
+            "label": "After scrolling"
+          },
+          "options__exit": {
+            "label": "On exit intent"
+          }
+        },
+        "scroll_percent": {
+          "label": "Scroll depth"
+        },
+        "once_per_session": {
+          "label": "Show once per session",
+          "info": "Not shown again until the shopper closes the browser tab, on top of the days below."
+        },
+        "mobile_style": {
+          "label": "Style on phones",
+          "options__sheet": {
+            "label": "Bottom sheet"
+          },
+          "options__center": {
+            "label": "Centred box"
+          }
+        }
+      },
+      "blocks": {
+        "prize": {
+          "name": "Prize",
+          "settings": {
+            "label": {
+              "label": "Label",
+              "info": "Shown on the wheel. About 12 characters fit."
+            },
+            "code": {
+              "label": "Discount code",
+              "info": "Create the code in Discounts first and limit it to one use per customer. Codes are visible in the page source, so keep their value low. Leave empty for a slice with no prize."
+            },
+            "weight": {
+              "label": "Chance",
+              "info": "Compared with the other prizes: 40 wins twice as often as 20. 0 never wins."
+            },
+            "color_scheme": {
+              "label": "Slice color scheme",
+              "info": "Background and text color of the slice."
+            }
+          }
+        }
+      }
+    },
+    "promo_banner": {
+      "name": "Promo banner",
+      "settings": {
+        "image": {
+          "label": "Background image"
+        },
+        "overlay": {
+          "label": "Image overlay opacity"
+        },
+        "subheading": {
+          "label": "Subheading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "alignment": {
+          "label": "Layout",
+          "options__split": {
+            "label": "Text and button side by side"
+          },
+          "options__center": {
+            "label": "Centered"
+          }
+        },
+        "full_width": {
+          "label": "Use full page width"
+        }
+      }
+    },
+    "press": {
+      "name": "Press",
+      "settings": {
+        "layout": {
+          "label": "Layout",
+          "options__quotes": {
+            "label": "Logos with quotes"
+          },
+          "options__logos": {
+            "label": "Logos only"
+          }
+        },
+        "logo_height": {
+          "label": "Logo height"
+        }
+      },
+      "blocks": {
+        "publication": {
+          "name": "Publication",
+          "settings": {
+            "logo": {
+              "label": "Logo",
+              "info": "Without a logo, the publication name shows instead."
+            },
+            "name": {
+              "label": "Publication name"
+            },
+            "quote": {
+              "label": "Quote"
+            },
+            "link": {
+              "label": "Link to the article"
+            }
+          }
+        }
+      }
+    },
+    "faq": {
+      "name": "FAQ",
+      "settings": {
+        "text": {
+          "label": "Intro text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__stacked": {
+            "label": "Heading above questions"
+          },
+          "options__side": {
+            "label": "Heading beside questions"
+          }
+        },
+        "single_open": {
+          "label": "Open one question at a time",
+          "info": "Opening a question closes the one already open in this section. Other FAQ sections on the page aren't affected."
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Question",
+          "settings": {
+            "question": {
+              "label": "Question"
+            },
+            "answer": {
+              "label": "Answer"
+            },
+            "open": {
+              "label": "Open by default"
+            }
+          }
+        }
+      }
+    },
+    "not_found": {
+      "settings": {
+        "blank_note": {
+          "content": "Text left blank uses the store language's own wording, so every language stays translated."
+        },
+        "show_subheading": {
+          "label": "Show small label above heading"
+        },
+        "subheading": {
+          "label": "Small label"
+        },
+        "heading": {
+          "placeholder": "We can't find that page"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "header__search": {
+          "content": "Search"
+        },
+        "show_search": {
+          "label": "Show search box"
+        },
+        "search_placeholder": {
+          "label": "Search box placeholder",
+          "placeholder": "Search articles, pages, or products"
+        },
+        "header__button": {
+          "content": "Button"
+        },
+        "show_button": {
+          "label": "Show button"
+        },
+        "button_label": {
+          "label": "Button label",
+          "placeholder": "Back to shopping"
+        },
+        "button_link": {
+          "label": "Button link",
+          "info": "Blank = all products."
+        }
+      }
+    },
+    "countdown": {
+      "name": "Countdown",
+      "settings": {
+        "end_date": {
+          "label": "End date",
+          "info": "Format: YYYY-MM-DD. The section hides itself after this date."
+        },
+        "end_time": {
+          "label": "End time",
+          "info": "Format: HH:MM, 24-hour, in your store’s time zone. Default 23:59."
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "layout": {
+          "label": "Layout",
+          "options__row": {
+            "label": "Text beside the timer"
+          },
+          "options__center": {
+            "label": "Centered"
+          }
+        },
+        "start_date": {
+          "label": "Start date",
+          "info": "Optional. Format: YYYY-MM-DD. Before this date the section stays hidden, then appears on its own."
+        },
+        "start_time": {
+          "label": "Start time",
+          "info": "Format: HH:MM, 24-hour, in your store's time zone. Default 00:00."
+        }
+      }
+    },
+    "blog_posts": {
+      "name": "Blog posts",
+      "settings": {
+        "blog": {
+          "label": "Blog"
+        },
+        "post_count": {
+          "label": "Posts to show"
+        },
+        "show_view_all": {
+          "label": "Show link to the blog"
+        }
+      }
+    },
+    "age_verifier": {
+      "name": "Age verifier",
+      "settings": {
+        "enable": {
+          "label": "Ask visitors to confirm their age"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "confirm_label": {
+          "label": "Confirm button label"
+        },
+        "decline_label": {
+          "label": "Decline button label"
+        },
+        "declined_text": {
+          "label": "Message after declining"
+        },
+        "remember_days": {
+          "label": "Remember the answer for"
+        }
+      }
+    },
+    "before_after": {
+      "name": "Before/after slider",
+      "settings": {
+        "before_image": {
+          "label": "Before image"
+        },
+        "before_label": {
+          "label": "Before label"
+        },
+        "after_image": {
+          "label": "After image",
+          "info": "Use the same size as the before image."
+        },
+        "after_label": {
+          "label": "After label"
+        },
+        "start": {
+          "label": "Starting position"
+        },
+        "before_link": {
+          "label": "Before link",
+          "info": "Each side can link to its product or any page. The link sits in its corner, above the slider handle."
+        },
+        "after_link": {
+          "label": "After link"
+        },
+        "link_label": {
+          "label": "Link label",
+          "info": "Leave empty for “View product”."
+        },
+        "caption_style": {
+          "label": "Caption style",
+          "options__pill": {
+            "label": "Label"
+          },
+          "options__text": {
+            "label": "Text on image"
+          }
+        },
+        "caption_color": {
+          "label": "Caption colour",
+          "options__dark": {
+            "label": "Dark"
+          },
+          "options__light": {
+            "label": "Light"
+          }
+        }
+      }
+    },
+    "image_gallery": {
+      "name": "Image gallery",
+      "settings": {
+        "layout": {
+          "label": "Layout",
+          "options__grid": {
+            "label": "Grid"
+          },
+          "options__masonry": {
+            "label": "Masonry"
+          }
+        },
+        "columns": {
+          "label": "Columns on desktop"
+        },
+        "lightbox": {
+          "label": "Open images full screen",
+          "info": "Images with a link open the link instead."
+        }
+      },
+      "blocks": {
+        "image": {
+          "name": "Image",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "caption": {
+              "label": "Caption"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      }
+    },
+    "lookbook": {
+      "name": "Lookbook",
+      "settings": {
+        "layout": {
+          "label": "Layout",
+          "info": "Slider shows one look at a time. With a single look, it's shown stacked.",
+          "options__slider": {
+            "label": "Slider"
+          },
+          "options__stacked": {
+            "label": "Stacked"
+          }
+        },
+        "alternate": {
+          "label": "Alternate image side (stacked)"
+        }
+      },
+      "blocks": {
+        "look": {
+          "name": "Look",
+          "settings": {
+            "paragraph": {
+              "content": "Starts a look. Add Product hotspot blocks after it: they belong to this look until the next one."
+            },
+            "link_label": {
+              "label": "Link label"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      }
+    },
+    "shop_the_look": {
+      "name": "Shop the look",
+      "settings": {
+        "image": {
+          "label": "Image"
+        },
+        "image_position": {
+          "label": "Image position on desktop",
+          "options__start": {
+            "label": "First"
+          },
+          "options__end": {
+            "label": "Second"
+          }
+        },
+        "text": {
+          "label": "Text"
+        },
+        "show_add_all": {
+          "label": "Show \"Add the whole look\"",
+          "info": "Shoppers pick a size for each piece and add them all at once. Sold-out pieces are left out."
+        },
+        "image_width": {
+          "label": "Image width",
+          "info": "On desktop. The products share the rest."
+        },
+        "products_per_row": {
+          "label": "Products per row",
+          "info": "On desktop. Phones always show two."
+        }
+      },
+      "blocks": {
+        "hotspot": {
+          "name": "Product hotspot",
+          "settings": {
+            "product": {
+              "label": "Product"
+            },
+            "x": {
+              "label": "Horizontal position"
+            },
+            "y": {
+              "label": "Vertical position"
+            }
+          }
+        }
+      }
+    },
+    "slideshow": {
+      "name": "Slideshow",
+      "settings": {
+        "label": {
+          "label": "Label for screen readers",
+          "info": "Describes the slideshow, for example \"New season\"."
+        },
+        "height": {
+          "label": "Height"
+        },
+        "autoplay": {
+          "label": "Change slides automatically",
+          "info": "It pauses on hover and focus, has a pause button, and stays still for visitors who prefer reduced motion."
+        },
+        "speed": {
+          "label": "Time per slide"
+        }
+      },
+      "blocks": {
+        "slide": {
+          "name": "Slide",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "mobile_image": {
+              "label": "Mobile image"
+            },
+            "position": {
+              "label": "Content position",
+              "options__bottom_start": {
+                "label": "Bottom start"
+              },
+              "options__center": {
+                "label": "Center"
+              },
+              "options__middle_start": {
+                "label": "Middle start"
+              }
+            }
+          }
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Multicolumn",
+      "settings": {
+        "columns": {
+          "label": "Columns on desktop"
+        },
+        "image_ratio": {
+          "label": "Image shape",
+          "options__landscape": {
+            "label": "Landscape"
+          }
+        },
+        "show_placeholders": {
+          "label": "Show placeholder when a column has no image"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Column"
+        }
+      }
+    },
+    "divider": {
+      "name": "Divider / spacer",
+      "settings": {
+        "style": {
+          "label": "Style",
+          "options__line": {
+            "label": "Line"
+          },
+          "options__space": {
+            "label": "Space only"
+          }
+        },
+        "thickness": {
+          "label": "Line thickness"
+        },
+        "full_width": {
+          "label": "Full-width line"
+        }
+      }
+    },
+    "collection_tabs": {
+      "name": "Collection tabs",
+      "settings": {
+        "tab_alignment": {
+          "label": "Tab alignment"
+        },
+        "full_rows": {
+          "label": "Show full rows only",
+          "info": "When a collection doesn’t fill the last row on desktop, it stops at the row before; View all shows the rest."
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Tab",
+          "settings": {
+            "label": {
+              "label": "Tab label",
+              "info": "Leave blank to use the collection's title."
+            }
+          }
+        }
+      }
+    },
+    "store_locations": {
+      "name": "Store locations",
+      "blocks": {
+        "location": {
+          "name": "Location",
+          "settings": {
+            "name": {
+              "label": "Name"
+            },
+            "address": {
+              "label": "Address"
+            },
+            "hours": {
+              "label": "Opening hours"
+            },
+            "phone": {
+              "label": "Phone"
+            },
+            "email": {
+              "label": "Email"
+            }
+          }
+        }
+      }
+    },
+    "cart_recommendations": {
+      "name": "Cart recommendations"
+    },
+    "video": {
+      "name": "Video",
+      "settings": {
+        "video": {
+          "label": "Video",
+          "info": "Upload a video, or use a YouTube or Vimeo link below. It loads only when the shopper presses play."
+        },
+        "video_url": {
+          "label": "YouTube or Vimeo link",
+          "info": "Used when no video is uploaded."
+        },
+        "cover": {
+          "label": "Cover image",
+          "info": "Shown until the video plays. An uploaded video uses its own preview image when none is set."
+        },
+        "description": {
+          "label": "Video description",
+          "info": "Names the video for screen readers. Defaults to the heading."
+        },
+        "text": {
+          "label": "Text"
+        },
+        "full_width": {
+          "label": "Full width"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+/* Lookbook. Each look reuses the Shop the look layout (section-shop-the-look.css). */
+.lookbook__intro {
+  --stack-gap: 0.75rem;
+  margin-block-end: 2.5rem;
+}
+
+.lookbook__intro > :is(h2, .rte) {
+  margin: 0;
+}
+
+/* Stacked: one look under another. */
+.lookbook--stacked .lookbook__looks {
+  display: grid;
+  gap: 4rem;
+}
+
+@media (min-width: 990px) {
+  .lookbook--stacked .lookbook__looks {
+    gap: 6rem;
+  }
+}
+
+/* Slider: one look at a time, swipe or arrows (assets/slideshow.js). */
+.lookbook__slider {
+  display: block;
+}
+
+.lookbook__track {
+  display: flex;
+  gap: var(--grid-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.lookbook__track::-webkit-scrollbar {
+  display: none;
+}
+
+.lookbook__track > .lookbook__look {
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+
+.lookbook__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-block-start: 1.5rem;
+}
+
+.lookbook__arrow--prev svg,
+[dir='rtl'] .lookbook__arrow:not(.lookbook__arrow--prev) svg {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .lookbook__arrow--prev svg {
+  transform: none;
+}
+
+.lookbook__dots {
+  display: flex;
+}
+
+.lookbook__dot {
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.lookbook__dot::before {
+  content: '';
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.lookbook__dot[aria-current='true']::before {
+  background-color: currentColor;
+}
+
+.lookbook__dot:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.lookbook__link {
+  align-self: flex-start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lookbook__track {
+    scroll-behavior: auto;
+  }
+}

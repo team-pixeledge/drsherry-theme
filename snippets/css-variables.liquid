@@ -1,0 +1,131 @@
+{% doc %}
+  Outputs @font-face rules, global design tokens and one class per color
+  scheme. Rendered in the <head> of every layout.
+{% enddoc %}
+
+{%- liquid
+  assign heading_font = settings.type_heading_font
+  assign body_font = settings.type_body_font
+  assign accent_font = settings.type_accent_font
+
+  assign body_font_bold = body_font | font_modify: 'weight', 'bold'
+  assign body_font_italic = body_font | font_modify: 'style', 'italic'
+  assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
+  assign heading_font_italic = heading_font | font_modify: 'style', 'italic'
+  assign heading_font_bold = heading_font | font_modify: 'weight', 'bold'
+-%}
+
+{% style %}
+  {{ heading_font | font_face: font_display: 'swap' }}
+  {{ heading_font_italic | font_face: font_display: 'swap' }}
+  {{ heading_font_bold | font_face: font_display: 'swap' }}
+  {{ body_font | font_face: font_display: 'swap' }}
+  {{ body_font_bold | font_face: font_display: 'swap' }}
+  {{ body_font_italic | font_face: font_display: 'swap' }}
+  {{ body_font_bold_italic | font_face: font_display: 'swap' }}
+  {{ accent_font | font_face: font_display: 'swap' }}
+
+  :root {
+    --font-heading-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    --font-heading-style: {{ heading_font.style }};
+    --font-heading-weight: {{ heading_font.weight }};
+    --font-heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+    --font-heading-case: {{ settings.heading_case }};
+    --font-heading-letter-spacing: {{ settings.heading_letter_spacing | divided_by: 100.0 }}em;
+
+    --font-body-family: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --font-body-style: {{ body_font.style }};
+    --font-body-weight: {{ body_font.weight }};
+    --font-body-weight-bold: {{ body_font_bold.weight | default: 700 }};
+    --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+
+    --font-accent-family: {{ accent_font.family }}, {{ accent_font.fallback_families }};
+    --font-accent-style: {{ accent_font.style }};
+    --font-accent-weight: {{ accent_font.weight }};
+    --font-accent-case: {% if settings.accent_uppercase %}uppercase{% else %}none{% endif %};
+    --font-accent-letter-spacing: {% if settings.accent_uppercase %}0.08em{% else %}0.01em{% endif %};
+
+    --page-width: {{ settings.page_width }};
+    --page-margin: {{ settings.page_margin }}px;
+    --section-spacing: {{ settings.section_spacing }}px;
+    --grid-gap: {{ settings.grid_gap }}px;
+
+    {%- liquid
+      case settings.button_shape
+        when 'square'
+          assign button_radius = 0
+        when 'soft'
+          assign button_radius = 4
+        when 'rounded'
+          assign button_radius = 12
+        when 'pill'
+          assign button_radius = 999
+        else
+          assign button_radius = settings.button_radius
+      endcase
+    -%}
+    --radius-button: {{ button_radius }}px;
+    --radius-input: {{ settings.input_radius }}px;
+    --radius-media: {{ settings.media_radius }}px;
+    {%- case settings.swatch_shape -%}
+      {%- when 'square' -%}
+        --swatch-radius: 0; --swatch-ring-radius: 0.125rem;
+      {%- when 'rounded' -%}
+        --swatch-radius: 0.375rem; --swatch-ring-radius: 0.625rem;
+      {%- else -%}
+        --swatch-radius: 50%; --swatch-ring-radius: 50%;
+    {%- endcase %}
+    --border-width: {{ settings.border_width }}px;
+
+    --badge-sale-background: {{ settings.badge_sale_background }};
+    --badge-sale-text: {{ settings.badge_sale_text }};
+    --badge-new-background: {{ settings.badge_new_background }};
+    --badge-new-text: {{ settings.badge_new_text }};
+    --badge-bestseller-background: {{ settings.badge_bestseller_background }};
+    --badge-bestseller-text: {{ settings.badge_bestseller_text }};
+    --badge-low-stock-background: {{ settings.badge_low_stock_background }};
+    --badge-low-stock-text: {{ settings.badge_low_stock_text }};
+    --badge-custom-background: {{ settings.badge_custom_background }};
+    --badge-custom-text: {{ settings.badge_custom_text }};
+  }
+
+  {% for scheme in settings.color_schemes -%}
+    {%- liquid
+      assign s = scheme.settings
+      assign selector = '.color-' | append: scheme.id
+      if forloop.first
+        assign selector = ':root, ' | append: selector
+      endif
+      comment
+        Pure black or white on the scheme's lighter or darker side, for the
+        visitor's high contrast preference (accessibility-preferences.css).
+      endcomment
+      assign scheme_brightness = s.background | color_brightness
+      if scheme_brightness > 128
+        assign hc_background = '255 255 255'
+        assign hc_foreground = '0 0 0'
+      else
+        assign hc_background = '0 0 0'
+        assign hc_foreground = '255 255 255'
+      endif
+    -%}
+    {{ selector }} {
+      --color-background: {{ s.background }};
+      --color-background-rgb: {{ s.background.red }} {{ s.background.green }} {{ s.background.blue }};
+      --color-foreground: {{ s.foreground }};
+      --color-foreground-rgb: {{ s.foreground.red }} {{ s.foreground.green }} {{ s.foreground.blue }};
+      --color-heading: {{ s.heading }};
+      --color-muted: {{ s.muted }};
+      --color-border: {{ s.border }};
+      --color-link: {{ s.link }};
+      --color-button: {{ s.button }};
+      --color-button-label: {{ s.button_label }};
+      --color-secondary-button: {{ s.secondary_button }};
+      --color-secondary-button-label: {{ s.secondary_button_label }};
+      {%- if settings.accessibility_panel %}
+        --color-hc-background-rgb: {{ hc_background }};
+        --color-hc-foreground-rgb: {{ hc_foreground }};
+      {%- endif %}
+    }
+  {% endfor %}
+{% endstyle %}

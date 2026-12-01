@@ -1,0 +1,171 @@
+{% comment %}
+  Announcement bar: one or more short messages, each optionally linked.
+  Static layout: messages sit side by side on wide screens and swipe on
+  small ones (CSS scroll snap); nothing moves on its own. Scrolling layout:
+  the messages loop sideways (CSS only, shares the Scrolling text styles),
+  with a pause control and no motion for visitors who prefer reduced motion.
+{% endcomment %}
+
+{%- if section.blocks.size > 0 -%}
+  {%- assign countdowns = section.blocks | where: 'type', 'countdown' -%}
+  {%- if countdowns.size > 0 -%}
+    <script src="{{ 'countdown.js' | asset_url }}" defer></script>
+  {%- endif -%}
+  {%- if section.settings.layout == 'scroll' -%}
+    {{ 'section-scrolling-text.css' | asset_url | stylesheet_tag }}
+    <div
+      class="announcement-bar announcement-bar--scroll scrolling-text full-width color-{{ section.settings.color_scheme }}"
+      role="region"
+      aria-label="{{ 'sections.announcements' | t }}"
+      style="--scroll-duration: {{ section.settings.duration }}s"
+    >
+      {%- capture copies -%}{% render 'scrolling-text-copies', blocks: section.blocks, char_px: 7, gap_px: 80 %}{%- endcapture -%}
+      {%- assign total_copies = copies | strip | times: 2 -%}
+      <div class="scrolling-text__track">
+        {%- for copy in (1..total_copies) -%}
+          <ul class="scrolling-text__list" role="list" {% if copy > 1 %}aria-hidden="true"{% endif %}>
+            {%- for block in section.blocks -%}
+              <li class="scrolling-text__item label" {% if copy == 1 %}{{ block.shopify_attributes }}{% endif %}>
+                {%- if block.type == 'countdown' -%}
+                  {%- if copy > 1 -%}
+                    {% render 'announcement-countdown', block: block, copy: true %}
+                  {%- else -%}
+                    {% render 'announcement-countdown', block: block %}
+                  {%- endif -%}
+                {%- elsif block.settings.link != blank -%}
+                  <a href="{{ block.settings.link }}"{% if copy > 1 %} tabindex="-1"{% endif %}>{{ block.settings.text | escape }}</a>
+                {%- else -%}
+                  {{ block.settings.text | escape }}
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endfor -%}
+      </div>
+      <label class="scrolling-text__pause">
+        <input class="visually-hidden" type="checkbox">
+        <span class="scrolling-text__pause-icon" aria-hidden="true">
+          {{- 'icon-pause.svg' | inline_asset_content -}}
+          {{- 'icon-play.svg' | inline_asset_content -}}
+        </span>
+        <span class="visually-hidden">{{ 'sections.scrolling_text.pause' | t }}</span>
+      </label>
+    </div>
+  {%- else -%}
+    <div
+      class="announcement-bar full-width color-{{ section.settings.color_scheme }}"
+      role="region"
+      aria-label="{{ 'sections.announcements' | t }}"
+    >
+      <ul class="announcement-bar__list page-width" role="list">
+        {%- for block in section.blocks -%}
+          <li class="announcement-bar__item label" {{ block.shopify_attributes }}>
+            {%- if block.type == 'countdown' -%}
+              {% render 'announcement-countdown', block: block %}
+            {%- elsif block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
+            {%- else -%}
+              {{ block.settings.text | escape }}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.announcement_bar.name",
+  "class": "section-announcement-bar",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.announcement_bar.settings.layout.label",
+      "options": [
+        { "value": "static", "label": "t:sections.announcement_bar.settings.layout.options__static.label" },
+        { "value": "scroll", "label": "t:sections.announcement_bar.settings.layout.options__scroll.label" }
+      ],
+      "default": "static"
+    },
+    {
+      "type": "range",
+      "id": "duration",
+      "label": "t:sections.announcement_bar.settings.duration.label",
+      "info": "t:sections.announcement_bar.settings.duration.info",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "default": 30
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "t:sections.announcement_bar.blocks.message.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.announcement_bar.blocks.message.settings.text.label",
+          "default": "Welcome to our store"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.announcement_bar.blocks.message.settings.link.label"
+        }
+      ]
+    },
+    {
+      "type": "countdown",
+      "name": "t:sections.announcement_bar.blocks.countdown.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.announcement_bar.blocks.message.settings.text.label",
+          "default": "Sale ends in"
+        },
+        {
+          "type": "text",
+          "id": "end_date",
+          "label": "t:sections.announcement_bar.blocks.countdown.settings.end_date.label",
+          "info": "t:sections.announcement_bar.blocks.countdown.settings.end_date.info",
+          "placeholder": "2026-12-31"
+        },
+        {
+          "type": "text",
+          "id": "end_time",
+          "label": "t:sections.announcement_bar.blocks.countdown.settings.end_time.label",
+          "info": "t:sections.announcement_bar.blocks.countdown.settings.end_time.info",
+          "placeholder": "23:59"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.announcement_bar.blocks.message.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.announcement_bar.name",
+      "blocks": [{ "type": "message" }]
+    }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}

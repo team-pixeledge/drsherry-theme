@@ -1,0 +1,127 @@
+{% doc %}
+  Accessibility preferences: a floating button that opens a modal <dialog>
+  where the visitor changes this theme's presentation for themselves (text
+  size, contrast, link underlines, font, motion, focus outline, cursor).
+  Preferences are attributes on <html> (snippets/accessibility-head.liquid
+  applies saved ones before first paint), styled by
+  assets/accessibility-preferences.css. Rendered only when Theme settings >
+  Accessibility is on. The button stays hidden until its script and styles
+  are ready: without JavaScript it couldn't open anything.
+{% enddoc %}
+
+{%- liquid
+  assign position = settings.accessibility_panel_position | default: 'bottom_left'
+  assign scheme = settings.accessibility_panel_color_scheme | default: 'scheme-1'
+  assign switches = 'contrast:high,links:underline,font:readable,motion:reduce,focus:lg,cursor:lg' | split: ','
+  assign panel_classes = 'a11y-panel a11y-panel--' | append: position
+  if settings.accessibility_panel_mobile == false
+    assign panel_classes = panel_classes | append: ' a11y-panel--desktop-only'
+  endif
+  if settings.back_to_top and position == 'bottom_right'
+    assign panel_classes = panel_classes | append: ' a11y-panel--above-back-to-top'
+  endif
+-%}
+
+<link
+  rel="stylesheet"
+  href="{{ 'component-accessibility-panel.css' | asset_url }}"
+  media="print"
+  onload="this.media='all'"
+  data-a11y-panel-styles
+>
+<script src="{{ 'accessibility-panel.js' | asset_url }}" defer></script>
+
+<accessibility-panel
+  class="{{ panel_classes }}"
+  style="--a11y-offset: {{ settings.accessibility_panel_offset | default: 24 }}px;"
+  data-preferences-url="{{ 'accessibility-preferences.css' | asset_url }}"
+  data-state-on="{{ 'accessibility_panel.state_on' | t: option: '[option]' | escape }}"
+  data-state-off="{{ 'accessibility_panel.state_off' | t: option: '[option]' | escape }}"
+  data-state-text="{{ 'accessibility_panel.state_text' | t: size: '[size]' | escape }}"
+  data-state-reset="{{ 'accessibility_panel.state_reset' | t | escape }}"
+>
+  <button type="button" class="a11y-panel__toggle color-{{ scheme }}" aria-haspopup="dialog" data-a11y-open hidden>
+    {{- 'icon-accessibility.svg' | inline_asset_content -}}
+    <span class="visually-hidden">{{ 'accessibility_panel.button' | t }}</span>
+    <span class="a11y-panel__tooltip" aria-hidden="true">{{ 'accessibility_panel.button' | t }}</span>
+  </button>
+
+  <dialog
+    class="a11y-panel__dialog color-{{ scheme }}"
+    aria-labelledby="A11yPanel-Title"
+    aria-describedby="A11yPanel-Intro"
+    data-scroll-lock
+  >
+    <div class="a11y-panel__header">
+      <h2 class="a11y-panel__title h4" id="A11yPanel-Title">{{ 'accessibility_panel.title' | t }}</h2>
+      <button type="button" class="icon-button a11y-panel__close" aria-label="{{ 'accessibility_panel.close' | t }}" data-a11y-close>
+        {{- 'icon-close.svg' | inline_asset_content -}}
+      </button>
+    </div>
+
+    <div class="a11y-panel__body">
+      <p class="a11y-panel__intro" id="A11yPanel-Intro">{{ 'accessibility_panel.intro' | t }}</p>
+      <p class="a11y-panel__notice" data-a11y-no-storage hidden>{{ 'accessibility_panel.no_storage' | t }}</p>
+
+      <fieldset class="a11y-panel__sizes">
+        <legend class="a11y-panel__legend">{{ 'accessibility_panel.text_size' | t }}</legend>
+        <div class="a11y-panel__segments">
+          <label class="a11y-panel__segment">
+            <input type="radio" name="a11y-text" value="" data-a11y-text checked>
+            <span>{{ 'accessibility_panel.text_default' | t }}</span>
+          </label>
+          <label class="a11y-panel__segment a11y-panel__segment--lg">
+            <input type="radio" name="a11y-text" value="lg" data-a11y-text>
+            <span>{{ 'accessibility_panel.text_large' | t }}</span>
+          </label>
+          <label class="a11y-panel__segment a11y-panel__segment--xl">
+            <input type="radio" name="a11y-text" value="xl" data-a11y-text>
+            <span>{{ 'accessibility_panel.text_larger' | t }}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <ul class="a11y-panel__options" role="list">
+        {%- for item in switches -%}
+          {%- liquid
+            assign parts = item | split: ':'
+            assign key = parts.first
+            assign label_key = 'accessibility_panel.' | append: key
+            assign info_key = label_key | append: '_info'
+            assign info = info_key | t
+            assign has_info = true
+            if key == 'links' or key == 'cursor'
+              assign has_info = false
+            endif
+          -%}
+          <li>
+            <label class="a11y-panel__switch">
+              <span class="a11y-panel__switch-text">
+                <span class="a11y-panel__switch-label" id="A11yPanel-{{ key }}-label">{{ label_key | t }}</span>
+                {%- if has_info -%}
+                  <span class="a11y-panel__switch-info" id="A11yPanel-{{ key }}-info">{{ info }}</span>
+                {%- endif -%}
+              </span>
+              <input
+                type="checkbox"
+                role="switch"
+                class="a11y-panel__switch-input"
+                value="{{ parts.last }}"
+                aria-labelledby="A11yPanel-{{ key }}-label"
+                {% if has_info %}
+                  aria-describedby="A11yPanel-{{ key }}-info"
+                {% endif %}
+                data-a11y-key="{{ key }}"
+              >
+            </label>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <button type="button" class="button button--secondary button--full" data-a11y-reset>
+        {{- 'accessibility_panel.reset' | t -}}
+      </button>
+      <p class="visually-hidden" role="status" aria-live="polite" data-a11y-status></p>
+    </div>
+  </dialog>
+</accessibility-panel>

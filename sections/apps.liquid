@@ -1,0 +1,25 @@
+{% comment %}
+  Apps: a container for app blocks, optionally held to the page width.
+{% endcomment %}
+
+<div class="section color-{{ section.settings.color_scheme }} full-width">
+  <div class="{% if section.settings.include_margins %}page-width{% else %}full-width{% endif %} stack">
+    {%- for block in section.blocks -%}
+      {% render block %}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.apps.name",
+  "tag": "section",
+  "class": "section-apps",
+  "settings": [
+    { "type": "checkbox", "id": "include_margins", "label": "t:sections.apps.settings.include_margins.label", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "t:sections.apps.name" }]
+}
+{% endschema %}

@@ -1,0 +1,49 @@
+/* Collection SEO text above / below the grid. Loaded only when a collection has some. */
+.collection__seo {
+  max-inline-size: 48rem;
+}
+
+.collection__seo--above {
+  margin-block-end: 2rem;
+}
+
+.collection__seo--below {
+  margin-block-start: 3.5rem;
+  padding-block-start: 2rem;
+  border-block-start: var(--border-width, 1px) solid var(--color-border);
+}
+
+.collection__seo-more > .rte {
+  margin-block-start: 1rem;
+}
+
+.collection__seo-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  margin-block-start: 0.5rem;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  list-style: none;
+}
+
+.collection__seo-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.collection__seo-more[open] > .collection__seo-toggle {
+  order: 1;
+}
+
+.collection__seo-more {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.collection__seo-more[open] .collection__seo-toggle-more,
+.collection__seo-more:not([open]) .collection__seo-toggle-less {
+  display: none;
+}

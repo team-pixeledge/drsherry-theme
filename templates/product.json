@@ -1,0 +1,159 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "inventory": {
+          "type": "inventory",
+          "settings": {
+            "low_stock_threshold": 5
+          }
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_dynamic_checkout": true
+          }
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {
+            "icon_1": "stethoscope",
+            "text_1": "Designed by an OB/GYN",
+            "icon_2": "shield",
+            "text_2": "Body-safe silicone",
+            "icon_3": "package",
+            "text_3": "Discreet packaging"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "care": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "What's included and materials",
+            "content": "<p>List what's in the box and the materials here, or connect a product metafield.</p>",
+            "page": "",
+            "open": false
+          }
+        },
+        "shipping": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Discreet shipping and returns",
+            "content": "<p>Every order ships in plain packaging with nothing on the label that describes what's inside. Add delivery times and the return policy for hygiene products here.</p>",
+            "page": "",
+            "open": false
+          }
+        },
+        "worn": {
+          "type": "worn_with",
+          "settings": {
+            "heading": "Complete your routine",
+            "limit": 3
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {}
+        },
+        "doctor_note": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>A note from Dr. Sherry:</strong> not sure where to start? Begin with the smallest size, go slowly and use plenty of water-based lubricant. If you have pain or bleeding, stop and talk to your doctor.</p>"
+          }
+        },
+        "usage": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "How to use",
+            "content": "<p>Add step-by-step usage and cleaning instructions here, or connect a product metafield.</p>",
+            "page": "",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "picker",
+        "inventory",
+        "buy",
+        "trust",
+        "doctor_note",
+        "description",
+        "care",
+        "usage",
+        "shipping",
+        "worn",
+        "share"
+      ],
+      "settings": {
+        "gallery_layout": "magazine",
+        "sticky_info": true,
+        "filter_media_by_color": true,
+        "update_url": true,
+        "hover_zoom": true,
+        "sticky_add_to_cart": true,
+        "sticky_color_scheme": "",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You may also like",
+        "limit": 4,
+        "hide_sold_out": false,
+        "heading_size": "h2",
+        "color_scheme": "scheme-1",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "recently_viewed": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading": "Recently viewed",
+        "products_to_show": 4,
+        "hide_sold_out": false,
+        "columns": 4,
+        "columns_mobile": "2",
+        "layout": "row",
+        "heading_size": "h2",
+        "color_scheme": "",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related",
+    "recently_viewed"
+  ]
+}
