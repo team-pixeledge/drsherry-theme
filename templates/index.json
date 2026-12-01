@@ -760,7 +760,8 @@
           "settings": {
             "video_url": "https://www.youtube.com/watch?v=cvwURTdU6y0",
             "title": "Fertility testing on Livin' Lozada",
-            "caption": "Oprah Winfrey Network"
+            "caption": "Oprah Winfrey Network",
+            "cover": "shopify://shop_images/yt-cvwURTdU6y0.jpg"
           }
         },
         "video_2": {
@@ -768,7 +769,8 @@
           "settings": {
             "video_url": "https://www.youtube.com/watch?v=I8IjKrf6LU8",
             "title": "Dr. Ross on Bethenny",
-            "caption": "Bethenny"
+            "caption": "Bethenny",
+            "cover": "shopify://shop_images/yt-I8IjKrf6LU8.jpg"
           }
         },
         "video_3": {
@@ -776,7 +778,8 @@
           "settings": {
             "video_url": "https://www.youtube.com/watch?v=KG9nPIyNT34",
             "title": "Pregnancy talk on Home & Family",
-            "caption": "Hallmark Home & Family"
+            "caption": "Hallmark Home & Family",
+            "cover": "shopify://shop_images/yt-KG9nPIyNT34.jpg"
           }
         },
         "video_4": {
@@ -784,7 +787,8 @@
           "settings": {
             "video_url": "https://www.youtube.com/watch?v=VGeBBPxWoWo",
             "title": "Osteoporosis on Home & Family",
-            "caption": "Hallmark Home & Family"
+            "caption": "Hallmark Home & Family",
+            "cover": "shopify://shop_images/yt-VGeBBPxWoWo.jpg"
           }
         },
         "video_5": {
@@ -792,7 +796,8 @@
           "settings": {
             "video_url": "https://www.youtube.com/watch?v=IYKbrBXviQM",
             "title": "A dad-to-be tries simulated labor",
-            "caption": "Ice & Coco"
+            "caption": "Ice & Coco",
+            "cover": "shopify://shop_images/yt-IYKbrBXviQM.jpg"
           }
         },
         "video_6": {
@@ -800,7 +805,8 @@
           "settings": {
             "video_url": "https://www.youtube.com/watch?v=sM9tHYo_IEI",
             "title": "Dr. Sheryl Ross on Pure Pollino",
-            "caption": "Pure Pollino"
+            "caption": "Pure Pollino",
+            "cover": "shopify://shop_images/yt-sM9tHYo_IEI.jpg"
           }
         }
       },

@@ -93,7 +93,7 @@
         "share"
       ],
       "settings": {
-        "gallery_layout": "thumbnails_side",
+        "gallery_layout": "thumbnails_below",
         "sticky_info": true,
         "filter_media_by_color": true,
         "update_url": true,

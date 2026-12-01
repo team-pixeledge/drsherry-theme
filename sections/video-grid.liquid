@@ -64,7 +64,10 @@
                 }}
               {%- elsif external.type == 'youtube' -%}
                 {%- comment -%} YouTube's own thumbnail (a still image; the player loads only on play). {%- endcomment -%}
+                {%- comment -%} Set a cover image for the best quality; this fallback is YouTube's own thumbnail. {%- endcomment -%}
+                {%- # theme-check-disable RemoteAsset -%}
                 <img src="https://i.ytimg.com/vi/{{ external.id }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+                {%- # theme-check-enable RemoteAsset -%}
               {%- else -%}
                 {% render 'placeholder-svg', name: 'lifestyle-2', class: 'video-section__placeholder' %}
               {%- endif -%}
