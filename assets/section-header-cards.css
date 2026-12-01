@@ -18,6 +18,14 @@
   grid-template-columns: repeat(var(--cards, 1), minmax(0, 1fr));
 }
 
+/* Beside the link columns, cards stay compact (up to 15rem each) and sit
+   at the end of the panel, so a panel with two or three cards doesn't
+   blow the images up to half the screen. */
+.mega__inner--cards .mega__cards {
+  grid-template-columns: repeat(var(--cards, 1), minmax(0, 15rem));
+  justify-content: end;
+}
+
 .mega__inner--cards-only .mega__cards {
   inline-size: 100%;
   max-inline-size: calc(var(--cards, 1) * 28rem);

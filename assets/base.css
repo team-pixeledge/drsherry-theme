@@ -403,6 +403,7 @@ a:hover {
 }
 
 /* ---------- Buttons ---------- */
+/* Buttons use normal case, like drsherry.com, whatever the label setting. */
 .button {
   --button-background: var(--color-button);
   --button-label: var(--color-button-label);
@@ -421,9 +422,9 @@ a:hover {
   font-family: var(--font-accent-family);
   font-style: var(--font-accent-style);
   font-weight: var(--font-accent-weight);
-  font-size: var(--button-font-size, 0.8125rem);
-  text-transform: var(--font-accent-case);
-  letter-spacing: var(--font-accent-letter-spacing);
+  font-size: 0.9375rem;
+  text-transform: none;
+  letter-spacing: 0.01em;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
