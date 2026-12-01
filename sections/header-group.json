@@ -36,7 +36,7 @@
       "settings": {
         "layout": "static",
         "duration": 30,
-        "color_scheme": "scheme-4"
+        "color_scheme": "scheme-7"
       }
     },
     "header": {
@@ -46,32 +46,97 @@
           "type": "menu_promo",
           "settings": {
             "menu_item": "Shop",
-            "image_ratio": "square",
-            "card_style": "classic",
-            "bar_style": "dark",
-            "heading": "She-ology™ wellness collection",
-            "link_label": "Shop now",
+            "image": "shopify://shop_images/mega-wellness.jpg",
+            "image_ratio": "portrait",
+            "card_style": "overlay_bar",
+            "bar_style": "scheme",
+            "heading": "she-ology™ wellness",
+            "link_label": "Shop the collection",
             "link": "shopify://collections/sexual-wellness-products",
+            "color_scheme": "scheme-7",
+            "cards_only": false
+          }
+        },
+        "menu_promo_2": {
+          "type": "menu_promo",
+          "settings": {
+            "menu_item": "Shop",
+            "image": "shopify://shop_images/mega-books.jpg",
+            "image_ratio": "portrait",
+            "card_style": "overlay_bar",
+            "bar_style": "scheme",
+            "heading": "Books by Dr. Sherry",
+            "link_label": "Read the She-ology books",
+            "link": "shopify://collections/books-by-dr-sherry",
+            "color_scheme": "scheme-5",
+            "cards_only": false
+          }
+        },
+        "menu_promo_3": {
+          "type": "menu_promo",
+          "settings": {
+            "menu_item": "Shop",
+            "image": "shopify://shop_images/mega-tee.jpg",
+            "image_ratio": "portrait",
+            "card_style": "overlay_bar",
+            "bar_style": "scheme",
+            "heading": "The Vagina Revolution tee",
+            "link_label": "Wear the message",
+            "link": "shopify://products/the-vagina-revolution-is-on-tee-shirts",
             "color_scheme": "scheme-3",
-            "cards_only": true
+            "cards_only": false
+          }
+        },
+        "menu_promo_4": {
+          "type": "menu_promo",
+          "settings": {
+            "menu_item": "Education",
+            "image": "shopify://shop_images/mega-blog.png",
+            "image_ratio": "portrait",
+            "card_style": "overlay_bar",
+            "bar_style": "scheme",
+            "heading": "Blogs by Dr. Sherry",
+            "link_label": "Read the blog",
+            "link": "shopify://blogs/blogs-by-dr-sherry",
+            "color_scheme": "scheme-6",
+            "cards_only": false
+          }
+        },
+        "menu_promo_5": {
+          "type": "menu_promo",
+          "settings": {
+            "menu_item": "Education",
+            "image": "shopify://shop_images/PairADocs_Pod.jpg",
+            "image_ratio": "portrait",
+            "card_style": "overlay_bar",
+            "bar_style": "scheme",
+            "heading": "Pair-A-Docs podcast",
+            "link_label": "Listen now",
+            "link": "https://pairadocspod.com/",
+            "color_scheme": "scheme-8",
+            "cards_only": false
           }
         }
       },
       "block_order": [
-        "menu_promo_1"
+        "menu_promo_1",
+        "menu_promo_2",
+        "menu_promo_3",
+        "menu_promo_4",
+        "menu_promo_5"
       ],
       "settings": {
         "logo_width": 150,
         "desktop_layout": "logo_left",
         "menu": "main-menu",
-        "menu_open_on": "click",
+        "menu_open_on": "hover",
         "highlight_item": "",
         "highlight_style": "pill",
-        "mark_current": false,
+        "mark_current": true,
         "show_shop_all": true,
         "shop_all_label": "",
         "show_previews": true,
-        "mobile_cards": false,
+        "mobile_cards": true,
         "show_search": true,
         "show_account": true,
         "cart_icon": "bag",

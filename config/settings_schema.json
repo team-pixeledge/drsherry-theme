@@ -105,7 +105,7 @@
         "type": "font_picker",
         "id": "type_heading_font",
         "label": "t:settings_schema.typography.settings.type_heading_font.label",
-        "default": "playfair_display_n4"
+        "default": "syne_n8"
       },
       {
         "type": "range",
@@ -115,7 +115,7 @@
         "max": 150,
         "step": 5,
         "unit": "%",
-        "default": 105
+        "default": 100
       },
       {
         "type": "select",
@@ -140,7 +140,7 @@
         "min": -5,
         "max": 10,
         "step": 1,
-        "default": 0
+        "default": -2
       },
       {
         "type": "header",
@@ -174,7 +174,7 @@
         "type": "font_picker",
         "id": "type_accent_font",
         "label": "t:settings_schema.typography.settings.type_accent_font.label",
-        "default": "dm_sans_n6"
+        "default": "dm_sans_n7"
       },
       {
         "type": "checkbox",
@@ -225,7 +225,7 @@
         "max": 120,
         "step": 8,
         "unit": "px",
-        "default": 72
+        "default": 64
       },
       {
         "type": "range",
@@ -288,7 +288,7 @@
         "max": 30,
         "step": 2,
         "unit": "px",
-        "default": 10
+        "default": 14
       },
       {
         "type": "range",
@@ -298,7 +298,7 @@
         "max": 40,
         "step": 2,
         "unit": "px",
-        "default": 20
+        "default": 24
       }
     ]
   },
@@ -323,7 +323,7 @@
             "label": "t:settings_schema.style.settings.button_style.options__outline.label"
           }
         ],
-        "default": "solid"
+        "default": "shadow"
       },
       {
         "type": "select",
@@ -343,7 +343,7 @@
             "label": "t:settings_schema.style.settings.card_style.options__plain.label"
           }
         ],
-        "default": "plain"
+        "default": "bordered"
       },
       {
         "type": "select",
@@ -363,7 +363,7 @@
             "label": "t:settings_schema.style.settings.badge_style.options__square.label"
           }
         ],
-        "default": "pill"
+        "default": "sticker"
       },
       {
         "type": "range",
@@ -373,7 +373,7 @@
         "max": 3,
         "step": 1,
         "unit": "px",
-        "default": 1
+        "default": 2
       }
     ]
   },
@@ -719,13 +719,13 @@
         "type": "color",
         "id": "badge_sale_background",
         "label": "t:settings_schema.badges.settings.background.label",
-        "default": "#8E2F52"
+        "default": "#FF9ACB"
       },
       {
         "type": "color",
         "id": "badge_sale_text",
         "label": "t:settings_schema.badges.settings.text.label",
-        "default": "#FFFFFF"
+        "default": "#1B1035"
       },
       {
         "type": "header",
@@ -752,13 +752,13 @@
         "type": "color",
         "id": "badge_new_background",
         "label": "t:settings_schema.badges.settings.background.label",
-        "default": "#F7D2D0"
+        "default": "#D7FF4F"
       },
       {
         "type": "color",
         "id": "badge_new_text",
         "label": "t:settings_schema.badges.settings.text.label",
-        "default": "#0C3A6B"
+        "default": "#1B1035"
       },
       {
         "type": "header",
@@ -780,7 +780,7 @@
         "type": "color",
         "id": "badge_bestseller_background",
         "label": "t:settings_schema.badges.settings.background.label",
-        "default": "#0C3A6B"
+        "default": "#2D3CF0"
       },
       {
         "type": "color",
@@ -812,13 +812,13 @@
         "type": "color",
         "id": "badge_low_stock_background",
         "label": "t:settings_schema.badges.settings.background.label",
-        "default": "#FBE3A6"
+        "default": "#FFE680"
       },
       {
         "type": "color",
         "id": "badge_low_stock_text",
         "label": "t:settings_schema.badges.settings.text.label",
-        "default": "#1E2A3B"
+        "default": "#1B1035"
       },
       {
         "type": "header",
@@ -835,13 +835,13 @@
         "type": "color",
         "id": "badge_custom_background",
         "label": "t:settings_schema.badges.settings.background.label",
-        "default": "#E3EDE7"
+        "default": "#DCCBFF"
       },
       {
         "type": "color",
         "id": "badge_custom_text",
         "label": "t:settings_schema.badges.settings.text.label",
-        "default": "#1F4D3A"
+        "default": "#1B1035"
       },
       {
         "type": "header",
