@@ -300,7 +300,16 @@
         </a>
       {%- endif -%}
 
-      {%- if shop.customer_accounts_enabled and section.settings.show_account -%}
+      {%- if shop.customer_accounts_enabled and section.settings.show_account and section.settings.account_style == 'link' -%}
+        {%- comment -%}
+          A plain link: nothing loads until the shopper clicks. Shopify's own
+          sign-in page still offers Sign in with Shop.
+        {%- endcomment -%}
+        <a class="icon-button header__account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">
+          {{- 'icon-account.svg' | inline_asset_content -}}
+          <span class="visually-hidden">{{ 'header.account' | t }}</span>
+        </a>
+      {%- elsif shop.customer_accounts_enabled and section.settings.show_account -%}
         <shopify-account class="icon-button header__account" menu="{{ section.settings.customer_account_menu }}">
           {%- comment -%} shopify-account only renders slotted light-DOM children once it upgrades. {%- endcomment -%}
           {%- unless customer -%}
@@ -583,6 +592,18 @@
       "label": "t:sections.header.settings.show_account.label",
       "info": "t:sections.header.settings.show_account.info",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "account_style",
+      "label": "Account icon",
+      "info": "The account menu loads Shopify's Sign in with Shop scripts on every page, which slows the page down. The link loads nothing until it's clicked.",
+      "options": [
+        { "value": "link", "label": "Link to the account page (fastest)" },
+        { "value": "menu", "label": "Account menu with Sign in with Shop" }
+      ],
+      "default": "link",
+      "visible_if": "{{ section.settings.show_account }}"
     },
     {
       "type": "select",
