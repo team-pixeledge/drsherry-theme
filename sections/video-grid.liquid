@@ -1,5 +1,5 @@
 {% comment %}
-  Video grid: up to six videos side by side, each a cover with a play
+  Video grid: up to twelve videos in a grid or a slider, each a cover with a play
   button. Nothing heavy loads until a shopper presses play
   (assets/deferred-video.js, shared with the Video section). Each tile
   plays an uploaded Shopify video, else a YouTube or Vimeo link.
@@ -25,7 +25,18 @@
       </div>
     {%- endif -%}
 
-    <ul class="video-grid__list" role="list" style="--video-columns: {{ section.settings.columns }}; --video-ratio: {{ section.settings.ratio }}; --video-focus: {{ section.settings.focus }};">
+    {%- assign is_slider = false -%}
+    {%- if section.settings.layout == 'slider' -%}
+      {%- assign is_slider = true -%}
+      <script src="{{ 'scroll-row.js' | asset_url }}" defer></script>
+      {{ 'component-scroll-row.css' | asset_url | stylesheet_tag }}
+      <scroll-row class="scroll-row video-grid__scroller">
+    {%- endif -%}
+    <ul
+      class="video-grid__list{% if is_slider %} video-grid__list--slider{% endif %}"
+      role="list"
+      {% if is_slider %}data-scroll-row-list tabindex="0" aria-label="{{ section.settings.heading | default: 'Videos' | escape }}"{% endif %}
+      style="--video-columns: {{ section.settings.columns }}; --video-ratio: {{ section.settings.ratio }}; --video-focus: {{ section.settings.focus }};">
       {%- for block in section.blocks -%}
         {%- liquid
           assign video = block.settings.video
@@ -51,6 +62,9 @@
                   | image_url: width: 1000
                   | image_tag: widths: '360, 480, 640, 800, 1000', sizes: '(min-width: 990px) 33vw, 90vw', loading: 'lazy', alt: ''
                 }}
+              {%- elsif external.type == 'youtube' -%}
+                {%- comment -%} YouTube's own thumbnail (a still image; the player loads only on play). {%- endcomment -%}
+                <img src="https://i.ytimg.com/vi/{{ external.id }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
               {%- else -%}
                 {% render 'placeholder-svg', name: 'lifestyle-2', class: 'video-section__placeholder' %}
               {%- endif -%}
@@ -94,6 +108,15 @@
         </li>
       {%- endfor -%}
     </ul>
+    {%- if is_slider -%}
+        <button type="button" class="scroll-row__button scroll-row__button--prev" data-scroll-row-prev hidden aria-label="{{ 'general.scroll_row.previous' | t }}">
+          {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+        </button>
+        <button type="button" class="scroll-row__button scroll-row__button--next" data-scroll-row-next hidden aria-label="{{ 'general.scroll_row.next' | t }}">
+          {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+        </button>
+      </scroll-row>
+    {%- endif -%}
   </div>
 </div>
 
@@ -101,7 +124,7 @@
 {
   "name": "Video grid",
   "class": "section-video-grid",
-  "max_blocks": 6,
+  "max_blocks": 12,
   "settings": [
     { "type": "text", "id": "subheading", "label": "Subheading" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Watch and learn" },
@@ -115,7 +138,15 @@
       ],
       "default": "h2"
     },
-    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 3 },
+    {
+      "type": "select", "id": "layout", "label": "Layout",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "slider", "label": "Slider" }
+      ],
+      "default": "grid"
+    },
+    { "type": "range", "id": "columns", "label": "Videos in view on desktop", "min": 2, "max": 5, "step": 1, "default": 3 },
     {
       "type": "select", "id": "ratio", "label": "Video shape",
       "options": [

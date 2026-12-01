@@ -641,15 +641,15 @@
           "settings": {
             "video": "shopify://files/videos/drsherry-video-3.mp4",
             "link": "",
-            "caption": "Dr. Sherry shows the she-ology 5-piece dilator set"
+            "caption": "Dr. Sherry with the she-ology 5-piece set"
           }
         },
         "post_2": {
           "type": "post",
           "settings": {
-            "image": "shopify://shop_images/PairADocs_Pod.jpg",
+            "image": "shopify://shop_images/rwwwer.png",
             "link": "",
-            "caption": "Pair-A-Docs podcast"
+            "caption": "Dr. Sherry speaking"
           }
         },
         "post_3": {
@@ -663,17 +663,65 @@
         "post_4": {
           "type": "post",
           "settings": {
-            "image": "shopify://shop_images/Dr_sherry_Banner_2.jpg",
+            "image": "shopify://shop_images/PairADocs_Pod.jpg",
             "link": "",
-            "caption": "Ask Dr. Sherry app"
+            "caption": "Pair-A-Docs podcast"
           }
         },
         "post_5": {
           "type": "post",
           "settings": {
+            "image": "shopify://shop_images/mega-books.jpg",
+            "link": "",
+            "caption": "She-ology, the She-quel"
+          }
+        },
+        "post_6": {
+          "type": "post",
+          "settings": {
             "video": "shopify://files/videos/drsherry-video-2.mp4",
             "link": "",
             "caption": "Dr. Sherry on the they-ology trainer"
+          }
+        },
+        "post_7": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Dr_sherry_Banner_2.jpg",
+            "link": "",
+            "caption": "Ask Dr. Sherry app"
+          }
+        },
+        "post_8": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/mega-tee.jpg",
+            "link": "",
+            "caption": "The Vagina Revolution tee"
+          }
+        },
+        "post_9": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/1_Dr_Sherry_Primary_picture_2025.jpg",
+            "link": "",
+            "caption": "Dr. Sherry in her office"
+          }
+        },
+        "post_10": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/bg_1_c05a96bc-fa3c-42e2-8bb0-8ff37f3a5d39.png",
+            "link": "",
+            "caption": "Oneself by Dr. Sherry"
+          }
+        },
+        "post_11": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Banner_QuickMD_MHT_e6a50ecb-c3b9-4633-8b04-22c1b1bd347d.jpg",
+            "link": "",
+            "caption": "Menopause care with QuickMD"
           }
         }
       },
@@ -682,7 +730,13 @@
         "post_2",
         "post_3",
         "post_4",
-        "post_5"
+        "post_5",
+        "post_6",
+        "post_7",
+        "post_8",
+        "post_9",
+        "post_10",
+        "post_11"
       ],
       "settings": {
         "handle": "drsherryr",
@@ -693,6 +747,81 @@
         "columns": 5,
         "play_videos": false,
         "color_scheme": "scheme-2",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "layout": "slider"
+      }
+    },
+    "media_videos": {
+      "type": "video-grid",
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=cvwURTdU6y0",
+            "title": "Fertility testing on Livin' Lozada",
+            "caption": "Oprah Winfrey Network"
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=I8IjKrf6LU8",
+            "title": "Dr. Ross on Bethenny",
+            "caption": "Bethenny"
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=KG9nPIyNT34",
+            "title": "Pregnancy talk on Home & Family",
+            "caption": "Hallmark Home & Family"
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=VGeBBPxWoWo",
+            "title": "Osteoporosis on Home & Family",
+            "caption": "Hallmark Home & Family"
+          }
+        },
+        "video_5": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=IYKbrBXviQM",
+            "title": "A dad-to-be tries simulated labor",
+            "caption": "Ice & Coco"
+          }
+        },
+        "video_6": {
+          "type": "video",
+          "settings": {
+            "video_url": "https://www.youtube.com/watch?v=sM9tHYo_IEI",
+            "title": "Dr. Sheryl Ross on Pure Pollino",
+            "caption": "Pure Pollino"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5",
+        "video_6"
+      ],
+      "settings": {
+        "subheading": "As seen on TV",
+        "heading": "Dr. Sherry in the media",
+        "text": "",
+        "heading_size": "h2",
+        "layout": "slider",
+        "columns": 3,
+        "ratio": "1.7778",
+        "focus": "50% 50%",
+        "color_scheme": "scheme-4",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -709,6 +838,7 @@
     "oneself",
     "stories",
     "press",
+    "media_videos",
     "about",
     "instagram",
     "newsletter"

@@ -41,7 +41,19 @@
       {%- endif -%}
     </div>
 
-    <ul class="instagram-feed__list" role="list" style="--ig-columns: {{ section.settings.columns }};">
+    {%- assign is_slider = false -%}
+    {%- if section.settings.layout == 'slider' -%}
+      {%- assign is_slider = true -%}
+      <script src="{{ 'scroll-row.js' | asset_url }}" defer></script>
+      {{ 'component-scroll-row.css' | asset_url | stylesheet_tag }}
+      <scroll-row class="scroll-row instagram-feed__scroller">
+    {%- endif -%}
+    <ul
+      class="instagram-feed__list{% if is_slider %} instagram-feed__list--slider{% endif %}"
+      role="list"
+      {% if is_slider %}data-scroll-row-list tabindex="0" aria-label="{{ section.settings.heading | default: 'Instagram' | escape }}"{% endif %}
+      style="--ig-columns: {{ section.settings.columns }};"
+    >
       {%- for block in section.blocks -%}
         {%- liquid
           assign link = block.settings.link | default: profile_url
@@ -90,6 +102,15 @@
         </li>
       {%- endfor -%}
     </ul>
+    {%- if is_slider -%}
+        <button type="button" class="scroll-row__button scroll-row__button--prev" data-scroll-row-prev hidden aria-label="{{ 'general.scroll_row.previous' | t }}">
+          {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+        </button>
+        <button type="button" class="scroll-row__button scroll-row__button--next" data-scroll-row-next hidden aria-label="{{ 'general.scroll_row.next' | t }}">
+          {{- 'icon-arrow-right.svg' | inline_asset_content -}}
+        </button>
+      </scroll-row>
+    {%- endif -%}
   </div>
 </div>
 
@@ -97,7 +118,7 @@
 {
   "name": "Instagram feed",
   "class": "section-instagram-feed",
-  "max_blocks": 12,
+  "max_blocks": 20,
   "settings": [
     { "type": "text", "id": "handle", "label": "Instagram handle", "default": "drsherryr" },
     { "type": "text", "id": "subheading", "label": "Subheading", "default": "Follow along" },
@@ -112,7 +133,15 @@
       "default": "h1"
     },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Follow on Instagram" },
-    { "type": "range", "id": "columns", "label": "Tiles per row on desktop", "min": 3, "max": 6, "step": 1, "default": 5 },
+    {
+      "type": "select", "id": "layout", "label": "Layout",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "slider", "label": "Slider" }
+      ],
+      "default": "slider"
+    },
+    { "type": "range", "id": "columns", "label": "Tiles in view on desktop", "min": 3, "max": 6, "step": 1, "default": 5 },
     { "type": "checkbox", "id": "play_videos", "label": "Play videos on the page", "info": "Off: each video shows its cover image, which keeps the page fast. On: videos play muted while on screen.", "default": false },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Spacing" },

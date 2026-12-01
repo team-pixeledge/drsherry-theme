@@ -89,3 +89,47 @@
 .video-grid__title {
   font-weight: var(--font-body-weight-bold);
 }
+
+/* Slider: one sideways row with previous / next buttons (<scroll-row>,
+   component-scroll-row.css), the same number of videos in view as the
+   grid would have columns. */
+.video-grid__scroller {
+  --scroll-row-button-top: 45%;
+}
+
+.video-grid__list--slider {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 72%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.video-grid__list--slider::-webkit-scrollbar {
+  display: none;
+}
+
+.video-grid__list--slider > .video-grid__item {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 750px) {
+  .video-grid__list--slider {
+    grid-template-columns: none;
+    grid-auto-columns: calc((100% - 1.5rem) / 2.3);
+  }
+}
+
+@media (min-width: 990px) {
+  .video-grid__list--slider {
+    grid-template-columns: none;
+    grid-auto-columns: calc((100% - 1.5rem * (var(--video-columns, 3) - 1)) / var(--video-columns, 3));
+  }
+}
+
+/* YouTube thumbnails are 4:3 with bars; cover crops them to the tile. */
+.video-grid__player .video-section__cover > img {
+  object-fit: cover;
+}
