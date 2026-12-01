@@ -300,7 +300,7 @@
         </a>
       {%- endif -%}
 
-      {%- if shop.customer_accounts_enabled and section.settings.show_account and section.settings.account_style == 'link' -%}
+      {%- if shop.customer_accounts_enabled and section.settings.show_account and section.settings.account_style != 'menu' -%}
         {%- comment -%}
           A plain link: nothing loads until the shopper clicks. Shopify's own
           sign-in page still offers Sign in with Shop.
