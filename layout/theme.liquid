@@ -121,5 +121,41 @@
         window.addEventListener('load', () => setTimeout(run, 8000), { once: true });
       })();
     </script>
+    <span hidden id="ExternalLinkHint">{{ 'accessibility.opens_new_window' | t }}</span>
+    <script>
+      /* Links to other websites open in a new tab, so visitors don't lose the
+         store: menus, buttons, blog posts, product descriptions, footer.
+         Store pages, checkout, Shop sign-in, email and phone links are left
+         as they are. Runs on every click too, for content added later. */
+      (() => {
+        const own = [location.hostname, 'shop.app', 'checkout.shopify.com'];
+        const isExternal = (a) => {
+          if (!a.href || a.hasAttribute('download')) return false;
+          let url;
+          try { url = new URL(a.href, location.href); } catch (e) { return false; }
+          if (url.protocol !== 'http:' && url.protocol !== 'https:') return false;
+          return !own.some((host) => url.hostname === host || url.hostname.endsWith('.' + host));
+        };
+        const mark = (a) => {
+          if (a.dataset.externalChecked) return;
+          a.dataset.externalChecked = '';
+          if (!isExternal(a)) return;
+          a.target = '_blank';
+          const rel = new Set((a.rel || '').split(/\s+/).filter(Boolean));
+          rel.add('noopener');
+          a.rel = [...rel].join(' ');
+          if (!a.querySelector('.visually-hidden') && !a.hasAttribute('aria-describedby')) {
+            a.setAttribute('aria-describedby', 'ExternalLinkHint');
+          }
+        };
+        const markAll = () => document.querySelectorAll('a[href]').forEach(mark);
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', markAll, { once: true });
+        else markAll();
+        document.addEventListener('click', (event) => {
+          const a = event.target instanceof Element && event.target.closest('a[href]');
+          if (a) mark(a);
+        }, true);
+      })();
+    </script>
   </body>
 </html>

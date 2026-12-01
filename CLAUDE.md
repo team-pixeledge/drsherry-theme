@@ -20,3 +20,17 @@ DM Sans body. Color schemes were contrast-checked (all text pairs ≥ 4.5:1).
 
 The JS global is `window.ThemeConfig`; localStorage keys use the `drs:` prefix.
 Celebrity quotes on the homepage are excerpts of the ones on the live site — don't invent new ones.
+
+## Client rules (2026-12-01)
+
+- One brand only: drsherry.com's palette and fonts (navy #0C3A6B, blush, cream,
+  ivory; DM Sans 800, Instrument Sans, Nothing You Could Do). No multi-color
+  schemes.
+- Links to other websites always open in a new tab (layout/theme.liquid sets it
+  for every external link, including links inside blog posts and descriptions);
+  don't add same-tab external links.
+- Speed: non-essential scripts load on first interaction via
+  `{% render 'delayed-script', file: 'x.js' %}`; sections after the third use
+  content-visibility (full-page screenshot tools may show them blank).
+- The store keeps its own copy of settings / group JSON: a new setting key is
+  blank there, so code must treat blank as the intended default.
