@@ -506,7 +506,8 @@
       "directions": "Route planen"
     },
     "video": {
-      "play": "Video abspielen: {{ title }}"
+      "play": "Video abspielen: {{ title }}",
+      "pause": "Video pausieren"
     },
     "header": {
       "account_disabled_notice": "Das Kontosymbol ist aktiviert, aber Kundenkonten sind in diesem Shop deaktiviert, daher sehen Kunden es nicht. Aktiviere sie unter Einstellungen > Kundenkonten. Nur du siehst diese Nachricht."

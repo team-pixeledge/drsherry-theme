@@ -37,12 +37,6 @@
             "menu": "footer"
           }
         },
-        "newsletter_4": {
-          "type": "newsletter",
-          "settings": {
-            "heading": "Stay connected"
-          }
-        },
         "social_5": {
           "type": "social",
           "settings": {
@@ -62,7 +56,6 @@
         "logo_1",
         "menu_2",
         "menu_3",
-        "newsletter_4",
         "social_5",
         "text_6"
       ],
@@ -72,7 +65,8 @@
         "show_payment_icons": true,
         "copyright_text": "",
         "show_powered_by": false,
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-3",
+        "desktop_columns": "3"
       }
     }
   },

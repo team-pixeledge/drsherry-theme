@@ -506,7 +506,8 @@
       "directions": "Cómo llegar"
     },
     "video": {
-      "play": "Reproducir vídeo: {{ title }}"
+      "play": "Reproducir vídeo: {{ title }}",
+      "pause": "Pausar vídeo"
     },
     "header": {
       "account_disabled_notice": "El icono de cuenta está activado, pero las cuentas de cliente están desactivadas en esta tienda, así que los clientes no lo ven. Actívalas en Configuración > Cuentas de cliente. Solo tú ves este mensaje."

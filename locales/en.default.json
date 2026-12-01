@@ -506,7 +506,8 @@
       "directions": "Get directions"
     },
     "video": {
-      "play": "Play video: {{ title }}"
+      "play": "Play video: {{ title }}",
+      "pause": "Pause video"
     },
     "header": {
       "account_disabled_notice": "The account icon is on, but customer accounts are off for this store, so shoppers don't see it. Turn them on in Settings > Customer accounts. Only you see this message."

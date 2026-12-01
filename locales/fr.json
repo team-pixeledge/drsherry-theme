@@ -506,7 +506,8 @@
       "directions": "Itinéraire"
     },
     "video": {
-      "play": "Lire la vidéo : {{ title }}"
+      "play": "Lire la vidéo : {{ title }}",
+      "pause": "Mettre la vidéo en pause"
     },
     "header": {
       "account_disabled_notice": "L’icône de compte est activée, mais les comptes clients sont désactivés pour cette boutique : les clients ne la voient pas. Activez-les dans Paramètres > Comptes clients. Vous seul voyez ce message."

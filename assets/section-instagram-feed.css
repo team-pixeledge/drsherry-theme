@@ -1,0 +1,151 @@
+/* Instagram feed (sections/instagram-feed.liquid). Each tile is a square;
+   the link covers it, the pause button sits above the link. */
+.instagram-feed {
+  --stack-gap: 1.75rem;
+}
+
+.instagram-feed__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.instagram-feed__titles {
+  --stack-gap: 0.5rem;
+}
+
+.instagram-feed__titles > * {
+  margin: 0;
+}
+
+.instagram-feed__handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: var(--font-body-weight-bold);
+  color: var(--color-link);
+}
+
+.instagram-feed__icon,
+.instagram-feed__icon svg {
+  display: inline-flex;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.instagram-feed__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 750px) {
+  .instagram-feed__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 990px) {
+  .instagram-feed__list {
+    grid-template-columns: repeat(var(--ig-columns, 5), minmax(0, 1fr));
+  }
+}
+
+.instagram-feed__tile {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+}
+
+.instagram-feed__video,
+.instagram-feed__media {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.instagram-feed__media {
+  object-fit: cover;
+}
+
+.instagram-feed__placeholder {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: rgb(var(--color-foreground-rgb) / 0.3);
+}
+
+.instagram-feed__link {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgb(12 22 40 / 0);
+  transition: background-color 0.2s ease;
+}
+
+.instagram-feed__overlay {
+  display: inline-flex;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.instagram-feed__overlay svg {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.instagram-feed__link:hover,
+.instagram-feed__link:focus-visible {
+  background: rgb(12 22 40 / 0.35);
+}
+
+.instagram-feed__link:hover .instagram-feed__overlay,
+.instagram-feed__link:focus-visible .instagram-feed__overlay {
+  opacity: 1;
+}
+
+.instagram-feed__link:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: -4px;
+}
+
+.instagram-feed__toggle {
+  position: absolute;
+  inset-block-end: 0.5rem;
+  inset-inline-end: 0.5rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.9);
+  color: #0c3a6b;
+  cursor: pointer;
+}
+
+.instagram-feed__toggle[hidden] {
+  display: none;
+}
+
+.instagram-feed__toggle svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instagram-feed__link,
+  .instagram-feed__overlay {
+    transition: none;
+  }
+}

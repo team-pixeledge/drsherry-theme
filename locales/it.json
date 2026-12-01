@@ -506,7 +506,8 @@
       "directions": "Indicazioni stradali"
     },
     "video": {
-      "play": "Riproduci video: {{ title }}"
+      "play": "Riproduci video: {{ title }}",
+      "pause": "Metti in pausa il video"
     },
     "header": {
       "account_disabled_notice": "L’icona dell’account è attiva, ma gli account cliente sono disattivati per questo negozio, quindi i clienti non la vedono. Attivali in Impostazioni > Account cliente. Solo tu vedi questo messaggio."

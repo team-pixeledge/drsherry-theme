@@ -623,6 +623,70 @@
         "text_5",
         "text_6"
       ]
+    },
+    "instagram": {
+      "type": "instagram-feed",
+      "blocks": {
+        "post_1": {
+          "type": "post",
+          "settings": {
+            "video": "shopify://files/videos/drsherry-video-3.mp4",
+            "link": "",
+            "caption": "Dr. Sherry shows the she-ology 5-piece dilator set"
+          }
+        },
+        "post_2": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/PairADocs_Pod.jpg",
+            "link": "",
+            "caption": "Pair-A-Docs podcast"
+          }
+        },
+        "post_3": {
+          "type": "post",
+          "settings": {
+            "video": "shopify://files/videos/drsherry-video-1.mp4",
+            "link": "",
+            "caption": "Dr. Sherry on the advanced wearable dilators"
+          }
+        },
+        "post_4": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Dr_sherry_Banner_2.jpg",
+            "link": "",
+            "caption": "Ask Dr. Sherry app"
+          }
+        },
+        "post_5": {
+          "type": "post",
+          "settings": {
+            "video": "shopify://files/videos/drsherry-video-2.mp4",
+            "link": "",
+            "caption": "Dr. Sherry on the they-ology trainer"
+          }
+        }
+      },
+      "block_order": [
+        "post_1",
+        "post_2",
+        "post_3",
+        "post_4",
+        "post_5"
+      ],
+      "settings": {
+        "handle": "drsherryr",
+        "subheading": "Follow along",
+        "heading": "Real talk on Instagram",
+        "heading_size": "h1",
+        "button_label": "Follow @drsherryr",
+        "columns": 5,
+        "play_videos": false,
+        "color_scheme": "scheme-2",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
     }
   },
   "order": [
@@ -637,6 +701,7 @@
     "stories",
     "press",
     "about",
+    "instagram",
     "newsletter"
   ]
 }

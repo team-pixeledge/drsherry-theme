@@ -1,0 +1,139 @@
+{% comment %}
+  Instagram feed: a row of square tiles (video or image) that each link to an
+  Instagram post or the profile, with the handle and a Follow button. A video
+  shows its cover image unless "Play videos on the page" is on; then it plays
+  muted on loop only while on screen and never for reduced motion
+  (assets/autoplay-video.js). No Instagram API or app: tiles use files uploaded to Shopify, so the
+  section never breaks when Instagram changes its embeds.
+{% endcomment %}
+
+{% render 'section-stylesheet', file: 'section-instagram-feed.css', index: section.index, location: section.location %}
+{%- if section.settings.play_videos -%}
+  <script src="{{ 'autoplay-video.js' | asset_url }}" type="module"></script>
+{%- endif -%}
+
+{%- liquid
+  assign handle = section.settings.handle | remove: '@' | strip
+  assign profile_url = 'https://www.instagram.com/' | append: handle | append: '/'
+-%}
+
+<div class="section color-{{ section.settings.color_scheme }} full-width" style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width instagram-feed stack">
+    <div class="instagram-feed__intro">
+      <div class="stack instagram-feed__titles">
+        {%- if section.settings.subheading != blank -%}
+          <p class="label text-muted">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="{{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if handle != blank -%}
+          <p class="instagram-feed__handle">
+            <span class="instagram-feed__icon">{{ 'icon-social-instagram.svg' | inline_asset_content }}</span>@{{ handle | escape }}
+          </p>
+        {%- endif -%}
+      </div>
+      {%- if handle != blank and section.settings.button_label != blank -%}
+        <a class="button" href="{{ profile_url }}" target="_blank" rel="noopener">
+          {{- section.settings.button_label | escape -}}
+          <span class="visually-hidden"> {{ 'accessibility.opens_new_window' | t }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <ul class="instagram-feed__list" role="list" style="--ig-columns: {{ section.settings.columns }};">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign link = block.settings.link | default: profile_url
+          assign label = block.settings.caption | default: section.settings.heading | default: handle
+          assign video = block.settings.video
+          assign poster = block.settings.image | default: video.preview_image
+        -%}
+        <li class="instagram-feed__item" {{ block.shopify_attributes }}>
+          <div class="instagram-feed__tile media">
+            {%- if video and section.settings.play_videos -%}
+              <autoplay-video class="instagram-feed__video">
+                {{
+                  video
+                  | video_tag:
+                    muted: true,
+                    loop: true,
+                    playsinline: true,
+                    preload: 'none',
+                    image_size: '640x',
+                    class: 'instagram-feed__media'
+                }}
+                <button type="button" class="instagram-feed__toggle" data-video-toggle aria-pressed="false" hidden>
+                  {{- 'icon-pause.svg' | inline_asset_content -}}
+                  <span class="visually-hidden">{{ 'sections.video.pause' | t }}</span>
+                </button>
+              </autoplay-video>
+            {%- elsif poster -%}
+              {{
+                poster
+                | image_url: width: 640
+                | image_tag:
+                  widths: '240, 360, 480, 640',
+                  sizes: '(min-width: 990px) 20vw, (min-width: 750px) 33vw, 50vw',
+                  loading: 'lazy',
+                  alt: '',
+                  class: 'instagram-feed__media'
+              }}
+            {%- else -%}
+              {% render 'placeholder-svg', name: 'image', class: 'instagram-feed__placeholder' %}
+            {%- endif -%}
+            <a class="instagram-feed__link" href="{{ link }}" target="_blank" rel="noopener">
+              <span class="instagram-feed__overlay" aria-hidden="true">{{ 'icon-social-instagram.svg' | inline_asset_content }}</span>
+              <span class="visually-hidden">{{ label | escape }} {{ 'accessibility.opens_new_window' | t }}</span>
+            </a>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Instagram feed",
+  "class": "section-instagram-feed",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "handle", "label": "Instagram handle", "default": "drsherryr" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Follow along" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Real talk on Instagram" },
+    {
+      "type": "select", "id": "heading_size", "label": "Heading size",
+      "options": [
+        { "value": "h3", "label": "Small" },
+        { "value": "h2", "label": "Medium" },
+        { "value": "h1", "label": "Large" }
+      ],
+      "default": "h1"
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Follow on Instagram" },
+    { "type": "range", "id": "columns", "label": "Tiles per row on desktop", "min": 3, "max": 6, "step": 1, "default": 5 },
+    { "type": "checkbox", "id": "play_videos", "label": "Play videos on the page", "info": "Off: each video shows its cover image, which keeps the page fast. On: videos play muted while on screen.", "default": false },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Post",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video", "info": "Upload the Reel to Shopify Files and pick it here. Plays muted on loop." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Shown when there's no video, or as the video's cover" },
+        { "type": "url", "id": "link", "label": "Link to the post", "info": "Leave empty to link to the profile" },
+        { "type": "text", "id": "caption", "label": "Description for screen readers" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Instagram feed", "blocks": [{ "type": "post" }, { "type": "post" }, { "type": "post" }, { "type": "post" }, { "type": "post" }] }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}
