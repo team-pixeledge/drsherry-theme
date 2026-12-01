@@ -40,12 +40,19 @@
         "trust": {
           "type": "trust",
           "settings": {
+            "layout": "row",
             "icon_1": "stethoscope",
             "text_1": "Designed by an OB/GYN",
             "icon_2": "shield",
             "text_2": "Body-safe silicone",
             "icon_3": "package",
             "text_3": "Discreet packaging"
+          }
+        },
+        "doctor_note": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>A note from Dr. Sherry:</strong> not sure where to start? Begin with the smallest size, go slowly and use plenty of water-based lubricant. If you have pain or bleeding, stop and talk to your doctor.</p>"
           }
         },
         "description": {
@@ -71,12 +78,6 @@
         "share": {
           "type": "share",
           "settings": {}
-        },
-        "doctor_note": {
-          "type": "text",
-          "settings": {
-            "text": "<p><strong>A note from Dr. Sherry:</strong> not sure where to start? Begin with the smallest size, go slowly and use plenty of water-based lubricant. If you have pain or bleeding, stop and talk to your doctor.</p>"
-          }
         }
       },
       "block_order": [
@@ -95,6 +96,7 @@
       "settings": {
         "gallery_layout": "thumbnails_below",
         "sticky_info": true,
+        "accordion_single_open": true,
         "filter_media_by_color": true,
         "update_url": true,
         "hover_zoom": true,
@@ -117,6 +119,7 @@
     },
     "recently_viewed": {
       "type": "recently-viewed",
+      "disabled": true,
       "settings": {
         "heading": "Recently viewed",
         "products_to_show": 4,
