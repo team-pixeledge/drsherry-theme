@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "main": {
+      "type": "product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": false,
+            "show_dynamic_checkout": false
+          }
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {
+            "icon_1": "stethoscope",
+            "text_1": "Board-certified OB/GYN",
+            "icon_2": "star",
+            "text_2": "30+ years of experience",
+            "icon_3": "chat",
+            "text_3": "Judgment-free care"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "how": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "How booking works",
+            "content": "<ol><li>Choose a date and a time that suits you.</li><li>Complete your booking.</li><li>Look out for the confirmation email with your appointment details.</li></ol>",
+            "page": "",
+            "open": true
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "buy",
+        "trust",
+        "description",
+        "how"
+      ],
+      "settings": {
+        "gallery_layout": "stacked",
+        "sticky_info": true,
+        "filter_media_by_color": true,
+        "update_url": true,
+        "hover_zoom": true,
+        "sticky_add_to_cart": false,
+        "sticky_color_scheme": "",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

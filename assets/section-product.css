@@ -1131,3 +1131,11 @@ input:checked + .variant-picker__value.is-sold-out {
     transform: scale(1.8);
   }
 }
+
+/* Appointly's booking button (it replaces the add to cart button): brand
+   case and spacing, like the theme's own buttons. */
+#apntly-book-button {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.9375rem;
+}
