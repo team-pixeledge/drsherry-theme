@@ -123,6 +123,15 @@
       <nav class="article__pager" aria-label="{{ 'blog.pager_label' | t }}">
         {%- if blog.previous_article -%}
           <a class="article__pager-link article__pager-link--prev" href="{{ blog.previous_article.url }}" rel="prev">
+            {%- if blog.previous_article.image -%}
+              <span class="article__pager-thumb media">
+                {{
+                  blog.previous_article.image
+                  | image_url: width: 640
+                  | image_tag: widths: '240, 360, 480, 640', sizes: '(min-width: 750px) 22rem, 45vw', loading: 'lazy', alt: ''
+                }}
+              </span>
+            {%- endif -%}
             <span class="article__pager-label label">
               <span class="article__pager-arrow" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>
               {{- 'blog.previous_post' | t -}}
@@ -132,6 +141,15 @@
         {%- endif -%}
         {%- if blog.next_article -%}
           <a class="article__pager-link article__pager-link--next" href="{{ blog.next_article.url }}" rel="next">
+            {%- if blog.next_article.image -%}
+              <span class="article__pager-thumb media">
+                {{
+                  blog.next_article.image
+                  | image_url: width: 640
+                  | image_tag: widths: '240, 360, 480, 640', sizes: '(min-width: 750px) 22rem, 45vw', loading: 'lazy', alt: ''
+                }}
+              </span>
+            {%- endif -%}
             <span class="article__pager-label label">
               {{- 'blog.next_post' | t -}}
               <span class="article__pager-arrow" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>

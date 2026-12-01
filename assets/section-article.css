@@ -247,6 +247,34 @@
   text-decoration: none;
 }
 
+/* Cover image of the previous / next post: a small 16:9 thumbnail above
+   the label and title. */
+.article__pager-thumb {
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-media);
+}
+
+.article__pager-thumb img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+@media (hover: hover) {
+  .article__pager-link:hover .article__pager-thumb img {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article__pager-thumb img {
+    transition: none;
+  }
+}
+
 .article__pager-link--next {
   grid-column: 2;
   align-items: flex-end;
