@@ -175,7 +175,7 @@
         "text": "",
         "heading_size": "h2",
         "columns": 3,
-        "ratio": "0.8",
+        "ratio": "0.5625",
         "color_scheme": "scheme-1",
         "padding_top": 16,
         "padding_bottom": 72
@@ -185,21 +185,24 @@
           "type": "video",
           "settings": {
             "title": "",
-            "caption": ""
+            "caption": "",
+            "video": "shopify://files/videos/drsherry-video-1.mp4"
           }
         },
         "video_2": {
           "type": "video",
           "settings": {
             "title": "",
-            "caption": ""
+            "caption": "",
+            "video": "shopify://files/videos/drsherry-video-2.mp4"
           }
         },
         "video_3": {
           "type": "video",
           "settings": {
             "title": "",
-            "caption": ""
+            "caption": "",
+            "video": "shopify://files/videos/drsherry-video-3.mp4"
           }
         }
       },
@@ -325,7 +328,7 @@
         "card_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Dr_sherry_Banner_2.png",
+            "image": "shopify://shop_images/Dr_sherry_Banner_2.jpg",
             "image_style": "cover",
             "eyebrow": "App",
             "heading": "Ask Dr. Sherry",

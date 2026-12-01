@@ -1023,7 +1023,8 @@
   },
   {
    "filename": "Dr_sherry_Banner_2.png",
-   "src": "https://www.drsherry.com/cdn/shop/files/Dr_sherry_Banner_2.png"
+   "src": "https://www.drsherry.com/cdn/shop/files/Dr_sherry_Banner_2.png",
+   "note": "Shopify stores this one as Dr_sherry_Banner_2.jpg; the theme references the .jpg"
   },
   {
    "filename": "Group_1_1_d89dbf23-a30b-41f8-818c-ab5dabcb1259.png",
