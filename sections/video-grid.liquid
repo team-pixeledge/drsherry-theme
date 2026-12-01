@@ -25,7 +25,7 @@
       </div>
     {%- endif -%}
 
-    <ul class="video-grid__list" role="list" style="--video-columns: {{ section.settings.columns }}; --video-ratio: {{ section.settings.ratio }};">
+    <ul class="video-grid__list" role="list" style="--video-columns: {{ section.settings.columns }}; --video-ratio: {{ section.settings.ratio }}; --video-focus: {{ section.settings.focus }};">
       {%- for block in section.blocks -%}
         {%- liquid
           assign video = block.settings.video
@@ -120,11 +120,22 @@
       "type": "select", "id": "ratio", "label": "Video shape",
       "options": [
         { "value": "0.5625", "label": "Vertical (9:16)" },
+        { "value": "0.72", "label": "Tall (5:7)" },
         { "value": "0.8", "label": "Portrait (4:5)" },
         { "value": "1", "label": "Square" },
         { "value": "1.7778", "label": "Landscape (16:9)" }
       ],
       "default": "0.8"
+    },
+    {
+      "type": "select", "id": "focus", "label": "Keep in view when cropped",
+      "info": "When the shape is shorter than the video, this part stays visible (for example, bottom hides a watermark at the top)",
+      "options": [
+        { "value": "50% 0%", "label": "Top" },
+        { "value": "50% 50%", "label": "Center" },
+        { "value": "50% 100%", "label": "Bottom" }
+      ],
+      "default": "50% 50%"
     },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "header", "content": "Spacing" },

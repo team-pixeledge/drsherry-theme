@@ -42,6 +42,14 @@
   aspect-ratio: var(--video-ratio, 0.8);
 }
 
+/* Cover image and playing video fill the tile and crop to the chosen
+   focus, so the tile can be shorter than the video. */
+.video-grid__player .video-section__cover > img,
+.video-grid__player > video {
+  object-fit: cover;
+  object-position: var(--video-focus, 50% 50%);
+}
+
 .video-grid__play {
   inline-size: 4rem;
   block-size: 4rem;

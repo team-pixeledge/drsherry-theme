@@ -176,10 +176,11 @@
         "text": "",
         "heading_size": "h2",
         "columns": 3,
-        "ratio": "0.5625",
+        "ratio": "0.72",
         "color_scheme": "scheme-6",
         "padding_top": 16,
-        "padding_bottom": 72
+        "padding_bottom": 72,
+        "focus": "50% 100%"
       },
       "blocks": {
         "video_1": {
