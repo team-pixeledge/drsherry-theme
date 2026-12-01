@@ -151,8 +151,15 @@
 
 .cart-recs__scroller .cart-recs__list {
   grid-auto-columns: 100%;
+  gap: 7rem;
   padding-inline: 3.25rem;
   scroll-padding-inline: 3.25rem;
+}
+
+/* The gap is wider than the side space, so only the current card shows;
+   the arrows show on phones too (the row has a single card in view). */
+.cart-recs__scroller .scroll-row__button:not([hidden]) {
+  display: grid;
 }
 
 .cart-recs__scroller .scroll-row__button--prev {
