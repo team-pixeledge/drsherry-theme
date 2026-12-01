@@ -92,7 +92,7 @@
           "settings": {
             "menu_item": "Education",
             "image": "shopify://shop_images/mega-blog.png",
-            "image_ratio": "portrait",
+            "image_ratio": "square",
             "card_style": "overlay_bar",
             "bar_style": "scheme",
             "heading": "Blogs by Dr. Sherry",
@@ -107,7 +107,7 @@
           "settings": {
             "menu_item": "Education",
             "image": "shopify://shop_images/PairADocs_Pod.jpg",
-            "image_ratio": "portrait",
+            "image_ratio": "square",
             "card_style": "overlay_bar",
             "bar_style": "scheme",
             "heading": "Pair-A-Docs podcast",
@@ -134,7 +134,7 @@
         "highlight_style": "pill",
         "mark_current": true,
         "show_shop_all": true,
-        "shop_all_label": "",
+        "shop_all_label": "View all",
         "show_previews": true,
         "mobile_cards": true,
         "show_search": true,
