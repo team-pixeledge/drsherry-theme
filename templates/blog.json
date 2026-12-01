@@ -11,7 +11,9 @@
   "sections": {
     "main": {
       "type": "blog",
-      "settings": {}
+      "settings": {
+        "show_date": false
+      }
     }
   },
   "order": [
