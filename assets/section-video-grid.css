@@ -22,6 +22,32 @@
   list-style: none;
 }
 
+/* Phones: one swipeable row (a little over one tile in view) instead of
+   three tall tiles stacked down the page. */
+@media (max-width: 749px) {
+  .video-grid__list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(var(--page-margin, 1rem) * -1);
+    padding-inline: var(--page-margin, 1rem);
+    scroll-padding-inline: var(--page-margin, 1rem);
+  }
+
+  .video-grid__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .video-grid__item {
+    scroll-snap-align: start;
+  }
+}
+
 @media (min-width: 750px) {
   .video-grid__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
