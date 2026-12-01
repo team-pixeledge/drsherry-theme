@@ -7,6 +7,7 @@
   assign heading_font = settings.type_heading_font
   assign body_font = settings.type_body_font
   assign accent_font = settings.type_accent_font
+  assign script_font = settings.type_script_font
 
   assign body_font_bold = body_font | font_modify: 'weight', 'bold'
   assign body_font_italic = body_font | font_modify: 'style', 'italic'
@@ -24,6 +25,7 @@
   {{ body_font_italic | font_face: font_display: 'swap' }}
   {{ body_font_bold_italic | font_face: font_display: 'swap' }}
   {{ accent_font | font_face: font_display: 'swap' }}
+  {%- if script_font -%}{{ script_font | font_face: font_display: 'swap' }}{%- endif %}
 
   :root {
     --font-heading-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
@@ -44,6 +46,7 @@
     --font-accent-weight: {{ accent_font.weight }};
     --font-accent-case: {% if settings.accent_uppercase %}uppercase{% else %}none{% endif %};
     --font-accent-letter-spacing: {% if settings.accent_uppercase %}0.08em{% else %}0.01em{% endif %};
+    --font-script-family: {% if script_font %}{{ script_font.family }}, {{ script_font.fallback_families }}{% else %}var(--font-heading-family){% endif %};
 
     --page-width: {{ settings.page_width }};
     --page-margin: {{ settings.page_margin }}px;

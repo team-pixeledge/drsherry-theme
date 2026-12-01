@@ -36,7 +36,7 @@
       "settings": {
         "layout": "static",
         "duration": 30,
-        "color_scheme": "scheme-7"
+        "color_scheme": "scheme-3"
       }
     },
     "header": {
@@ -53,7 +53,7 @@
             "heading": "she-ology™ wellness",
             "link_label": "Shop the collection",
             "link": "shopify://collections/sexual-wellness-products",
-            "color_scheme": "scheme-7",
+            "color_scheme": "scheme-3",
             "cards_only": false
           }
         },
@@ -68,7 +68,7 @@
             "heading": "Books by Dr. Sherry",
             "link_label": "Read the She-ology books",
             "link": "shopify://collections/books-by-dr-sherry",
-            "color_scheme": "scheme-5",
+            "color_scheme": "scheme-1",
             "cards_only": false
           }
         },
@@ -83,7 +83,7 @@
             "heading": "The Vagina Revolution tee",
             "link_label": "Wear the message",
             "link": "shopify://products/the-vagina-revolution-is-on-tee-shirts",
-            "color_scheme": "scheme-3",
+            "color_scheme": "scheme-4",
             "cards_only": false
           }
         },
@@ -98,7 +98,7 @@
             "heading": "Blogs by Dr. Sherry",
             "link_label": "Read the blog",
             "link": "shopify://blogs/blogs-by-dr-sherry",
-            "color_scheme": "scheme-6",
+            "color_scheme": "scheme-1",
             "cards_only": false
           }
         },
@@ -113,7 +113,7 @@
             "heading": "Pair-A-Docs podcast",
             "link_label": "Listen now",
             "link": "https://pairadocspod.com/",
-            "color_scheme": "scheme-8",
+            "color_scheme": "scheme-3",
             "cards_only": false
           }
         }
@@ -160,7 +160,7 @@
         "sticky": true,
         "hide_on_scroll": false,
         "transparent_home": false,
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "logo": "shopify://shop_images/drsherry-logo_77279720-efcd-4cf8-8529-7e94f238ea06.png"
       }
     }

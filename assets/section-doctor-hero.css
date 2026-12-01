@@ -26,14 +26,13 @@
   position: absolute;
   inset: 6% -5% -4% 8%;
   border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%;
-  background: var(--highlight, #ff9acb);
+  background: var(--highlight, #ece6e7);
 }
 
 .doctor-hero__media {
   position: relative;
   aspect-ratio: 0.82;
   border-radius: 999px 999px var(--radius-media, 20px) var(--radius-media, 20px);
-  border: var(--border-width, 2px) solid var(--color-border);
   overflow: hidden;
 }
 
@@ -55,12 +54,10 @@
   inset-inline-start: -0.5rem;
   max-inline-size: 13rem;
   padding: 0.875rem 1.125rem;
-  border-radius: 1rem;
-  border: var(--border-width, 2px) solid var(--color-foreground);
+  border-radius: var(--radius-media, 10px);
   background: var(--color-background);
   color: var(--color-foreground);
-  box-shadow: 0.3rem 0.3rem 0 var(--color-foreground);
-  transform: rotate(-4deg);
+  box-shadow: 0 0.75rem 2rem rgb(12 22 40 / 0.18);
 }
 
 .doctor-hero__badge-title {
@@ -107,13 +104,14 @@
   display: block;
 }
 
-/* Highlighter-pen mark behind the accent line; clone keeps it on every
-   wrapped line. */
-.doctor-hero__mark {
-  padding-inline: 0.08em;
-  background: linear-gradient(transparent 58%, var(--highlight, #ff9acb) 58%, var(--highlight, #ff9acb) 92%, transparent 92%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+/* The accent line is set in the brand's handwritten font. */
+.doctor-hero__accent {
+  font-family: var(--font-script-family);
+  font-weight: 400;
+  font-size: 1.05em;
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--color-link);
 }
 
 .doctor-hero__text {
@@ -123,8 +121,9 @@
 
 .doctor-hero__signature {
   margin: 0;
-  font-weight: var(--font-body-weight-bold);
-  font-size: 1.125rem;
+  font-family: var(--font-script-family);
+  font-size: 1.5rem;
+  line-height: 1.3;
   color: var(--color-heading);
 }
 
@@ -142,11 +141,10 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.4rem 0.875rem;
-  border: var(--border-width, 2px) solid var(--color-border);
+  border: 1px solid var(--color-border);
   border-radius: 999px;
   background: var(--color-background);
   font-size: 0.875rem;
-  font-weight: var(--font-body-weight-bold);
 }
 
 .doctor-hero__credential-icon {

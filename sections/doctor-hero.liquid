@@ -71,7 +71,7 @@
         {%- if is_first -%}<h1 class="doctor-hero__heading {{ section.settings.heading_size }}">{%- else -%}<h2 class="doctor-hero__heading {{ section.settings.heading_size }}">{%- endif -%}
           {{- section.settings.heading | escape -}}
           {%- if section.settings.heading_accent != blank -%}
-            <span class="doctor-hero__accent"><span class="doctor-hero__mark">{{ section.settings.heading_accent | escape }}</span></span>
+            <span class="doctor-hero__accent">{{ section.settings.heading_accent | escape }}</span>
           {%- endif -%}
         {%- if is_first -%}</h1>{%- else -%}</h2>{%- endif -%}
       {%- endif -%}
@@ -144,7 +144,7 @@
       "default": "end"
     },
     { "type": "checkbox", "id": "show_shape", "label": "Show soft shape behind portrait", "default": true },
-    { "type": "color", "id": "highlight_color", "label": "Highlight color", "info": "Marker behind the accent line and the shape behind the portrait", "default": "#FF9ACB" },
+    { "type": "color", "id": "highlight_color", "label": "Shape color", "info": "The soft shape behind the portrait", "default": "#ECE6E7" },
     { "type": "header", "content": "Floating badge" },
     { "type": "text", "id": "badge_title", "label": "Badge title", "default": "30+ years", "info": "Leave empty to hide the badge" },
     { "type": "text", "id": "badge_text", "label": "Badge text", "default": "Board-certified OB/GYN" },
@@ -152,7 +152,7 @@
     { "type": "header", "content": "Text" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Support · Health · Wellness — for every age" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Let's continue" },
-    { "type": "text", "id": "heading_accent", "label": "Heading accent line", "default": "the conversation", "info": "Shown on its own line with a highlighter mark" },
+    { "type": "text", "id": "heading_accent", "label": "Heading accent line", "default": "the conversation", "info": "Shown on its own line in the handwritten accent font" },
     {
       "type": "select", "id": "heading_size", "label": "Heading size",
       "options": [

@@ -8,17 +8,17 @@
         "show_shape": true,
         "badge_title": "30+ years",
         "badge_text": "Board-certified OB/GYN",
-        "badge_color_scheme": "scheme-7",
+        "badge_color_scheme": "scheme-3",
         "eyebrow": "Support · Health · Wellness — for every age",
         "heading": "Let's continue",
         "heading_accent": "the conversation",
         "heading_size": "h0",
         "text": "<p>I'm Dr. Sherry, and my mission is to change the narrative around women's health through education, compassion and real conversations.</p><p>From puberty to menopause and every chapter in between, I'm here to help you move through life with confidence, clarity and support.</p>",
         "signature": "Empowering your health will be your new superpower.",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "padding_top": 48,
         "padding_bottom": 72,
-        "highlight_color": "#FF9ACB"
+        "highlight_color": "#ECE6E7"
       },
       "blocks": {
         "credential_1": {
@@ -97,7 +97,7 @@
         "alignment": "center",
         "item_style": "plain",
         "hover_effect": "none",
-        "color_scheme": "scheme-3",
+        "color_scheme": "scheme-4",
         "padding_top": 32,
         "padding_bottom": 32
       },
@@ -159,7 +159,7 @@
         "layout": "grid",
         "show_view_all": true,
         "heading_size": "h1",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "card_image_ratio": "theme",
         "card_quick_add": "theme",
         "card_quick_view": "theme",
@@ -177,7 +177,7 @@
         "heading_size": "h2",
         "columns": 3,
         "ratio": "0.72",
-        "color_scheme": "scheme-6",
+        "color_scheme": "scheme-2",
         "padding_top": 16,
         "padding_bottom": 72,
         "focus": "50% 100%"
@@ -223,7 +223,7 @@
         "columns": 3,
         "columns_mobile": "1",
         "heading_size": "h1",
-        "color_scheme": "scheme-5",
+        "color_scheme": "scheme-1",
         "padding_top": 80,
         "padding_bottom": 80
       },
@@ -322,7 +322,7 @@
         "heading_size": "h1",
         "columns": 2,
         "feature_first": true,
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "padding_top": 80,
         "padding_bottom": 72
       },
@@ -339,7 +339,7 @@
             "link": "https://askdrsherryr.com/",
             "button_style": "primary",
             "new_tab": true,
-            "color_scheme": "scheme-8"
+            "color_scheme": "scheme-3"
           }
         },
         "card_2": {
@@ -354,7 +354,7 @@
             "link": "https://pairadocspod.com/",
             "button_style": "primary",
             "new_tab": true,
-            "color_scheme": "scheme-7"
+            "color_scheme": "scheme-1"
           }
         },
         "card_3": {
@@ -369,7 +369,7 @@
             "link": "https://www.quick.md/treatment/menopause-hormone-therapy/",
             "button_style": "primary",
             "new_tab": true,
-            "color_scheme": "scheme-3"
+            "color_scheme": "scheme-4"
           }
         }
       },
@@ -392,7 +392,7 @@
         "button_link": "https://oneselfbydrsherry.com/",
         "button_style": "primary",
         "heading_size": "h1",
-        "color_scheme": "scheme-9",
+        "color_scheme": "scheme-4",
         "padding_top": 80,
         "padding_bottom": 80
       }
@@ -406,7 +406,7 @@
         "columns": 3,
         "columns_mobile": "1",
         "heading_size": "h2",
-        "color_scheme": "scheme-10",
+        "color_scheme": "scheme-2",
         "padding_top": 80,
         "padding_bottom": 64
       },
@@ -451,7 +451,7 @@
         "heading": "Dr. Sherry featured on",
         "layout": "logos",
         "logo_height": 40,
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-6",
         "padding_top": 56,
         "padding_bottom": 56
       },
@@ -553,7 +553,7 @@
         "button_link": "shopify://pages/about",
         "button_style": "secondary",
         "heading_size": "h1",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "padding_top": 80,
         "padding_bottom": 80
       }
@@ -564,7 +564,7 @@
         "heading": "Join the conversation",
         "text": "<p>Honest health tips from Dr. Sherry, new articles and product news. No spam, unsubscribe any time.</p>",
         "heading_size": "h2",
-        "color_scheme": "scheme-8",
+        "color_scheme": "scheme-3",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -572,10 +572,10 @@
     "marquee": {
       "type": "scrolling-text",
       "settings": {
-        "size": "h2",
+        "size": "h4",
         "duration": 30,
         "direction": "forward",
-        "color_scheme": "scheme-4"
+        "color_scheme": "scheme-3"
       },
       "blocks": {
         "text_1": {

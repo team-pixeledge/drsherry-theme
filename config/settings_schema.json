@@ -105,7 +105,7 @@
         "type": "font_picker",
         "id": "type_heading_font",
         "label": "t:settings_schema.typography.settings.type_heading_font.label",
-        "default": "syne_n8"
+        "default": "dm_sans_n8"
       },
       {
         "type": "range",
@@ -115,7 +115,7 @@
         "max": 150,
         "step": 5,
         "unit": "%",
-        "default": 80
+        "default": 100
       },
       {
         "type": "select",
@@ -140,7 +140,7 @@
         "min": -5,
         "max": 10,
         "step": 1,
-        "default": -2
+        "default": -1
       },
       {
         "type": "header",
@@ -150,7 +150,7 @@
         "type": "font_picker",
         "id": "type_body_font",
         "label": "t:settings_schema.typography.settings.type_body_font.label",
-        "default": "dm_sans_n4"
+        "default": "instrument_sans_n4"
       },
       {
         "type": "range",
@@ -174,13 +174,20 @@
         "type": "font_picker",
         "id": "type_accent_font",
         "label": "t:settings_schema.typography.settings.type_accent_font.label",
-        "default": "dm_sans_n7"
+        "default": "instrument_sans_n6"
       },
       {
         "type": "checkbox",
         "id": "accent_uppercase",
         "label": "t:settings_schema.typography.settings.accent_uppercase.label",
         "default": true
+      },
+      {
+        "type": "font_picker",
+        "id": "type_script_font",
+        "label": "Handwritten accent font",
+        "info": "Used for accent lines and signatures (for example the second line of the Doctor intro heading)",
+        "default": "nothing_you_could_do_n4"
       }
     ]
   },
@@ -288,7 +295,7 @@
         "max": 30,
         "step": 2,
         "unit": "px",
-        "default": 14
+        "default": 8
       },
       {
         "type": "range",
@@ -298,7 +305,7 @@
         "max": 40,
         "step": 2,
         "unit": "px",
-        "default": 24
+        "default": 10
       }
     ]
   },
@@ -323,7 +330,7 @@
             "label": "t:settings_schema.style.settings.button_style.options__outline.label"
           }
         ],
-        "default": "shadow"
+        "default": "solid"
       },
       {
         "type": "select",
@@ -343,7 +350,7 @@
             "label": "t:settings_schema.style.settings.card_style.options__plain.label"
           }
         ],
-        "default": "bordered"
+        "default": "plain"
       },
       {
         "type": "select",
@@ -363,7 +370,7 @@
             "label": "t:settings_schema.style.settings.badge_style.options__square.label"
           }
         ],
-        "default": "sticker"
+        "default": "pill"
       },
       {
         "type": "range",
@@ -373,7 +380,7 @@
         "max": 3,
         "step": 1,
         "unit": "px",
-        "default": 2
+        "default": 1
       }
     ]
   },
@@ -719,13 +726,13 @@
         "type": "color",
         "id": "badge_sale_background",
         "label": "t:settings_schema.badges.settings.background.label",
-        "default": "#FF9ACB"
+        "default": "#0C3A6B"
       },
       {
         "type": "color",
         "id": "badge_sale_text",
         "label": "t:settings_schema.badges.settings.text.label",
-        "default": "#1B1035"
+        "default": "#FFFFFF"
       },
       {
         "type": "header",
@@ -752,13 +759,13 @@
         "type": "color",
         "id": "badge_new_background",
         "label": "t:settings_schema.badges.settings.background.label",
-        "default": "#D7FF4F"
+        "default": "#FDC656"
       },
       {
         "type": "color",
         "id": "badge_new_text",
         "label": "t:settings_schema.badges.settings.text.label",
-        "default": "#1B1035"
+        "default": "#0C3A6B"
       },
       {
         "type": "header",
@@ -780,7 +787,7 @@
         "type": "color",
         "id": "badge_bestseller_background",
         "label": "t:settings_schema.badges.settings.background.label",
-        "default": "#2D3CF0"
+        "default": "#0C3A6B"
       },
       {
         "type": "color",
@@ -812,13 +819,13 @@
         "type": "color",
         "id": "badge_low_stock_background",
         "label": "t:settings_schema.badges.settings.background.label",
-        "default": "#FFE680"
+        "default": "#FDC656"
       },
       {
         "type": "color",
         "id": "badge_low_stock_text",
         "label": "t:settings_schema.badges.settings.text.label",
-        "default": "#1B1035"
+        "default": "#1F1F1F"
       },
       {
         "type": "header",
@@ -835,13 +842,13 @@
         "type": "color",
         "id": "badge_custom_background",
         "label": "t:settings_schema.badges.settings.background.label",
-        "default": "#DCCBFF"
+        "default": "#ECE6E7"
       },
       {
         "type": "color",
         "id": "badge_custom_text",
         "label": "t:settings_schema.badges.settings.text.label",
-        "default": "#1B1035"
+        "default": "#0C3A6B"
       },
       {
         "type": "header",
