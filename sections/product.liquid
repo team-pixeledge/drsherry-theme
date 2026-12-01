@@ -192,6 +192,14 @@
                 (or when their collapsible section opens), never with the page.
               {%- endcomment -%}
               {%- assign description = product.description | replace: '<img ', '<img loading="lazy" decoding="async" ' -%}
+              {%- comment -%}
+                Collapsible sections written into the description join the
+                page's accordion group: opening one closes the one already open.
+              {%- endcomment -%}
+              {%- unless section.settings.accordion_single_open == false -%}
+                {%- capture accordion_name -%}<details name="product-tabs-{{ section.id }}" {% endcapture -%}
+                {%- assign description = description | replace: '<details ', accordion_name -%}
+              {%- endunless -%}
               <div class="product__description rte" {{ block.shopify_attributes }}>{{ description }}</div>
             {%- endif -%}
 
@@ -203,7 +211,7 @@
               endif
             -%}
             {%- if block.settings.heading != blank and body != blank and gift_card_default_template == false -%}
-              <details class="product__accordion" {% if section.settings.accordion_single_open %}name="product-tabs-{{ section.id }}"{% endif %} {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+              <details class="product__accordion" {% unless section.settings.accordion_single_open == false %}name="product-tabs-{{ section.id }}"{% endunless %} {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
                 <summary class="product__accordion-summary">
                   {{ block.settings.heading | escape }}
                   {{- 'icon-chevron-down.svg' | inline_asset_content -}}
