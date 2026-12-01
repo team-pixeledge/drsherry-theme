@@ -136,7 +136,7 @@
         "show_shop_all": true,
         "shop_all_label": "View all",
         "show_previews": true,
-        "mobile_cards": true,
+        "mobile_cards": false,
         "show_search": true,
         "show_account": true,
         "cart_icon": "bag",
