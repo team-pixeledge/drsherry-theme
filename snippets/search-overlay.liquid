@@ -13,7 +13,7 @@
   {% render 'search-overlay', section: section %}
 {% enddoc %}
 
-<script src="{{ 'search.js' | asset_url }}" defer></script>
+{% render 'delayed-script', file: 'search.js' %}
 
 {%- liquid
   assign result_one = 'search.result_count.one' | t: count: '[count]'

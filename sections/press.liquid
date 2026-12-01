@@ -10,9 +10,9 @@
   class="section color-{{ section.settings.color_scheme }} full-width"
   style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;"
 >
-  <div class="page-width stack press press--{{ section.settings.layout }}" style="--logo-height: {{ section.settings.logo_height }}px; --columns: {{ section.blocks.size | at_most: 4 | at_least: 1 }}">
+  <div class="page-width stack press press--{{ section.settings.layout }}{% if section.settings.logo_style == 'mono' %} press--mono{% endif %}{% if section.settings.dividers %} press--divided{% endif %}" style="--logo-height: {{ section.settings.logo_height }}px; --columns: {{ section.blocks.size | at_most: 4 | at_least: 1 }}">
     {%- if section.settings.heading != blank -%}
-      <h2 class="h6 press__heading text-muted">{{ section.settings.heading | escape }}</h2>
+      <h2 class="press__heading {% if section.settings.heading_size == 'label' or section.settings.heading_size == blank %}h6 text-muted{% else %}{{ section.settings.heading_size }}{% endif %}">{{ section.settings.heading | escape }}</h2>
     {%- endif -%}
     <ul class="press__list" role="list">
       {%- for block in section.blocks -%}
@@ -55,7 +55,7 @@
 {
   "name": "t:sections.press.name",
   "class": "section-press",
-  "max_blocks": 8,
+  "max_blocks": 12,
   "settings": [
     { "type": "text", "id": "heading", "label": "t:sections.all.heading.label", "default": "As seen in" },
     {
@@ -69,6 +69,24 @@
       "default": "quotes"
     },
     { "type": "range", "id": "logo_height", "label": "t:sections.press.settings.logo_height.label", "min": 16, "max": 64, "step": 4, "unit": "px", "default": 28 },
+    {
+      "type": "select", "id": "heading_size", "label": "Heading size",
+      "options": [
+        { "value": "label", "label": "Small label" },
+        { "value": "h3", "label": "Small" },
+        { "value": "h2", "label": "Medium" }
+      ],
+      "default": "label"
+    },
+    {
+      "type": "select", "id": "logo_style", "label": "Logo color",
+      "options": [
+        { "value": "color", "label": "Original colors" },
+        { "value": "mono", "label": "One tone (color on hover)" }
+      ],
+      "default": "color"
+    },
+    { "type": "checkbox", "id": "dividers", "label": "Show lines above and below the logos", "default": false },
     { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.color_scheme.label", "default": "scheme-1" },
     { "type": "header", "content": "t:sections.all.header__spacing.content" },
     { "type": "range", "id": "padding_top", "label": "t:sections.all.padding_top.label", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 48 },

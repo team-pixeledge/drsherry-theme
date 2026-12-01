@@ -14,7 +14,7 @@
     "heading_case": "none",
     "heading_letter_spacing": -1,
     "type_body_font": "instrument_sans_n4",
-    "type_accent_font": "instrument_sans_n6",
+    "type_accent_font": "instrument_sans_n7",
     "accent_uppercase": false,
     "type_script_font": "nothing_you_could_do_n4",
     "page_width": "1440px",
@@ -193,7 +193,8 @@
           "secondary_button_label": "#FFFFFF"
         }
       }
-    }
+    },
+    "card_hover_image": false
   },
   "presets": {
     "Dr Sherry": {

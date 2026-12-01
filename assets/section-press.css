@@ -66,3 +66,35 @@
   font-size: 1.25rem;
   line-height: 1.4;
 }
+
+/* One tone: every logo in the same calm grey so a row of brands reads as
+   one strip; full color on hover / focus. */
+.press--mono .press__logo {
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.press--mono .press__item:hover .press__logo,
+.press--mono .press__link:focus-visible .press__logo {
+  filter: none;
+  opacity: 1;
+}
+
+/* Lines above and below the logo row. */
+.press--divided .press__list {
+  padding-block: 2rem;
+  border-block: 1px solid var(--color-border);
+}
+
+@media (max-width: 749px) {
+  .press--logos .press__list {
+    gap: 1.25rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press--mono .press__logo {
+    transition: none;
+  }
+}

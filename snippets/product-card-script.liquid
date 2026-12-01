@@ -15,8 +15,8 @@
 {% enddoc %}
 
 {%- if force or settings.quick_add != 'none' or settings.card_swatches or settings.card_quick_view -%}
-  <script src="{{ 'product-card.js' | asset_url }}" type="module"></script>
+  {% render 'delayed-script', file: 'product-card.js', module: true %}
 {%- endif -%}
 {%- if settings.card_video -%}
-  <script src="{{ 'autoplay-video.js' | asset_url }}" type="module"></script>
+  {% render 'delayed-script', file: 'autoplay-video.js', module: true %}
 {%- endif -%}

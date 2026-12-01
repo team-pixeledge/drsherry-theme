@@ -1,0 +1,14 @@
+{% doc %}
+  A script that isn't needed for the first view: it loads on the visitor's
+  first interaction (scroll, tap, key, pointer move) or 8 seconds after the
+  page loads, whichever comes first (the loader is in layout/theme.liquid).
+  Until then the page works without it: links and forms fall back to their
+  normal pages. Several sections may ask for the same file; it loads once.
+
+  @param {string} file - Asset file name, for example 'cart.js'
+  @param {boolean} [module] - Load as an ES module
+
+  @example
+  {% render 'delayed-script', file: 'cart.js' %}
+{% enddoc %}
+<script type="text/plain" data-delay-src="{{ file | asset_url }}"{% if module %} data-delay-module{% endif %}></script>

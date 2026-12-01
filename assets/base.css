@@ -1971,3 +1971,11 @@ html:has(.menu-drawer:popover-open) {
   margin-inline: auto;
 }
 
+
+/* Speed: sections from the fourth one down skip layout and paint until
+   they come near the screen; the browser keeps their last real size, so
+   nothing jumps while scrolling. */
+main > .shopify-section:nth-child(n + 4) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}

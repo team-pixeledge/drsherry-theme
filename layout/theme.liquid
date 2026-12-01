@@ -95,5 +95,31 @@
     {%- if settings.accessibility_panel -%}
       {% render 'accessibility-panel' %}
     {%- endif -%}
+    <script>
+      /* Delayed scripts (snippets/delayed-script.liquid): load on the first
+         interaction, or 8 s after load. Each file once, in page order. */
+      (() => {
+        const events = ['scroll', 'pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel'];
+        let done = false;
+        const run = () => {
+          if (done) return;
+          done = true;
+          events.forEach((type) => window.removeEventListener(type, run, { passive: true }));
+          const seen = new Set();
+          document.querySelectorAll('script[data-delay-src]').forEach((placeholder) => {
+            const src = placeholder.dataset.delaySrc;
+            if (seen.has(src)) return;
+            seen.add(src);
+            const script = document.createElement('script');
+            script.src = src;
+            if (placeholder.hasAttribute('data-delay-module')) script.type = 'module';
+            else script.async = false;
+            document.body.append(script);
+          });
+        };
+        events.forEach((type) => window.addEventListener(type, run, { passive: true, once: true }));
+        window.addEventListener('load', () => setTimeout(run, 8000), { once: true });
+      })();
+    </script>
   </body>
 </html>

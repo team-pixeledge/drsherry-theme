@@ -63,17 +63,17 @@
         "button_5": {
           "type": "button",
           "settings": {
-            "label": "Ask Dr. Sherry",
-            "link": "https://askdrsherryr.com/",
+            "label": "Book a consultation",
+            "link": "shopify://products/book-an-appointment",
             "style": "secondary",
-            "new_tab": true
+            "new_tab": false
           }
         },
         "button_6": {
           "type": "button",
           "settings": {
-            "label": "Book menopause support",
-            "link": "https://www.quick.md/treatment/menopause-hormone-therapy/",
+            "label": "Ask Dr. Sherry",
+            "link": "https://askdrsherryr.com/",
             "style": "link",
             "new_tab": true
           }
@@ -81,8 +81,8 @@
         "button_7": {
           "type": "button",
           "settings": {
-            "label": "Explore Oneself",
-            "link": "https://oneselfbydrsherry.com/",
+            "label": "Book menopause support",
+            "link": "https://www.quick.md/treatment/menopause-hormone-therapy/",
             "style": "link",
             "new_tab": true
           }
@@ -457,19 +457,22 @@
     "press": {
       "type": "press",
       "settings": {
-        "heading": "Dr. Sherry featured on",
+        "heading": "As featured in",
         "layout": "logos",
         "logo_height": 40,
-        "color_scheme": "scheme-6",
-        "padding_top": 56,
-        "padding_bottom": 56
+        "color_scheme": "scheme-1",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "heading_size": "h3",
+        "logo_style": "mono",
+        "dividers": true
       },
       "blocks": {
         "publication_1": {
           "type": "publication",
           "settings": {
             "logo": "shopify://shop_images/Artboard_1_16.png",
-            "name": "",
+            "name": "Forbes",
             "quote": "",
             "link": ""
           }
@@ -478,7 +481,7 @@
           "type": "publication",
           "settings": {
             "logo": "shopify://shop_images/Artboard_3_12.png",
-            "name": "",
+            "name": "Teen Vogue",
             "quote": "",
             "link": ""
           }
@@ -487,7 +490,7 @@
           "type": "publication",
           "settings": {
             "logo": "shopify://shop_images/Artboard_4_6.png",
-            "name": "",
+            "name": "Livestrong",
             "quote": "",
             "link": ""
           }
@@ -496,7 +499,7 @@
           "type": "publication",
           "settings": {
             "logo": "shopify://shop_images/Artboard_5_6.png",
-            "name": "",
+            "name": "InStyle",
             "quote": "",
             "link": ""
           }
@@ -505,7 +508,7 @@
           "type": "publication",
           "settings": {
             "logo": "shopify://shop_images/Artboard_6_5.png",
-            "name": "",
+            "name": "HealthCentral",
             "quote": "",
             "link": ""
           }
@@ -514,7 +517,7 @@
           "type": "publication",
           "settings": {
             "logo": "shopify://shop_images/Artboard_7_8.png",
-            "name": "",
+            "name": "Los Angeles Times",
             "quote": "",
             "link": ""
           }
@@ -523,7 +526,7 @@
           "type": "publication",
           "settings": {
             "logo": "shopify://shop_images/mtv_music_tv_160x160_2x_c9ea6dc6-f9d5-4240-a7ac-aee9153f742a.png",
-            "name": "",
+            "name": "MTV",
             "quote": "",
             "link": ""
           }
@@ -532,7 +535,25 @@
           "type": "publication",
           "settings": {
             "logo": "shopify://shop_images/yahoo_160x160_2x_391a829e-2e17-436e-93f6-328eb5b0d9b2.png",
-            "name": "",
+            "name": "Yahoo",
+            "quote": "",
+            "link": ""
+          }
+        },
+        "publication_9": {
+          "type": "publication",
+          "settings": {
+            "logo": "shopify://shop_images/Artboard_8_3.png",
+            "name": "Women's Health",
+            "quote": "",
+            "link": ""
+          }
+        },
+        "publication_10": {
+          "type": "publication",
+          "settings": {
+            "logo": "shopify://shop_images/Artboard_9_3.png",
+            "name": "Prevention",
             "quote": "",
             "link": ""
           }
@@ -540,6 +561,8 @@
       },
       "block_order": [
         "publication_1",
+        "publication_9",
+        "publication_10",
         "publication_2",
         "publication_3",
         "publication_4",
@@ -831,6 +854,24 @@
         "padding_top": 64,
         "padding_bottom": 64
       }
+    },
+    "booking": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/rwwwer.png",
+        "image_position": "end",
+        "image_ratio": "adapt",
+        "subheading": "Private consultations",
+        "heading": "Talk to Dr. Sherry's team",
+        "text": "<p>Book a private, judgment-free consultation at a time that suits you. Pick a date and time online — you'll get a confirmation email with the details.</p>",
+        "button_label": "Book a consultation",
+        "button_link": "shopify://products/book-an-appointment",
+        "button_style": "primary",
+        "heading_size": "h1",
+        "color_scheme": "scheme-1",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
     }
   },
   "order": [
@@ -838,6 +879,7 @@
     "marquee",
     "promises",
     "products",
+    "booking",
     "videos",
     "voices",
     "ecosystem",

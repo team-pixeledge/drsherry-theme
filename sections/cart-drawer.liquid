@@ -14,7 +14,7 @@
   {{ 'component-quantity.css' | asset_url | stylesheet_tag }}
   {{ 'component-free-shipping.css' | asset_url | stylesheet_tag }}
 </noscript>
-<script src="{{ 'cart.js' | asset_url }}" defer></script>
+{% render 'delayed-script', file: 'cart.js' %}
 
 <cart-drawer>
   <dialog

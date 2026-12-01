@@ -174,7 +174,7 @@
         "type": "font_picker",
         "id": "type_accent_font",
         "label": "t:settings_schema.typography.settings.type_accent_font.label",
-        "default": "instrument_sans_n6"
+        "default": "instrument_sans_n7"
       },
       {
         "type": "checkbox",

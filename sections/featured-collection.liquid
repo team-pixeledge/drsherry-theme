@@ -63,7 +63,7 @@
 
     {%- if section.settings.layout == 'row' -%}
       {% render 'section-stylesheet', file: 'component-scroll-row.css', index: section.index, location: section.location %}
-      <script src="{{ 'scroll-row.js' | asset_url }}" defer></script>
+      {% render 'delayed-script', file: 'scroll-row.js' %}
       <scroll-row class="scroll-row featured-collection__scroll">
     {%- endif -%}
     <ul
