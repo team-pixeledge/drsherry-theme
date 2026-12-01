@@ -14,7 +14,7 @@
       "blocks": {},
       "block_order": [],
       "settings": {
-        "show_image": true,
+        "show_image": false,
         "show_description": true,
         "nav_menu": "",
         "products_per_page": 8,
