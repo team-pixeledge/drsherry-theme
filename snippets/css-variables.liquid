@@ -20,7 +20,8 @@
   {{ heading_font | font_face: font_display: 'swap' }}
   {{ heading_font_italic | font_face: font_display: 'swap' }}
   {%- comment -%} A heavy heading face (700+) already covers bold: no extra file to download. {%- endcomment -%}
-  {%- if heading_font.weight < 700 -%}
+  {%- assign heading_weight = heading_font.weight | plus: 0 -%}
+  {%- if heading_weight < 700 %}
   {{ heading_font_bold | font_face: font_display: 'swap' }}
   {%- endif %}
   {{ body_font | font_face: font_display: 'swap' }}
