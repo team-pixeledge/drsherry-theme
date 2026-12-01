@@ -112,7 +112,7 @@
     },
     "summary": "Order summary",
     "complete_the_look": "Complete the look",
-    "empty_hint": "Your next favourite outfit is waiting.",
+    "empty_hint": "Your next wellness essential is waiting.",
     "login_html": "Have an account? <a href=\"{{ link }}\">Log in</a> to check out faster.",
     "gift_wrap": "Add gift wrapping ({{ price }})",
     "terms_accepted": "Yes",

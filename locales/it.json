@@ -112,7 +112,7 @@
     },
     "summary": "Riepilogo ordine",
     "complete_the_look": "Completa il look",
-    "empty_hint": "Il tuo prossimo outfit preferito ti aspetta.",
+    "empty_hint": "Il tuo prossimo essenziale per il benessere ti aspetta.",
     "login_html": "Hai un account? <a href=\"{{ link }}\">Accedi</a> per completare il pagamento più velocemente.",
     "gift_wrap": "Aggiungi la confezione regalo ({{ price }})",
     "terms_accepted": "Sì",

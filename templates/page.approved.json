@@ -1,0 +1,141 @@
+{
+  "sections": {
+    "intro": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/dr-sherry-approved-seal.jpg",
+        "image_position": "start",
+        "image_ratio": "adapt",
+        "subheading": "Recommended by Dr. Sherry",
+        "heading": "Dr. Sherry Approved",
+        "text": "<p>The \"Dr. Sherry Approved\" recommendations are products, podcasts and other wellness conversations I've personally been involved with, or that I feel would add to your overall health and wellness.</p><p>— Dr. Sherry Ross</p>",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "heading_size": "h1",
+        "color_scheme": "scheme-1",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "picks": {
+      "type": "feature-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/approved-jetson-womens-probiotics.png",
+            "image_style": "cover",
+            "eyebrow": "Supplement",
+            "heading": "Jetson women's probiotics",
+            "text": "<p>A daily women's probiotic from Jetson.</p>",
+            "button_label": "Shop on Jetson",
+            "link": "https://wearejetson.com/products/womens-probiotics?utm_source=drsherrywebsite&utm_medium=referral&utm_campaign=womens",
+            "button_style": "secondary",
+            "new_tab": true,
+            "color_scheme": "scheme-2"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/approved-hot-flashes-cool-topics.jpg",
+            "image_style": "cover",
+            "eyebrow": "Podcast",
+            "heading": "Hot Flashes & Cool Topics",
+            "text": "<p>The all-inclusive weekly podcast for women in midlife and beyond — from relationships to careers, health and wellness, with guests like Patricia Heaton, Carla Hall and Marilu Henner.</p>",
+            "button_label": "Listen on Apple Podcasts",
+            "link": "https://podcasts.apple.com/us/podcast/hot-flashes-cool-topics/id1481021446",
+            "button_style": "secondary",
+            "new_tab": true,
+            "color_scheme": "scheme-2"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/PairADocs_Pod.jpg",
+            "image_style": "cover",
+            "eyebrow": "Podcast",
+            "heading": "Pair-A-Docs",
+            "text": "<p>Dr. Sherry and sex therapist Dr. Tammy Nelson: two experts, zero filters, whole truth.</p>",
+            "button_label": "Listen to Pair-A-Docs",
+            "link": "https://pairadocspod.com/",
+            "button_style": "secondary",
+            "new_tab": true,
+            "color_scheme": "scheme-2"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Banner_QuickMD_MHT_e6a50ecb-c3b9-4633-8b04-22c1b1bd347d.jpg",
+            "image_style": "cover",
+            "eyebrow": "Telehealth",
+            "heading": "Menopause care with QuickMD",
+            "text": "<p>Confidential consultations and expert hormone therapy support for perimenopause and menopause.</p>",
+            "button_label": "Book menopause support",
+            "link": "https://www.quick.md/treatment/menopause-hormone-therapy/",
+            "button_style": "secondary",
+            "new_tab": true,
+            "color_scheme": "scheme-2"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/bg_1_c05a96bc-fa3c-42e2-8bb0-8ff37f3a5d39.png",
+            "image_style": "cover",
+            "eyebrow": "Skincare",
+            "heading": "Oneself by Dr. Sherry",
+            "text": "<p>Science-backed, physician-formulated care for delicate intimate skin.</p>",
+            "button_label": "Explore Oneself",
+            "link": "https://oneselfbydrsherry.com/",
+            "button_style": "secondary",
+            "new_tab": true,
+            "color_scheme": "scheme-2"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5"
+      ],
+      "settings": {
+        "subheading": "Her picks",
+        "heading": "Products, podcasts and care she recommends",
+        "text": "",
+        "heading_alignment": "center",
+        "heading_size": "h2",
+        "columns": 3,
+        "feature_first": false,
+        "color_scheme": "scheme-2",
+        "padding_top": 64,
+        "padding_bottom": 72
+      }
+    },
+    "booking": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Questions about what's right for you?",
+        "text": "<p>Book a private, judgment-free consultation with Dr. Sherry's team.</p>",
+        "button_label": "Book a consultation",
+        "button_link": "shopify://products/book-an-appointment",
+        "button_style": "secondary",
+        "alignment": "center",
+        "heading_size": "h2",
+        "color_scheme": "scheme-3",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "picks",
+    "booking"
+  ]
+}

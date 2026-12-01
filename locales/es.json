@@ -112,7 +112,7 @@
     },
     "summary": "Resumen del pedido",
     "complete_the_look": "Completa el look",
-    "empty_hint": "Tu próximo conjunto favorito te está esperando.",
+    "empty_hint": "Tu próximo esencial de bienestar te espera.",
     "login_html": "¿Tienes una cuenta? <a href=\"{{ link }}\">Inicia sesión</a> para pagar más rápido.",
     "gift_wrap": "Agregar envoltorio de regalo ({{ price }})",
     "terms_accepted": "Sí",
