@@ -197,8 +197,10 @@
                 page's accordion group: opening one closes the one already open.
               {%- endcomment -%}
               {%- unless section.settings.accordion_single_open == false -%}
-                {%- capture accordion_name -%}<details name="product-tabs-{{ section.id }}" {% endcapture -%}
-                {%- assign description = description | replace: '<details ', accordion_name -%}
+                {%- liquid
+                  assign grouped = 'details class="product-details" name="product-tabs-' | append: section.id | append: '"'
+                  assign description = description | replace: 'details class="product-details"', grouped
+                -%}
               {%- endunless -%}
               <div class="product__description rte" {{ block.shopify_attributes }}>{{ description }}</div>
             {%- endif -%}
